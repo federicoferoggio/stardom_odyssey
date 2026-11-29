@@ -1,0 +1,22 @@
+{
+  "army" : "La Mano",
+  "category" : "Arcane",
+  "features" : [
+    {
+      "declare" : "Pick a friendly The Hand unit that is wholly within 12\" of another friendly Warrior unit to use this ability.",
+      "description" : "Each time this unit uses a Shoot ability this phase, if all of its attacks targeted the same enemy unit, after that ability has been resolved, roll a dice. If the result is equal to or less than the number of models in that enemy unit that were slain by shooting attacks this phase, that enemy unit has Strike-last for the rest of the turn.",
+      "flavor" : "A barrage of shots rains down upon the foe, disrupting their cohesion and leaving them vulnerable.",
+      "modifiers" : [
+        {
+          "amount" : 2,
+          "stat" : "effect"
+        }
+      ],
+      "name" : "Suppressing Fire",
+      "phase" : "shooting",
+      "timing" : "any",
+      "uses_per_round" : 999
+    }
+  ],
+  "tag" : "Prayers"
+}
