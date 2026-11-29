@@ -1310,6 +1310,28 @@
       "confidence": "exact",
       "target": "tebara",
       "action": "Ordine di Movimento"
+    },
+    {
+      "id": "al-0116",
+      "month": 10228,
+      "category": "fleet",
+      "family": "Mitsumoro",
+      "reason": "Flotta \"ULTRAFLOTTA\" (mitsumoro-flotta-4): ordine di movimento verso elbethel.",
+      "sourceMonth": null,
+      "confidence": "exact",
+      "target": "elbethel",
+      "action": "Ordine di Movimento"
+    },
+    {
+      "id": "al-0117",
+      "month": 10227,
+      "category": "fleet",
+      "family": "Mitsumoro",
+      "reason": "Flotta \"ULTRAFLOTTA\" (mitsumoro-flotta-4): ordine di movimento verso elbethel.",
+      "sourceMonth": null,
+      "confidence": "exact",
+      "target": "elbethel",
+      "action": "Ordine di Movimento"
     }
   ]
 }
