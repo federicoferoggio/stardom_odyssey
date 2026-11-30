@@ -139,6 +139,36 @@
       "aliases": []
     },
     {
+      "id": "luogo-sacro-asmodeus",
+      "name": "Luogo sacro (Asmodeus)",
+      "category": "resources",
+      "aliases": []
+    },
+    {
+      "id": "luogo-sacro-tiamat",
+      "name": "Luogo sacro (Tiamat)",
+      "category": "resources",
+      "aliases": []
+    },
+    {
+      "id": "luogo-sacro-vecna",
+      "name": "Luogo sacro (Vecna)",
+      "category": "resources",
+      "aliases": []
+    },
+    {
+      "id": "luogo-sacro-gruumsh",
+      "name": "Luogo sacro (Gruumsh)",
+      "category": "resources",
+      "aliases": []
+    },
+    {
+      "id": "luogo-sacro-old-gods",
+      "name": "Luogo sacro (Old Gods)",
+      "category": "resources",
+      "aliases": []
+    },
+    {
       "id": "niez",
       "name": "Niez",
       "category": "shards",

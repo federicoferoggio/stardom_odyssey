@@ -40,6 +40,125 @@ const resConfig = [
   { key: "resources", label: "Resources", color: "#ffaacc", icon: "⚙️" },
 ];
 
+// ── POINTS OF INTEREST ────────────────────────────────────────────────────────
+// ── PLACE KINDS ───────────────────────────────────────────────────────────────
+// places.json "type" is one of: planet | moon (natural bodies), one of the
+// structure types below (owned holdings: drawn in the owner's colour, shown
+// together with the moons when zoomed in), or point ("everything else": always
+// visible, never orbits, optional "area" radius in UA).
+// Each structure type's rules are written once here and shown in the info
+// panel of every place of that type -- edit the text here, not per place. The
+// "once a year" limits are table rules, not tracked by the map.
+// Population centres come in two variants (place.variant).
+const STRUCTURE_TYPES = {
+  military: {
+    label: "Base Militare",
+    icon: "images/icons/military.svg",
+    rules: [
+      {
+        name: "Porto di Flotta",
+        type: "Militare",
+        effect:
+          "Vale come pianeta natale per le flotte della famiglia: il bonus di una flotta è attivo se si trova entro il suo raggio dal pianeta natale O da una qualsiasi base militare della famiglia (vale la più vicina). Le nuove flotte possono essere schierate qui.",
+      },
+      {
+        name: "Salto di Richiamo",
+        type: "Asset localizzato",
+        effect:
+          "Con una prova di Might a 10, una flotta della famiglia può teletrasportarsi in questa base (ordine 'teleport' in fleets.json). Un tentativo all'anno.",
+      },
+    ],
+  },
+  mining: {
+    label: "Operazione Mineraria",
+    icon: "images/icons/mining.svg",
+    rules: [
+      {
+        name: "Estrazione",
+        type: "Economico",
+        effect: "Fornisce la risorsa che estrae (vedi le risorse di questo luogo).",
+      },
+      {
+        name: "Nuovo Filone",
+        type: "Asset localizzato",
+        effect:
+          "Con un tiro di Treasure a 10, la miniera può cambiare la risorsa estratta con un qualsiasi minerale del catalogo. Una volta all'anno.",
+      },
+    ],
+  },
+  population: {
+    label: "Centro Abitato",
+    icon: "images/icons/population.svg",
+    variants: {
+      sovrappopolazione: {
+        name: "Sovrappopolazione",
+        type: "Economico",
+        effect: "Fornisce la risorsa Sovrappopolazione.",
+      },
+      sostenitori: {
+        name: "Riserva Infinita di Sostenitori",
+        type: "Asset localizzato",
+        effect: "+1MD a Territory su un pool. Una volta all'anno.",
+      },
+    },
+  },
+  arcane: {
+    label: "Laboratorio Arcano",
+    icon: "images/icons/arcane.svg",
+    rules: [
+      {
+        name: "Portale Arcano",
+        type: "Asset localizzato",
+        effect:
+          "Con una prova di Influence a 10, un esercito (truppe di terra, non flotte) presente in questo laboratorio può teletrasportarsi in qualsiasi altro Laboratorio Arcano del sistema, proprio, alleato o nemico. Arrivare in un laboratorio nemico avvia subito un assalto. Una volta all'anno.",
+      },
+    ],
+  },
+  temple: {
+    label: "Centro Religioso",
+    icon: "images/icons/temple.svg",
+    rules: [
+      {
+        name: "Luogo Sacro",
+        type: "Culturale",
+        effect: "Fornisce il Luogo sacro della divinità venerata qui (vedi le risorse di questo luogo).",
+      },
+    ],
+  },
+};
+const POINT_KIND = { label: "Punto d'interesse", icon: "images/icons/points.svg" };
+const POI_R = 9; // structure marker radius, world units (moons are 12)
+const POI_MOON_ORBIT_R = 28; // a structure orbiting a moon sits this far from it
+const POI_LABEL_VB_WIDTH = 2200; // structure names only show when zoomed in past this
+const NEUTRAL_STRUCTURE_COLOR = "#9a9a9a"; // owner isn't a family in companies.json
+const hiddenPoiCategories = new Set(); // place types toggled off from the 📍 Luoghi menu
+
+function poiCategory(b) {
+  return (b && STRUCTURE_TYPES[b.type]) || null;
+}
+function isStructure(b) {
+  return !!poiCategory(b);
+}
+function structureColor(b) {
+  const family = b.owner && canonicalFamilyName(b.owner);
+  return family && companiesByName[family]
+    ? familyColor(family)
+    : NEUTRAL_STRUCTURE_COLOR;
+}
+// The rule cards for one POI, same shape as a localizedAssets entry.
+function poiRuleCards(b) {
+  const cat = poiCategory(b);
+  if (!cat) return [];
+  if (cat.variants) {
+    const v = cat.variants[b.variant];
+    return v ? [v] : [];
+  }
+  return cat.rules || [];
+}
+function isMilitaryBaseOf(b, owner) {
+  return b && b.type === "military" && b.owner === owner;
+}
+
 // The flavor-text bank and generateFamilyDescription() now live in
 // shared.js (same label-keyed `{Might, Treasure, ...}` signature this page
 // already used, so no call-site changes needed here) -- this used to be an
@@ -113,19 +232,13 @@ function familyColor(name) {
   );
 }
 
-// Bodies and trade paths use their own authored colors normally, but inherit
+// Bodies use their own authored colors normally, but inherit
 // their owner's alignment color in tickle Mode.
 function bodyColor(body) {
   const family = body && body.owner && canonicalFamilyName(body.owner);
   if (tickleMode && family && companiesByName[family])
     return familyColor(family);
   return safeColor(body && body.color);
-}
-function pathColor(path) {
-  const family = path && path.owner && canonicalFamilyName(path.owner);
-  if (tickleMode && family && companiesByName[family])
-    return familyColor(family);
-  return safeColor(path && path.color);
 }
 
 // Loaded data
@@ -169,7 +282,7 @@ let currentQuickViewFamily = null;
 let lastStatRefreshMonth = null;
 
 // ── SINGLE-SLOT BACK NAVIGATION (Q) ──────────────────────────────────────────
-// showInfo/showFleetInfo/showPathInfo/showFamilyOverlay each replace whatever
+// showInfo/showFleetInfo/showFamilyOverlay each replace whatever
 // view was on screen with no way back except re-navigating by hand. Every one
 // of them calls enterView() with a closure that redraws itself; Q (see the
 // shortcuts keydown handler) replays the ONE view that was active just
@@ -301,6 +414,27 @@ function refreshIconScale() {
     });
   document.querySelectorAll("#orbit-layer .moon-orbit-ring").forEach((ring) => {
     ring.style.display = collapsed ? "none" : "";
+  });
+  // POIs: ones orbiting a planet/moon are satellites and already hidden
+  // above. Free-floating ones (sun orbit) hide their marker+label at the
+  // same zoom, but keep their fleet-icon row so parked fleets stay visible.
+  // A category switched off in the 📍 Luoghi menu hides the whole POI.
+  Object.values(byId).forEach((b) => {
+    if (!b || (!isStructure(b) && b.type !== "point")) return;
+    const g = bodyGroups[b.id];
+    if (!g) return;
+    if (hiddenPoiCategories.has(b.type)) {
+      g.style.display = "none";
+      return;
+    }
+    if (b.anchor === "sun" || b.type === "point") g.style.display = "";
+    if (b.type === "point") return; // points are always visible
+    g.querySelectorAll(".poi-visual").forEach((v) => {
+      v.style.display = collapsed && b.anchor === "sun" ? "none" : "";
+    });
+  });
+  document.querySelectorAll("#body-layer .poi-label").forEach((lbl) => {
+    lbl.style.display = vb.w <= POI_LABEL_VB_WIDTH ? "" : "none";
   });
 
   // A satellite's own fleet-icon row disappears along with it when
@@ -448,9 +582,8 @@ function clampVB() {
 // tracking it hard-centered every tick as time moves -- a manual pan (drag)
 // breaks the follow (you clearly want to look elsewhere); zooming does NOT
 // (see the wheel handler above, which re-anchors on center instead of the
-// cursor while following, so it can't drift). Selecting a static trade lane
-// (showPathInfo) clears it -- nothing there moves, so there's nothing to
-// track. Re-selecting a body/fleet always re-engages it.
+// cursor while following, so it can't drift). Re-selecting a body/fleet
+// always re-engages it.
 let followEntity = null; // {type:'body', id} | {type:'fleet', fleet} | null
 function setFollowEntity(entity) {
   followEntity = entity;
@@ -499,7 +632,7 @@ function showDataErrorBanner() {
 }
 
 // ── NORMALISE MAP DATA ────────────────────────────────────────────────────────
-function normalise(bodies, paths) {
+function normalise(bodies) {
   const map = {};
   map["sun"] = {
     id: "sun",
@@ -520,7 +653,9 @@ function normalise(bodies, paths) {
     if (!id) return;
     const anchor = (b.anchor || "sun").trim().toLowerCase();
     let moonSlot = 0;
-    if (!b.node && anchor !== "sun") {
+    // Only moons take a moon slot -- structures and points orbiting a body
+    // share one ring just outside its last moon (see poiOrbitRadius).
+    if (!b.node && anchor !== "sun" && (b.type || "moon") === "moon") {
       if (moonCount[anchor] === undefined) moonCount[anchor] = 0;
       moonSlot = moonCount[anchor]++;
     }
@@ -539,8 +674,13 @@ function normalise(bodies, paths) {
       descr: b.descr || "",
       resourceIds: Array.isArray(b.resourceIds) ? b.resourceIds : [],
       type: b.type || "planet",
+      variant: b.variant || "",
+      area: Number(b.area) || 0,
       isNode: !!b.node,
     };
+  });
+  Object.values(map).forEach((b) => {
+    b.moonCount = moonCount[b.id] || 0;
   });
   Object.values(map).forEach((b) => {
     if (b.owner) ownerColors[b.owner.trim()] = b.color;
@@ -549,17 +689,15 @@ function normalise(bodies, paths) {
     b.ownerColor =
       (b.owner && ownerColors[b.owner.trim()]) || b.color || "#aaaaaa";
   });
-  map.__paths = (paths || []).map((p) => ({
-    ids: (p.ids || []).map((s) => s.trim().toLowerCase()),
-    name: p.name || "",
-    color: safeColor(p.color || "#aaaaaa"),
-    type: (p.type || "path").trim().toLowerCase(),
-    owner: p.owner || "",
-    fleets: Array.isArray(p.fleets) ? p.fleets : [],
-    descr: p.descr || "",
-    departure: Number(p.departure) || 0,
-  }));
   return map;
+}
+
+// A POI orbiting a planet sits on one shared ring just past that planet's
+// last moon; one orbiting a moon sits close in.
+function poiOrbitRadius(parent) {
+  if (!parent || parent.anchor !== "sun")
+    return POI_MOON_ORBIT_R;
+  return MOON_START + (parent.moonCount || 0) * MOON_GAP;
 }
 
 // ── ORBITAL ENGINE ────────────────────────────────────────────────────────────
@@ -584,7 +722,9 @@ function computeAllPositions(t) {
     const r =
       b.anchor === "sun"
         ? b.distance * DIST_SCALE
-        : MOON_START + b.moonSlot * MOON_GAP;
+        : b.type !== "moon"
+          ? poiOrbitRadius(byId[b.anchor])
+          : MOON_START + b.moonSlot * MOON_GAP;
     const angle =
       b.type === "point"
         ? ((b.offset || 0) * Math.PI) / 180
@@ -805,6 +945,7 @@ function degenerateFleetPlan(fleet) {
     ],
     errors: [{ message: "Riferimento circolare tra flotte." }],
     waits: [],
+    teleports: [],
   };
 }
 
@@ -818,6 +959,7 @@ function buildFleetPlan(fleet, depth) {
   const errors = [];
   const waits = [];
   const segments = [];
+  const teleports = []; // {month, from:{x,y}, toId} -- drawn as a brief jump marker
 
   let state = { mode: "body", bodyId: startBodyId };
   let segStart = -Infinity;
@@ -876,6 +1018,25 @@ function buildFleetPlan(fleet, depth) {
         closeSegment(order.month);
         state = { mode: "point", position: state.position };
       }
+      continue;
+    }
+    if (order.action === "teleport" && !disabled) {
+      // Military-base recall jump (Might check of 10, rolled at the
+      // table): the fleet leaves wherever it is at order.month and is
+      // parked at the base instantly. Only its own family's bases count.
+      const base = byId[order.target];
+      if (!isMilitaryBaseOf(base, fleet.owner)) {
+        errors.push({
+          order,
+          month: order.month,
+          message: `Teletrasporto non valido: "${order.target}" non è una base militare di ${fleet.owner}.`,
+        });
+        continue;
+      }
+      const fromPos = stateAt(order.month);
+      closeSegment(order.month);
+      teleports.push({ month: order.month, from: fromPos, toId: base.id });
+      state = { mode: "body", bodyId: base.id };
       continue;
     }
     if (order.action !== "move" || disabled) continue;
@@ -1108,7 +1269,7 @@ function buildFleetPlan(fleet, depth) {
     }
   }
   closeSegment(Infinity);
-  return { segments, errors, waits };
+  return { segments, errors, waits, teleports };
 }
 
 let fleetPlanCache = new Map();
@@ -1338,6 +1499,71 @@ function ensureColorFilter(id, color) {
   return fId;
 }
 
+// ── POI MARKER ────────────────────────────────────────────────────────────────
+// Smaller than a moon: a dark disc ringed in the owner's colour with the
+// category glyph on top. Everything except the fleet-icon row is tagged
+// .poi-visual so refreshIconScale() can hide just the marker at far zoom.
+// The name label (.poi-label) only shows when zoomed in close
+// (POI_LABEL_VB_WIDTH).
+function buildPoiMarker(b, cat, g, scaleG) {
+  // Same look as planets/moons: the icon itself, recoloured live in the
+  // owner's colour with a soft glow (ensureColorFilter), nothing around it.
+  const ownerColor = structureColor(b);
+  const cfId = ensureColorFilter(b.id, ownerColor);
+  const visual = el("g", { class: "poi-visual" });
+  const halo = el("circle", {
+    r: POI_R * 2.2,
+    fill: ownerColor,
+    opacity: "0",
+    style: "transition:opacity .2s",
+  });
+  visual.appendChild(halo);
+  const icon = el("image", {
+    href: cat.icon,
+    x: -POI_R,
+    y: -POI_R,
+    width: POI_R * 2,
+    height: POI_R * 2,
+    filter: `url(#${cfId})`,
+    opacity: "0.85",
+  });
+  visual.appendChild(icon);
+  const title = el("title", {});
+  title.textContent = `${b.name} — ${cat.label} (${b.owner})`;
+  visual.appendChild(title);
+  const lbl = el("text", {
+    x: POI_R + 5,
+    y: 0,
+    class: "poi-label",
+    "dominant-baseline": "middle",
+  });
+  lbl.textContent = b.name;
+  visual.appendChild(lbl);
+  scaleG.appendChild(visual);
+  g.addEventListener("mouseenter", () => {
+    halo.setAttribute("opacity", "0.25");
+    icon.setAttribute("opacity", "1");
+  });
+  g.addEventListener("mouseleave", () => {
+    halo.setAttribute("opacity", "0");
+    icon.setAttribute("opacity", "0.85");
+  });
+  g.addEventListener("click", (e) => {
+    e.stopPropagation();
+    showInfo(b);
+  });
+  const fleetIconG = el("g", { class: "fleet-icons" });
+  scaleG.appendChild(fleetIconG);
+  fleetIconGroups[b.id] = fleetIconG;
+}
+
+// Fleets use the same live recolour + glow as planets, one filter per family.
+const FLEET_ICON = "images/icons/fleet.svg";
+function fleetColorFilter(owner) {
+  const key = "fleet-" + String(owner || "x").replace(/[^A-Za-z0-9_-]/g, "_");
+  return ensureColorFilter(key, familyColor(owner));
+}
+
 // ── BUILD SCENE ───────────────────────────────────────────────────────────────
 let bodyGroups = {};
 function buildScene() {
@@ -1352,7 +1578,8 @@ function buildScene() {
 
   satellitesByParent = {};
   Object.values(byId).forEach((b) => {
-    if (b.id === "sun" || b.isNode) return;
+    // Points are always visible, so they never collapse into their parent.
+    if (b.id === "sun" || b.isNode || b.type === "point") return;
     if (b.anchor && b.anchor !== "sun")
       (satellitesByParent[b.anchor] = satellitesByParent[b.anchor] || []).push(
         b.id,
@@ -1407,13 +1634,15 @@ function buildScene() {
         point: MOON_R * 0.75,
       }[b.type] ?? MOON_R;
     const typeMap = {
-      planet: "images/planet.svg",
-      moon: "images/moon.svg",
-      base: "images/base.svg",
-      point: "images/point.svg",
+      planet: "images/icons/planet.svg",
+      moon: "images/icons/moon.svg",
+      point: POINT_KIND.icon,
     };
-    const iconSrc = typeMap[b.type] || "images/planet.svg";
-    const currentBodyColor = bodyColor(b);
+    const iconSrc = typeMap[b.type] || "images/icons/planet.svg";
+    // Points take their owner's colour (grey if the owner isn't a family);
+    // planets and moons keep their own authored colour.
+    const currentBodyColor =
+      b.type === "point" ? structureColor(b) : bodyColor(b);
     const cfId = ensureColorFilter(b.id, currentBodyColor);
 
     // Everything visual (halo/icon/label/fleet markers) lives inside an
@@ -1423,8 +1652,16 @@ function buildScene() {
     const g = el("g", { "data-id": b.id, class: "body-group" });
     const scaleG = el("g", { class: "icon-scale" });
     g.appendChild(scaleG);
-    if (b.type === "point" && b.speed > 0) {
-      const zoneR = b.speed * DIST_SCALE;
+    const poiCat = poiCategory(b);
+    if (poiCat) {
+      buildPoiMarker(b, poiCat, g, scaleG);
+      bodyLayer.appendChild(g);
+      bodyGroups[b.id] = g;
+      iconScaleGroups[b.id] = scaleG;
+      return;
+    }
+    if (b.type === "point" && b.area > 0) {
+      const zoneR = b.area * DIST_SCALE;
       const { r: cr, g: cg, b: cb } = hexToRgb(currentBodyColor);
       const zone = el("circle", {
         r: zoneR,
@@ -1434,7 +1671,7 @@ function buildScene() {
         "stroke-dasharray": "8 6",
         "pointer-events": "none",
       });
-      // The "zone of influence" ring is in world space (radius = speed *
+      // The area ring is in world space (radius = area *
       // DIST_SCALE, same unit as orbits), so it stays outside the scaled group.
       g.insertBefore(zone, g.firstChild);
     }
@@ -1540,7 +1777,7 @@ function updateScene(t) {
     if (b.id === "sun") return;
     const p = positions[b.id];
     if (!p) return;
-    if (b.type !== "base" && b.type !== "point") {
+    if (b.type === "planet" || b.type === "moon") {
       const isMoonRing = b.anchor !== "sun";
       const ring = el("circle", {
         cx: p.parentX,
@@ -1566,79 +1803,9 @@ function updateScene(t) {
 
   const pathLayer = document.getElementById("path-layer");
   pathLayer.innerHTML = "";
-  const defs = document.getElementById("svg-defs");
-  defs.querySelectorAll('[id^="mp-"]').forEach((e) => e.remove());
-  defs.querySelectorAll('[id^="arrow-"]').forEach((e) => e.remove());
 
-  // Permanent trade lanes only now (all_info/places.json's
-  // tradePaths) -- fleet movement has its own resolution below, replacing
-  // the old warpath/progress mechanic entirely.
-  (byId.__paths || []).forEach((path, pi) => {
-    const currentPathColor = pathColor(path);
-    const arrowId = `arrow-${pi}`;
-    if (!defs.querySelector(`#${arrowId}`)) {
-      const marker = el("marker", {
-        id: arrowId,
-        markerWidth: "8",
-        markerHeight: "8",
-        refX: "6",
-        refY: "3",
-        orient: "auto",
-      });
-      marker.appendChild(
-        el("polygon", {
-          points: "0,0 0,6 8,3",
-          fill: currentPathColor,
-          opacity: "0.85",
-        }),
-      );
-      defs.appendChild(marker);
-    }
-    const pts = path.ids.map((id) => positions[id]).filter(Boolean);
-    if (pts.length < 2) return;
-    const segments = [];
-    let totalLen = 0;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const len = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
-      segments.push({ a: pts[i], b: pts[i + 1], len });
-      totalLen += len;
-    }
-    const pathG = el("g", { class: "path-group", style: "cursor:pointer" });
-    pathG.addEventListener("click", (e) => {
-      e.stopPropagation();
-      showPathInfo(path, totalLen);
-    });
-
-    for (let i = 0; i < segments.length; i++) {
-      const { a, b, len } = segments[i];
-      const dx = b.x - a.x,
-        dy = b.y - a.y;
-      const ux = dx / len,
-        uy = dy / len;
-      const trim = Math.min(PLANET_R + 10, len * 0.2);
-      const lineAttrs = {
-        x1: a.x + ux * trim,
-        y1: a.y + uy * trim,
-        x2: b.x - ux * (trim + 10),
-        y2: b.y - uy * (trim + 10),
-        stroke: currentPathColor,
-        "stroke-width": "2.5",
-        opacity: "0.7",
-      };
-      if (i === segments.length - 1)
-        lineAttrs["marker-end"] = `url(#${arrowId})`;
-      const hitAttrs = { ...lineAttrs };
-      delete hitAttrs["marker-end"];
-      const hit = el("line", {
-        ...hitAttrs,
-        stroke: "transparent",
-        "stroke-width": "18",
-      });
-      pathG.appendChild(hit);
-      pathG.appendChild(el("line", lineAttrs));
-    }
-    pathLayer.appendChild(pathG);
-  });
+  drawFleetBonusAreas(t, positions);
+  drawFleetTeleports(t, pathLayer);
 
   // ── NAMED FLEETS ─────────────────────────────────────────────────────────
   // A named fleet's own live status (see getFleetState/evaluatePlanAt) decides how it
@@ -1696,7 +1863,6 @@ function updateScene(t) {
 
   namedFleets.forEach((fleet) => {
     const res = getFleetState(fleet, t);
-    const ownerColor = familyColor(fleet.owner);
     if (res.mode === "body" && res.bodyId) {
       (namedFleetsByBody[res.bodyId] =
         namedFleetsByBody[res.bodyId] || []).push({ fleet, res });
@@ -1720,23 +1886,17 @@ function updateScene(t) {
     });
     const scaleG = el("g", { class: "fleet-icon-scale" });
     iconG.appendChild(scaleG);
-    scaleG.appendChild(
-      el("circle", {
-        r: iconSize / 2 + 2,
-        fill: ownerColor,
-        opacity: ghosted ? "0.35" : "0.55",
-        stroke: "rgba(255,255,255,0.5)",
-        "stroke-width": "1.5",
-      }),
-    );
+    // Transparent hit area so the bare icon stays easy to click.
+    scaleG.appendChild(el("circle", { r: iconSize / 2 + 2, fill: "transparent" }));
     scaleG.appendChild(
       el("image", {
-        href: "images/attack.svg",
+        href: FLEET_ICON,
         x: -iconSize / 2,
         y: -iconSize / 2,
         width: iconSize,
         height: iconSize,
-        style: `filter: drop-shadow(0 0 6px ${ownerColor}) brightness(${ghosted ? 1 : 1.8}); opacity: ${ghosted ? 0.6 : 1};`,
+        filter: `url(#${fleetColorFilter(fleet.owner)})`,
+        opacity: ghosted ? "0.4" : "0.95",
       }),
     );
     if (ghosted) {
@@ -1806,27 +1966,16 @@ function updateScene(t) {
     const startX = r - ((names.length - 1) * iconGap) / 2;
     const topY = -(r + 10);
     names.forEach((name, i) => {
-      const ownerColor = familyColor(name);
       const cx = startX + i * iconGap;
       targetGroup.appendChild(
-        el("circle", {
-          cx,
-          cy: topY,
-          r: iconSize / 2 + 1,
-          fill: ownerColor,
-          opacity: "0.6",
-          stroke: "rgba(255,255,255,0.4)",
-          "stroke-width": "1",
-        }),
-      );
-      targetGroup.appendChild(
         el("image", {
-          href: "images/attack.svg",
+          href: FLEET_ICON,
           x: cx - iconSize / 2,
           y: topY - iconSize / 2,
           width: iconSize,
           height: iconSize,
-          style: `filter: drop-shadow(0 0 2px ${ownerColor}); opacity: 0.9;`,
+          filter: `url(#${fleetColorFilter(name)})`,
+          opacity: "0.95",
         }),
       );
       if (counts[name].count > 1) {
@@ -1857,9 +2006,13 @@ function updateScene(t) {
   });
   Object.keys(fleetIconGroupsCollapsed).forEach((parentId) => {
     const merged = familyCounts(parentId);
-    (satellitesByParent[parentId] || []).forEach((satId) => {
-      mergeCounts(merged, familyCounts(satId));
-    });
+    // Recursive: a POI orbiting a moon folds into the planet's row too.
+    const addSatellites = (id) =>
+      (satellitesByParent[id] || []).forEach((satId) => {
+        mergeCounts(merged, familyCounts(satId));
+        addSatellites(satId);
+      });
+    addSatellites(parentId);
     renderFamilyIcons(fleetIconGroupsCollapsed[parentId], merged, true);
   });
 
@@ -2069,8 +2222,8 @@ document
   .getElementById("resetBtn")
   .addEventListener("click", () => setTargetTick(baseTick));
 
-function loadMap(bodies, paths, timeline, stationedFleets) {
-  byId = normalise(bodies, paths);
+function loadMap(bodies, timeline, stationedFleets) {
+  byId = normalise(bodies);
   (stationedFleets || []).forEach((s) => {
     const body = byId[s.bodyId];
     if (body) body.fleets = Array.isArray(s.fleets) ? s.fleets : [];
@@ -2120,6 +2273,12 @@ function buildFleetDepartureEvents() {
       if (seg.mode !== "course" || seg.course.isRepeatHop) return;
       const monthNum = Math.round(seg.course.startMonth);
       const text = `⚔ ${fleet.name} (${fleet.owner}) è partita verso ${targetLabel(seg.course.rawTarget)}.`;
+      (fleetDepartureEventsByMonth[monthNum] =
+        fleetDepartureEventsByMonth[monthNum] || []).push(text);
+    });
+    (getFleetPlan(fleet, 0).teleports || []).forEach((tp) => {
+      const monthNum = Math.round(tp.month);
+      const text = `⚡ ${fleet.name} (${fleet.owner}) si è teletrasportata a ${targetLabel(tp.toId)}.`;
       (fleetDepartureEventsByMonth[monthNum] =
         fleetDepartureEventsByMonth[monthNum] || []).push(text);
     });
@@ -2375,8 +2534,13 @@ function showInfo(b) {
   }
   document.getElementById("info-desc").textContent = b.descr || "—";
 
+  setBonusAreaFleet(null);
   const metaLines = [];
-  if (b.type) metaLines.push(`⬡ Type: ${b.type}`);
+  const poiCat = poiCategory(b);
+  if (poiCat) metaLines.push(`⬡ Struttura: ${poiCat.label}`);
+  else if (b.type === "point")
+    metaLines.push(`⬡ ${POINT_KIND.label}${b.area ? ` (area: ${b.area} UA di raggio)` : ""}`);
+  else if (b.type) metaLines.push(`⬡ Type: ${b.type}`);
   const parkedNamed = namedFleetsParkedAt(b.id);
   const anonNames = b.fleets || [];
   if (anonNames.length || parkedNamed.length) {
@@ -2392,13 +2556,13 @@ function showInfo(b) {
       ],
     });
   }
-  if (b.anchor) metaLines.push(`↩ Orbits: ${b.anchor}`);
+  if (b.anchor) metaLines.push(`↩ Orbits: ${byId[b.anchor] ? byId[b.anchor].name : b.anchor}`);
   setInfoMeta(metaLines);
 
   renderResourceChips(b.resourceIds);
   renderFleetBonusChips(parkedNamed);
   renderComposition(b.name);
-  renderLocalizedAssets(b.id);
+  renderLocalizedAssets(b.id, poiRuleCards(b));
   renderFamilyQuickView(b.owner);
   setFollowEntity(b.id === "sun" ? null : { type: "body", id: b.id });
 
@@ -2415,18 +2579,117 @@ function namedFleetsParkedAt(bodyId) {
   });
 }
 
-// Live distance (AU) between a fleet's resolved position and its own home
-// body's current position -- the "logistics" reading, and the value
-// fleetBonusActive() below gates a fleet's bonus against.
-function fleetLogisticsDistanceAU(fleet, res, t) {
+// Every place that counts as "home" for a fleet's bonus: its family's home
+// planet plus each military-base POI the family owns.
+function fleetBonusHomeIds(fleet) {
+  const ids = [];
   const homeId = fleetHomeBodyId(fleet);
-  if (!homeId || !res.position) return null;
-  const homePos = computeAllPositions(t)[homeId];
-  if (!homePos) return null;
-  return (
-    Math.hypot(res.position.x - homePos.x, res.position.y - homePos.y) /
-    DIST_SCALE
-  );
+  if (homeId) ids.push(homeId);
+  Object.values(byId).forEach((b) => {
+    if (isMilitaryBaseOf(b, fleet.owner)) ids.push(b.id);
+  });
+  return ids;
+}
+
+// Nearest bonus home (see above) to the fleet right now, in AU.
+function fleetNearestHome(fleet, res, t) {
+  if (!res.position) return null;
+  const positions = computeAllPositions(t);
+  let best = null;
+  fleetBonusHomeIds(fleet).forEach((id) => {
+    const p = positions[id];
+    if (!p) return;
+    const d =
+      Math.hypot(res.position.x - p.x, res.position.y - p.y) / DIST_SCALE;
+    if (!best || d < best.distAU) best = { id, distAU: d };
+  });
+  return best;
+}
+
+// Live distance (AU) to the nearest bonus home -- the "logistics" reading,
+// and the value fleetBonusActive() below gates a fleet's bonus against.
+function fleetLogisticsDistanceAU(fleet, res, t) {
+  const near = fleetNearestHome(fleet, res, t);
+  return near ? near.distAU : null;
+}
+
+// ── FLEET BONUS AREAS ─────────────────────────────────────────────────────────
+// Clicking a fleet shows where its bonus is active: one circle of its
+// bonusRange around its home planet and around each of its family's
+// military bases. The circles follow those places as time moves, and are
+// cleared when anything else is selected.
+let bonusAreaFleet = null;
+function setBonusAreaFleet(fleet) {
+  bonusAreaFleet = fleet;
+  if (ready) drawFleetBonusAreas(tick, computeAllPositions(tick));
+}
+function drawFleetBonusAreas(t, positions) {
+  const layer = document.getElementById("bonus-area-layer");
+  if (!layer) return;
+  layer.innerHTML = "";
+  const fleet = bonusAreaFleet;
+  if (!fleet) return;
+  const range = resolveFleetDefaults(fleet).bonusRange;
+  if (range == null) return;
+  const color = familyColor(fleet.owner);
+  const { r, g, b } = hexToRgb(color);
+  fleetBonusHomeIds(fleet).forEach((id) => {
+    const p = positions[id];
+    if (!p) return;
+    layer.appendChild(
+      el("circle", {
+        cx: p.x.toFixed(1),
+        cy: p.y.toFixed(1),
+        r: range * DIST_SCALE,
+        fill: `rgba(${r},${g},${b},0.07)`,
+        stroke: `rgba(${r},${g},${b},0.6)`,
+        "stroke-width": "2",
+        "stroke-dasharray": "10 8",
+        "vector-effect": "non-scaling-stroke",
+        "pointer-events": "none",
+      }),
+    );
+  });
+}
+
+// A teleport (see buildFleetPlan) is instant, so for one month after it the
+// map shows a dashed "jump" line from where the fleet left to the base.
+const TELEPORT_MARKER_MONTHS = 1;
+function drawFleetTeleports(t, layer) {
+  const positions = computeAllPositions(t);
+  namedFleets.forEach((fleet) => {
+    (getFleetPlan(fleet, 0).teleports || []).forEach((tp) => {
+      if (t < tp.month || t >= tp.month + TELEPORT_MARKER_MONTHS) return;
+      const to = positions[tp.toId];
+      if (!to) return;
+      const fade = 1 - (t - tp.month) / TELEPORT_MARKER_MONTHS;
+      const color = familyColor(fleet.owner);
+      layer.appendChild(
+        el("line", {
+          x1: tp.from.x.toFixed(1),
+          y1: tp.from.y.toFixed(1),
+          x2: to.x.toFixed(1),
+          y2: to.y.toFixed(1),
+          stroke: color,
+          "stroke-width": "2",
+          "stroke-dasharray": "3 9",
+          "vector-effect": "non-scaling-stroke",
+          opacity: (0.9 * fade).toFixed(2),
+          "pointer-events": "none",
+        }),
+      );
+      const mark = el("text", {
+        x: tp.from.x.toFixed(1),
+        y: tp.from.y.toFixed(1),
+        class: "teleport-mark",
+        "text-anchor": "middle",
+        "dominant-baseline": "middle",
+        opacity: fade.toFixed(2),
+      });
+      mark.textContent = "⚡";
+      layer.appendChild(mark);
+    });
+  });
 }
 
 // A fleet's bonus is only in effect while it's within bonusRange AU of its
@@ -2466,8 +2729,8 @@ function renderFleetBonusChips(fleetsHere) {
       bonusRange == null
         ? ""
         : active
-          ? `✅ Bonus attivo (${distAU.toFixed(1)}/${bonusRange} UA dalla base)`
-          : `⛔ Bonus inattivo (fuori raggio: ${distAU != null ? distAU.toFixed(1) : "?"}/${bonusRange} UA dalla base)`;
+          ? `✅ Bonus attivo (${distAU.toFixed(1)}/${bonusRange} UA dalla base più vicina)`
+          : `⛔ Bonus inattivo (fuori raggio: ${distAU != null ? distAU.toFixed(1) : "?"}/${bonusRange} UA dalla base più vicina)`;
     tip.innerHTML = `<div>${escHtml(bonusText)}</div>${statusText ? `<div class="modline">${escHtml(statusText)}</div>` : ""}`;
     chip.appendChild(tip);
     chip.addEventListener("click", (e) => {
@@ -2541,40 +2804,10 @@ function renderResourceChips(resourceIds) {
   });
 }
 
-function showPathInfo(path, totalLen) {
-  enterView(() => showPathInfo(path, totalLen));
-  document.getElementById("info-name").textContent =
-    path.name || path.ids.join(" → ");
-  const oe = document.getElementById("info-owner");
-  oe.innerHTML = "";
-  oe.style.color = pathColor(path) || "#aaa";
-  if (path.owner) {
-    const link = document.createElement("span");
-    link.textContent = `⚑ ${path.owner}`;
-    link.className = "owner-link";
-    link.addEventListener("click", (e) => {
-      e.stopPropagation();
-      showFamilyOverlay(path.owner);
-    });
-    oe.appendChild(link);
-  }
-  document.getElementById("info-desc").textContent = path.descr || "—";
-  let meta = "";
-  meta += `⬡ Type: ${path.type}\n`;
-  meta += `→ Route: ${path.ids.join(" → ")}`;
-  document.getElementById("info-meta").textContent = meta;
-  renderResourceChips(null);
-  renderComposition(null);
-  renderLocalizedAssets(null);
-  renderFamilyQuickView(path.owner);
-  setFollowEntity(null); // trade lanes are static -- nothing here to track across time
-  openToolbarPanel("info");
-}
-
 // ── FLEET INFO PANEL ──────────────────────────────────────────────────────────
 // Shown for a named fleet's own map token (only rendered while it's in
 // transit, holding at a bare rendezvous point, or ghosted/disabled -- see
-// updateScene()); reuses the same shared #info-panel showPathInfo does.
+// updateScene()); reuses the same shared #info-panel showInfo does.
 function showFleetInfo(fleet, t) {
   enterView(() => showFleetInfo(fleet, tick));
   const res = getFleetState(fleet, t);
@@ -2599,12 +2832,13 @@ function showFleetInfo(fleet, t) {
   let meta = `⬡ Flotta nominata\n`;
   meta += `⚡ Velocità: ${defaults.speed} UA/mese\n`;
   meta += `↔ Distanza massima per ordine: ${defaults.maxDistance != null ? defaults.maxDistance + " UA" : "illimitata"}\n`;
-  const distAU = fleetLogisticsDistanceAU(fleet, res, t);
-  if (distAU != null) {
-    meta += `📡 Logistica: ${distAU.toFixed(1)} UA dalla base\n`;
+  const near = fleetNearestHome(fleet, res, t);
+  if (near) {
+    const nearName = byId[near.id] ? byId[near.id].name : near.id;
+    meta += `📡 Logistica: ${near.distAU.toFixed(1)} UA da ${nearName} (base più vicina)\n`;
     if (defaults.bonusRange != null) {
       const active = fleetBonusActive(fleet, res, t);
-      meta += `${active ? "✅" : "⛔"} Bonus ${active ? "attivo" : "inattivo"} (raggio: ${defaults.bonusRange} UA)\n`;
+      meta += `${active ? "✅" : "⛔"} Bonus ${active ? "attivo" : "inattivo"} (raggio: ${defaults.bonusRange} UA — aree tratteggiate sulla mappa)\n`;
     }
   }
   if (res.mode === "transit") {
@@ -2630,6 +2864,7 @@ function showFleetInfo(fleet, t) {
   renderLocalizedAssets(null);
   renderFamilyQuickView(fleet.owner);
   setFollowEntity({ type: "fleet", fleet });
+  setBonusAreaFleet(fleet);
   openToolbarPanel("info");
 }
 
@@ -2975,8 +3210,12 @@ function showFamilyOverlay(name, refreshOnly = false) {
 const TERRITORY_TYPE_ICON = {
   planet: "🪐",
   moon: "🌙",
-  base: "🛰",
   point: "📍",
+  military: "⚔",
+  mining: "⛏",
+  population: "🏙",
+  arcane: "🔮",
+  temple: "⛩",
 };
 function renderTerritories(name) {
   const list = document.getElementById("family-territories-list");
@@ -2996,7 +3235,7 @@ function renderTerritories(name) {
       row.innerHTML = `
                 <span class="territory-icon">${TERRITORY_TYPE_ICON[b.type] || "⬡"}</span>
                 <span class="territory-name">${linkifyGlossaryTerms(b.name)}</span>
-                <span class="territory-type">${linkifyGlossaryTerms(b.type || "")}</span>
+                <span class="territory-type">${linkifyGlossaryTerms(poiCategory(b) ? poiCategory(b).label : b.type === "point" ? POINT_KIND.label : b.type || "")}</span>
                 ${resCount ? `<span class="territory-res-count">${resCount} risorse</span>` : ""}`;
       row.addEventListener("click", () => {
         closeFamilyOverlay();
@@ -3227,10 +3466,10 @@ function renderAssets(name) {
 // Planet info panel: assets tied to this specific place (all_info/assets.json's
 // localizedAssets), shown regardless of who currently owns it -- unlike
 // family assets, these follow the place if it's ever conquered.
-function renderLocalizedAssets(bodyId) {
+function renderLocalizedAssets(bodyId, extraCards = []) {
   const host = document.getElementById("info-localized-assets");
   if (!host) return;
-  const list = (bodyId && localizedAssetsByBody[bodyId]) || [];
+  const list = [...extraCards, ...((bodyId && localizedAssetsByBody[bodyId]) || [])];
   if (list.length === 0) {
     host.innerHTML = "";
     host.style.display = "none";
@@ -4343,6 +4582,48 @@ shortcutsBtn.addEventListener("click", () => {
   shortcutsBtn.classList.toggle("active", open);
 });
 
+// 📍 Luoghi: legend of the POI categories, each row toggles that category
+// on/off on the map (see hiddenPoiCategories / refreshIconScale).
+const poiBtn = document.getElementById("poiBtn");
+const poiPanelEl = document.getElementById("poi-panel");
+function buildPoiPanel() {
+  if (!poiPanelEl) return;
+  poiPanelEl.innerHTML = "";
+  const counts = {};
+  Object.values(byId).forEach((b) => {
+    if (b && (isStructure(b) || b.type === "point"))
+      counts[b.type] = (counts[b.type] || 0) + 1;
+  });
+  Object.entries({ ...STRUCTURE_TYPES, point: POINT_KIND }).forEach(([key, cat]) => {
+    const row = document.createElement("div");
+    row.className = "poi-legend-row" + (hiddenPoiCategories.has(key) ? " off" : "");
+    const icon = document.createElement("span");
+    icon.className = "poi-legend-icon";
+    icon.style.backgroundImage = `url(${cat.icon})`;
+    const label = document.createElement("span");
+    label.textContent = cat.label;
+    const count = document.createElement("span");
+    count.className = "poi-legend-count";
+    count.textContent = hiddenPoiCategories.has(key) ? "nascosti" : String(counts[key] || 0);
+    row.append(icon, label, count);
+    row.title = "Mostra/nascondi sulla mappa";
+    row.addEventListener("click", () => {
+      if (hiddenPoiCategories.has(key)) hiddenPoiCategories.delete(key);
+      else hiddenPoiCategories.add(key);
+      buildPoiPanel();
+      refreshIconScale();
+    });
+    poiPanelEl.appendChild(row);
+  });
+}
+if (poiBtn && poiPanelEl) {
+  poiBtn.addEventListener("click", () => {
+    const open = poiPanelEl.classList.toggle("open");
+    poiBtn.classList.toggle("active", open);
+    if (open) buildPoiPanel();
+  });
+}
+
 function svgPoint(e) {
   const rect = svg.getBoundingClientRect();
   const cx = e.clientX - rect.left,
@@ -4352,8 +4633,25 @@ function svgPoint(e) {
     y: vb.y + (cy / rect.height) * vb.h,
   };
 }
-function pxToWeeks(dx, dy) {
-  return (Math.hypot(dx, dy) / DIST_SCALE).toFixed(2);
+// The ruler reads distance in UA (same unit fleets move in) plus how many
+// months each fleet archetype needs to cover it, taken straight from
+// FLEET_ARCHETYPES so the two can't drift apart.
+const ARCHETYPE_LABELS = {
+  interceptor: "Intercettore",
+  "ground-support": "Supporto",
+  "arcanic-shield": "Scudo",
+  suppressor: "Soppressore",
+};
+function pxToAU(dx, dy) {
+  return Math.hypot(dx, dy) / DIST_SCALE;
+}
+function rulerTravelLines(au) {
+  return Object.entries(FLEET_ARCHETYPES)
+    .sort((a, b) => b[1].speed - a[1].speed)
+    .map(([key, a]) => {
+      const months = au / a.speed;
+      return `${ARCHETYPE_LABELS[key] || key}: ${months < 10 ? months.toFixed(2) : months.toFixed(1)} mesi`;
+    });
 }
 // Keeps any fixed-position popup fully on-screen regardless of anchor position.
 function clampToViewport(left, top, w, h, pad = 8) {
@@ -4388,9 +4686,9 @@ svg.addEventListener("mousemove", (e) => {
   if (!rulerActive || !rulerStart) return;
   const pt = svgPoint(e);
   drawRulerLine(rulerStart, pt, false);
-  const weeks = pxToWeeks(pt.x - rulerStart.x, pt.y - rulerStart.y);
+  const au = pxToAU(pt.x - rulerStart.x, pt.y - rulerStart.y);
   rulerTooltip.style.display = "block";
-  rulerTooltip.textContent = `${weeks} weeks`;
+  rulerTooltip.textContent = [`${au.toFixed(2)} UA`, ...rulerTravelLines(au)].join("\n");
   const tipRect = rulerTooltip.getBoundingClientRect();
   const clamped = clampToViewport(
     e.clientX + 14,
@@ -4403,7 +4701,7 @@ svg.addEventListener("mousemove", (e) => {
 });
 function drawRulerLine(a, b, final) {
   rulerLayer.innerHTML = "";
-  const weeks = pxToWeeks(b.x - a.x, b.y - a.y);
+  const au = pxToAU(b.x - a.x, b.y - a.y);
   rulerLayer.appendChild(
     el("circle", { cx: a.x, cy: a.y, r: 8, fill: "#ffc840", opacity: "0.9" }),
   );
@@ -4430,27 +4728,41 @@ function drawRulerLine(a, b, final) {
   if (final) {
     const mx = (a.x + b.x) / 2,
       my = (a.y + b.y) / 2;
+    // Sized in world units, so grow it when zoomed out to stay readable.
+    const s = Math.max(1, vb.w / BASE_VB_WIDTH);
+    const lines = [`${au.toFixed(2)} UA`, ...rulerTravelLines(au)];
+    const lineH = 22 * s;
+    const boxW = 250 * s;
+    const boxH = lineH * lines.length + 12 * s;
     const bg = el("rect", {
-      x: mx - 60,
-      y: my - 22,
-      width: 120,
-      height: 28,
-      rx: 6,
+      x: mx - boxW / 2,
+      y: my - boxH / 2,
+      width: boxW,
+      height: boxH,
+      rx: 6 * s,
       fill: "rgba(8,8,22,0.88)",
       stroke: "rgba(255,200,80,0.4)",
-      "stroke-width": "1.5",
+      "stroke-width": 1.5 * s,
     });
     const txt = el("text", {
       x: mx,
-      y: my - 3,
+      y: my - boxH / 2 + 6 * s,
       "text-anchor": "middle",
-      "dominant-baseline": "middle",
       fill: "#ffc840",
-      "font-size": "20",
+      "font-size": 18 * s,
       "font-family": "Courier New, monospace",
       "font-weight": "600",
     });
-    txt.textContent = `${weeks} wk`;
+    lines.forEach((line, i) => {
+      const span = el("tspan", {
+        x: mx,
+        dy: i === 0 ? lineH * 0.8 : lineH,
+        "font-size": (i === 0 ? 20 : 15) * s,
+        fill: i === 0 ? "#ffc840" : "#e8d9a8",
+      });
+      span.textContent = line;
+      txt.appendChild(span);
+    });
     rulerLayer.appendChild(bg);
     rulerLayer.appendChild(txt);
     rulerTooltip.style.display = "none";
@@ -4458,6 +4770,7 @@ function drawRulerLine(a, b, final) {
   }
 }
 window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && bonusAreaFleet) setBonusAreaFleet(null);
   if (e.key === "Escape" && rulerActive) {
     rulerActive = false;
     rulerBtn.classList.remove("active");
@@ -4517,18 +4830,11 @@ function buildSearchIndex() {
       id: b.id,
       name: b.name || b.id,
       color: bodyColor(b),
-      sub: b.type || "",
-    });
-  });
-  (byId.__paths || []).forEach((p) => {
-    const label = p.name || p.ids.join(" → ");
-    index.push({
-      type: "path",
-      id: p.ids[0],
-      name: label,
-      color: pathColor(p),
-      sub: p.type,
-      path: p,
+      sub: poiCategory(b)
+        ? poiCategory(b).label
+        : b.type === "point"
+          ? POINT_KIND.label
+          : b.type || "",
     });
   });
   Object.keys(companiesByName).forEach((name) => {
@@ -4587,27 +4893,6 @@ function focusOnPoint(p) {
   vb.y = p.y - vb.h / 2;
   applyVB();
 }
-function focusOnPath(pathObj) {
-  const positions = computeAllPositions(tick);
-  const pts = pathObj.ids.map((id) => positions[id]).filter(Boolean);
-  if (!pts.length) return;
-  const xs = pts.map((p) => p.x),
-    ys = pts.map((p) => p.y);
-  const minX = Math.min(...xs),
-    maxX = Math.max(...xs);
-  const minY = Math.min(...ys),
-    maxY = Math.max(...ys);
-  const cx = (minX + maxX) / 2,
-    cy = (minY + maxY) / 2;
-  const pad = 200;
-  const newW = Math.max(maxX - minX + pad * 2, vb.w);
-  const newH = Math.max(maxY - minY + pad * 2, vb.h);
-  vb.x = cx - newW / 2;
-  vb.y = cy - newH / 2;
-  vb.w = newW;
-  vb.h = newH;
-  applyVB();
-}
 
 function renderSearchResults(query) {
   searchResults.innerHTML = "";
@@ -4649,14 +4934,6 @@ function selectSearchItem(item) {
   if (item.type === "body") {
     focusOnBody(item.id);
     showInfo(byId[item.id]);
-  } else if (item.type === "path") {
-    focusOnPath(item.path);
-    const positions = computeAllPositions(tick);
-    const pts = item.path.ids.map((id) => positions[id]).filter(Boolean);
-    let totalLen = 0;
-    for (let i = 0; i < pts.length - 1; i++)
-      totalLen += Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
-    showPathInfo(item.path, totalLen);
   } else if (item.type === "company") {
     showFamilyOverlay(item.id);
   } else if (item.type === "leader") {
@@ -4730,7 +5007,7 @@ async function init() {
     diplomacy,
     reveals,
   ] = await Promise.all([
-    fetchMapData("all_info/places.json", { places: [], tradePaths: [] }),
+    fetchMapData("all_info/places.json", { places: [] }),
     fetchMapData("all_info/fleets.json", { stationed: [], fleets: {} }),
     fetchMapData("all_info/companies.json", { companies: [] }),
     fetchMapData("all_info/governi.json", { governi: [] }),
@@ -4846,7 +5123,6 @@ async function init() {
   });
 
   const bodies = placesFile.places || [];
-  const paths = placesFile.tradePaths || [];
   // fleets.json authors fleets grouped by owner family name; flatten back
   // into one array with `.owner` re-attached so every existing
   // fl.owner-based lookup below keeps working unchanged.
@@ -4858,7 +5134,7 @@ async function init() {
     if (fl.id) fleetsById[fl.id] = fl;
   });
   if (bodies.length === 0) return;
-  loadMap(bodies, paths, timeline, fleetsFile.stationed || []);
+  loadMap(bodies, timeline, fleetsFile.stationed || []);
   // Atlas/Craftable both read byId (populated by loadMap), so build after.
   buildAtlasPanel();
   buildCraftPanel();

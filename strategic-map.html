@@ -25,6 +25,10 @@
         <button id="mthNextBtn">⏭</button>
         <button id="resetBtn">🕰️ Corrente</button>
         <button id="rulerBtn">📏 Righello</button>
+        <div id="poiWrapper">
+            <button id="poiBtn">📍 Luoghi</button>
+            <div id="poi-panel" class="toolbar-dropdown"></div>
+        </div>
         <div id="shortcutsWrapper">
             <button id="shortcutsBtn">🖲️ Scorciatoie</button>
             <div id="shortcuts-panel" class="toolbar-dropdown">
@@ -36,7 +40,7 @@
                 <div class="shortcut-row"><kbd>M</kbd><span>Attiva/disattiva il righello</span></div>
                 <div class="shortcut-row"><kbd>←</kbd><kbd>→</kbd><span>Scorri il tempo</span></div>
                 <div class="shortcut-row"><kbd>Q</kbd><span>Torna alla schermata precedente</span></div>
-                <div class="shortcut-row"><kbd>Esc</kbd><span>Chiudi la scheda famiglia / annulla il righello</span>
+                <div class="shortcut-row"><kbd>Esc</kbd><span>Chiudi la scheda famiglia / annulla il righello / nascondi le aree bonus</span>
                 </div>
             </div>
         </div>
@@ -80,6 +84,7 @@
             </defs>
             <g id="bg-stars"></g>
             <g id="orbit-layer"></g>
+            <g id="bonus-area-layer"></g>
             <g id="path-layer"></g>
             <g id="body-layer"></g>
         </svg>

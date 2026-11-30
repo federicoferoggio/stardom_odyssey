@@ -535,12 +535,6 @@ select option {
     line-height: 1.5;
 }
 
-.modifier-groups {
-    display: grid;
-    gap: 12px;
-    margin: 16px 0;
-}
-
 .modifier-group h3 {
     margin: 0 0 7px;
     color: #aeb4be;
@@ -580,13 +574,6 @@ select option {
 
 .modifier-toggle input:disabled {
     cursor: not-allowed;
-}
-
-.modifier-asset-name {
-    color: #e6e7ea;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.4;
 }
 
 .modifier-delta {
@@ -1137,17 +1124,6 @@ svg {
     display: block;
 }
 
-#tickInput {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #f1f2f3;
-    padding: 3px 7px;
-    border-radius: 4px;
-    width: 80px;
-    font-family: inherit;
-    font-size: 16px;
-}
-
 /* Reset native appearance */
 #tickSlider {
     cursor: pointer;
@@ -1243,7 +1219,6 @@ svg {
 }
 
 /* Bottoni nella barra */
-#pasteBtn,
 #rulerBtn,
 #resetBtn {
     background: rgba(255, 255, 255, 0.07);
@@ -1257,7 +1232,6 @@ svg {
     transition: background .2s;
 }
 
-#pasteBtn:hover,
 #rulerBtn:hover {
     background: rgba(255, 255, 255, 0.15);
     color: #fff;
@@ -1301,6 +1275,87 @@ svg {
     bottom: calc(100% + 8px);
     left: 0;
     z-index: 300;
+}
+
+/* ── POINTS OF INTEREST legend / filter (#poiWrapper) ───────────────────────── */
+#poiWrapper {
+    position: relative;
+}
+
+#poiBtn {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #dfe1e4;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+#poiBtn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+#poiBtn.active {
+    background: rgba(79, 152, 163, 0.22);
+    border-color: rgba(79, 152, 163, 0.55);
+    color: #9fd7de;
+}
+
+#poi-panel {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 300;
+    min-width: 230px;
+}
+
+.poi-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 2px;
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+}
+
+.poi-legend-row.off {
+    opacity: 0.4;
+}
+
+.poi-legend-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(10, 10, 28, 0.9) center / 14px 14px no-repeat;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    flex: none;
+}
+
+.poi-legend-count {
+    margin-left: auto;
+    opacity: 0.6;
+    font-size: 12px;
+}
+
+.poi-label {
+    font-size: 12px;
+    fill: rgba(255, 255, 255, 0.62);
+    pointer-events: none;
+    font-family: 'Outfit', sans-serif;
+}
+
+.body-group:hover .poi-label {
+    fill: #fff;
+}
+
+.teleport-mark {
+    font-size: 26px;
+    pointer-events: none;
 }
 
 .asset-card {
@@ -1509,7 +1564,7 @@ svg {
     padding: 4px 10px;
     border-radius: 6px;
     display: none;
-    white-space: nowrap;
+    white-space: pre;
 }
 
 #tickPrevBtn,
@@ -3299,7 +3354,6 @@ svg {
     }
 }
 
-
 /* Persistent  indicator */
 #tickle-mode-indicator {
     display: none;
@@ -3360,7 +3414,6 @@ body.tickle-mode .navigation-menu,
 body.tickle-mode #ruler-tooltip {
     display: none !important;
 }
-
 
 #gm-toast.gm-toast-blue {
     background: linear-gradient(
@@ -3598,11 +3651,6 @@ h4 {
     white-space: nowrap;
 }
 
-.logo-icon {
-    color: var(--text-muted);
-    flex-shrink: 0;
-}
-
 .panel-trigger {
     display: flex;
     align-items: center;
@@ -3758,16 +3806,7 @@ h4 {
     transform: translateX(calc(-100% - 4px));
 }
 
-.right-panel {
-    right: 0;
-    transform: translateX(calc(100% + 4px));
-}
-
 .left-panel.open {
-    transform: translateX(0);
-}
-
-.right-panel.open {
     transform: translateX(0);
 }
 
@@ -4313,15 +4352,6 @@ h4 {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-}
-
-.card-detail-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-3) var(--space-4);
-    border-bottom: 1px solid var(--border);
-    gap: var(--space-3);
 }
 
 .detail-section-title {
@@ -4924,21 +4954,6 @@ h4 {
   border-bottom: none;
   margin-bottom: 0;
 }
-.rules-section-title {
-  font-size: var(--text-xs);
-  color: var(--text-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-  margin-bottom: var(--space-2);
-}
-.rules-section-body {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  list-style: circle;
-  line-height: 1.65;
-}
-
 
 .rules-section h2 {
 	font-size: var(--text-sm);

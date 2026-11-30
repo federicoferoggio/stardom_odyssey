@@ -940,7 +940,7 @@ async function init() {
     ['timeline.json', { currentMonth: 0, months: [] }],
     ['assets.json', { craftAssets: [], familyAssets: [], localizedAssets: [] }],
     ['resources.json', { resources: [] }],
-    ['places.json', { places: [], tradePaths: [] }],
+    ['places.json', { places: [] }],
     ['leaders.json', { leaders: {} }],
     ['traits.json', { traits: [] }],
     ['treaties.json', { pacts: {} }],
