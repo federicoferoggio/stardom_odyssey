@@ -2487,6 +2487,360 @@ svg {
     font-weight: 600;
 }
 
+/* ── Fleet card (info panel) ──────────────────────────────────────────────── */
+#info-fleet {
+    display: none;
+}
+
+.fleet-card {
+    --fleet-color: #4f98a3;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+    font-size: 14px;
+    color: #c5c8cf;
+}
+
+.fleet-type-pill {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #fff;
+    background: color-mix(in srgb, var(--fleet-color) 35%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fleet-color) 70%, transparent);
+    border-radius: 999px;
+    padding: 2px 10px;
+}
+
+.fleet-stat-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.fleet-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 8px;
+    padding: 6px 9px;
+}
+
+.fleet-stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #969ba6;
+}
+
+.fleet-stat-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+.fleet-stat-value small {
+    font-size: 12px;
+    font-weight: 400;
+    color: #a8acb6;
+}
+
+.fleet-status {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    color: #eef0f3;
+    line-height: 1.45;
+}
+
+.fleet-status-icon {
+    flex: none;
+}
+
+.fleet-bonus-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 10px;
+    font-weight: 600;
+}
+
+.fleet-bonus-head.on {
+    color: #9be3a5;
+}
+
+.fleet-bonus-head.off {
+    color: #ffaaa4;
+}
+
+.fleet-bonus-head span {
+    font-weight: 400;
+    color: #a8acb6;
+    font-variant-numeric: tabular-nums;
+}
+
+.fleet-bonus-bar {
+    height: 6px;
+    margin-top: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.fleet-bonus-bar.off {
+    box-shadow: inset 0 0 0 1px rgba(255, 120, 110, 0.6);
+}
+
+.fleet-bonus-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #4f98a3, #9be3a5);
+    transition: width .25s ease;
+}
+
+.fleet-bonus-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #dfe1e4;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid var(--fleet-color);
+    border-radius: 0 6px 6px 0;
+    padding: 6px 10px;
+}
+
+.fleet-section-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #969ba6;
+    margin-bottom: 4px;
+}
+
+.fleet-route-row {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.fleet-route-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0b0f17;
+    background: var(--fleet-color);
+}
+
+.fleet-route-row.arcane .fleet-route-num {
+    background: #c58bff;
+}
+
+.fleet-route-eta {
+    font-size: 12px;
+    color: #a8acb6;
+    font-variant-numeric: tabular-nums;
+}
+
+.fleet-route-note {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #a8acb6;
+}
+
+.fleet-warnings {
+    font-size: 13px;
+    color: #ffcf8a;
+}
+
+.fleet-warnings:empty,
+.fleet-route:empty,
+.fleet-bonus:empty {
+    display: none;
+}
+
+.fleet-warn-more {
+    color: #a8acb6;
+}
+
+.fleet-overlay-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: -4px;
+}
+
+.fleet-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font: inherit;
+    font-size: 13px;
+    color: #a8acb6;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 3px 11px 3px 8px;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+}
+
+.fleet-pill.on {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: color-mix(in srgb, var(--fleet-color) 70%, transparent);
+}
+
+.fleet-pill:focus-visible {
+    outline: 2px solid var(--teal-light);
+    outline-offset: 2px;
+}
+
+.fleet-pill-swatch {
+    width: 16px;
+    height: 10px;
+    flex: none;
+    opacity: .45;
+}
+
+.fleet-pill.on .fleet-pill-swatch {
+    opacity: 1;
+}
+
+.swatch-route {
+    border-top: 3px dotted var(--fleet-color);
+    height: 0;
+}
+
+.swatch-range {
+    border: 1.5px dashed var(--fleet-color);
+    border-radius: 50%;
+}
+
+.swatch-bonus {
+    background: color-mix(in srgb, var(--fleet-color) 30%, transparent);
+    border: 1px solid var(--fleet-color);
+    border-radius: 50%;
+}
+
+.fleet-sim {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.fleet-sim-head {
+    font-weight: 600;
+    color: #eef0f3;
+}
+
+.fleet-sim-month {
+    font-weight: 400;
+    font-size: 12px;
+    color: #a8acb6;
+    margin-left: 4px;
+}
+
+.fleet-sim-filter,
+.fleet-sim-target {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 13px;
+    color: #f1f2f3;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+.fleet-sim-target option,
+.fleet-sim-target optgroup {
+    background: #12161f;
+    color: #f1f2f3;
+}
+
+.fleet-sim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.fleet-sim-actions button {
+    font: inherit;
+    font-size: 13px;
+    color: #9fd7de;
+    background: rgba(79, 152, 163, 0.15);
+    border: 1px solid rgba(79, 152, 163, 0.4);
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+.fleet-sim-actions button:hover {
+    background: rgba(79, 152, 163, 0.28);
+}
+
+.fleet-sim-actions .fleet-sim-run {
+    color: #06262b;
+    background: #4f98a3;
+    border-color: #4f98a3;
+    font-weight: 600;
+}
+
+.fleet-sim-actions .fleet-sim-pick.active {
+    color: #06262b;
+    background: #ffd76b;
+    border-color: #ffd76b;
+}
+
+.fleet-sim-result:empty {
+    display: none;
+}
+
+.fleet-sim-outcome {
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.fleet-sim-outcome.ok {
+    color: #9be3a5;
+}
+
+.fleet-sim-outcome.bad {
+    color: #ffaaa4;
+}
+
+.fleet-sim-line {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 3px;
+}
+
+.fleet-sim-hint,
+.fleet-sim-note {
+    font-size: 12px;
+    color: #a8acb6;
+    margin-top: 4px;
+}
+
 /* Treaties */
 #family-treaties-list {
     display: flex;

@@ -1,12 +1,45 @@
 {
-  "_howto": "Everything about where every family's military currently is -- the 'changes constantly' tier (unlike places.json, which are the never/rarely-changes tiers and no longer carry a fleets field at all). Two categories: 'stationed' = anonymous fleets sitting at a body right now, no identity, never move on their own (bodyId + fleets array of owner names) -- supported but no longer auto-seeded; every family now starts with real NAMED fleets instead (see below). 'fleets' = NAMED, orderable fleets, now grouped into an object keyed by owner family name (each value an array of that family's fleets, owner no longer repeated per-fleet) -- give one an id (unique, kebab-case) and a chronological 'orders' list mixing move/disable/enable entries: {month, action:'move', target} where target is a body id, another fleet's id (fleet-vs-fleet intercept), or the literal 'home'; or {month, action:'disable'} / {month, action:'enable'}. A move order's month is the EARLIEST possible departure, not a fixed one -- arrival is never authored, it's solved as a real intercept problem against the target's live/orbiting position using the fleet's own 'speed' (AU/month, defaults to 4 if omitted). 'maxDistance' (AU, same unit as speed, null/omitted = uncapped) caps how far a single order can travel in one leg -- if the target isn't reachable within that range yet, the fleet WAITS in place (still tracked live at wherever it's parked) until the first month it comes into range, then departs; only flagged in the family overlay if no in-range launch window is ever found. Before its first order a named fleet sits at its owner's home planet, UNLESS it has an optional 'startBody' field naming a different body id to start at instead. Between orders it holds wherever the last one resolved it to; disable/enable mark an inactive (ghosted) window without deleting the fleet, and any move order whose month falls inside one is inertly skipped. SPEED/MAXDISTANCE/BONUSRANGE/BONUS: a fleet just names a 'type' (one of the archetype keys in strategic-map.js's FLEET_ARCHETYPES -- currently 'interceptor', 'suppressor', 'ground-support', 'arcanic-shield') and gets that archetype's speed/maxDistance/bonusRange/bonus for free -- no need to fill these in per fleet any more. 'bonusRange' (AU, separate from maxDistance) is how far from its OWN home planet a fleet can be while its 'bonus' (free-text, shown on a planet's info panel while the fleet is parked there, informational only) still counts as active -- the map computes and shows this live (Bonus attivo/inattivo). A 'legendary'/special fleet can still override any one of these four fields by just writing it directly on the fleet -- its mere presence (even set to null/'') wins over the archetype's default for that field only; the 4 fleets with unique hand-written bonus text (lunicaflotta, rivera-originale, shawel-crociata, ousssek-flotta-1) do this and have no 'type' at all. Fleet count is no longer might-capped -- generating a new fleet is a roleplay/dice action (see script.js's 'Genera Flotta'), not something this file enforces a limit on.",
+  "_howto": "Where every family's named fleets are and what they've been ordered to do. Everything that can be calculated (routes, stops, arrival months, support, bonus on/off) is worked out by fleet-engine.js when the map loads; this file only holds what the GM decides. archetypes: shared stats by fleet type -- label, speed (AU/month), range (AU: the longest single jump between two stops), bonusRange (AU: the fleet is 'supported' and its bonus active within this distance of its home planet or one of its family's military bases), bonus (text). A fleet names its 'type'; writing speed/range/bonusRange/bonus on the fleet itself overrides that one field (a field present even as null wins). fleets: grouped by owner family. Each fleet: id (unique, kebab-case), name, type, spawn {month, at} (month null = in service since the start of the campaign; otherwise the month it enters service, which must be the home planet or one of the family's military bases -- Genera Flotta takes max(2, 12 - Height - Width) months after the roll), orders. orders, chronological, each {month, action, ...}: 'move' {target: place id or 'home'} -- routed automatically through open stops (own places, plus any place whose owner's opinion of you is 0 or higher; points of interest are never stops), arcane labs of your family or allies link for free; 'follow' {target: fleet id} -- chase it; on contact (0.2 AU) both fleets freeze until their next order if the target's owner dislikes the chaser, otherwise the chaser escorts it; 'teleport' {target: own military base id} -- Salto di Richiamo after a successful Might 10 roll; 'disable' {height} -- the fleet retreats to the nearest open stop and is blocked max(3, height) months after arriving (halved, rounded down, with Accordo Spelljammer); 'destroy' -- removed for good (a rebuilt fleet is a new entry with its own spawn). A later order always interrupts the current one. A move with no possible route is rejected (shown with a warning) and retried when opinions change. Orders dated while a fleet is disabled run when its block ends (the latest wins).",
+  "archetypes": {
+    "interceptor": {
+      "label": "Intercettore",
+      "speed": 8,
+      "range": 10,
+      "bonusRange": 24,
+      "bonus": "Quando questa flotta ingaggia un'altra flotta in combattimento, ottiene +1d a Might per il tiro d'attacco."
+    },
+    "suppressor": {
+      "label": "Soppressore",
+      "speed": 2,
+      "range": 16,
+      "bonusRange": 16,
+      "bonus": "Finché orbita attorno a un pianeta nemico, ogni tiro nemico che coinvolge Territory su quel corpo subisce -1d."
+    },
+    "ground-support": {
+      "label": "Supporto",
+      "speed": 4,
+      "range": 10,
+      "bonusRange": 8,
+      "bonus": "Per ogni cobattimento di tipo esercito contro esercito su questo corpo, ottieni 750 punti schieramento aggiuntivi."
+    },
+    "arcanic-shield": {
+      "label": "Scudo",
+      "speed": 4,
+      "range": 12,
+      "bonusRange": 16,
+      "bonus": "Finché questa flotta orbita attorno a un pianeta, né tu né il nemico potete usare la fase Poteri su quel corpo."
+    }
+  },
   "fleets": {
     "La Mano": [
       {
         "id": "lunicaflotta",
         "name": "L'Unica Flotta",
         "type": "suppressor",
-        "startBody": "elbethel",
+        "spawn": {
+          "month": null,
+          "at": "elbethel"
+        },
         "orders": [
           {
             "month": 10214,
@@ -26,7 +59,10 @@
         "id": "rivera-originale",
         "name": "Sanguinii di Ahleza",
         "type": "interceptor",
-        "startBody": "allenia",
+        "spawn": {
+          "month": null,
+          "at": "allenia"
+        },
         "orders": [
           {
             "month": 10214,
@@ -46,7 +82,10 @@
         "id": "shawel-crociata",
         "name": "Rifornitori",
         "type": "arcanic-shield",
-        "startBody": "enides",
+        "spawn": {
+          "month": null,
+          "at": "enides"
+        },
         "orders": [
           {
             "month": 10214,
@@ -66,10 +105,14 @@
         "id": "wueng-flotta-1",
         "name": "Spada di Bane",
         "type": "interceptor",
+        "spawn": {
+          "month": null,
+          "at": "draconia"
+        },
         "orders": [
           {
             "month": 10225,
-            "action": "move",
+            "action": "follow",
             "target": "gith-flotta-1"
           },
           {
@@ -77,47 +120,57 @@
             "action": "move",
             "target": "enides"
           }
-        ],
-        "startBody": "draconia"
+        ]
       },
       {
         "id": "wueng-flotta-2",
         "name": "Lancia di Bane",
         "type": "suppressor",
+        "spawn": {
+          "month": null,
+          "at": "draconia"
+        },
         "orders": [
           {
             "month": 10227,
             "action": "move",
             "target": "iltiratore"
           }
-        ],
-        "startBody": "draconia",
-        "speed": 2,
-        "maxDistance": 600
+        ]
       },
       {
         "id": "wueng-flotta-3",
         "name": "Scudo di Bane",
         "type": "arcanic-shield",
-        "startBody": "draconia"
+        "spawn": {
+          "month": null,
+          "at": "draconia"
+        },
+        "orders": []
       },
       {
         "id": "wueng-flotta-4",
         "name": "Arco di Bane",
         "type": "interceptor",
-        "orders": [],
-        "startBody": "iltiratore"
+        "spawn": {
+          "month": null,
+          "at": "iltiratore"
+        },
+        "orders": []
       }
     ],
     "Ntsu": [
       {
         "id": "ntsu-flotta-1",
         "name": "Professorato Armato",
-        "speed": 20,
-        "maxDistance": 400,
-        "bonusRange": 1000,
+        "speed": 8,
+        "range": 20,
+        "bonusRange": 32,
         "bonus": "Quando orbita un sistema, riduci di 1 tutte le statistiche avversarie su quel pianeta. Inoltre, ogni spell slot sopra il livello 5 non è usabile da nemici, e i nemici non possono usare la power phase.",
-        "startBody": "ion",
+        "spawn": {
+          "month": null,
+          "at": "ion"
+        },
         "orders": [
           {
             "month": 10213,
@@ -132,7 +185,10 @@
         "id": "gith-flotta-1",
         "name": "Flottiglia X'nol",
         "type": "interceptor",
-        "startBody": "githcrechexller",
+        "spawn": {
+          "month": null,
+          "at": "githcrechexller"
+        },
         "orders": [
           {
             "month": 10222,
@@ -160,6 +216,10 @@
         "id": "gith-flotta-2",
         "name": "Flottiglia X'uel",
         "type": "interceptor",
+        "spawn": {
+          "month": null,
+          "at": "githcrechexller"
+        },
         "orders": []
       }
     ],
@@ -168,26 +228,36 @@
         "id": "mitsumoro-flotta-1",
         "name": "Ultraflotta A",
         "type": "ground-support",
+        "spawn": {
+          "month": null,
+          "at": "jetaras"
+        },
         "orders": [
           {
             "month": 10213,
             "action": "move",
             "target": "neres"
           }
-        ],
-        "startBody": "jetaras"
+        ]
       },
       {
         "id": "mitsumoro-flotta-2",
         "name": "Ultraflotta B",
         "type": "ground-support",
-        "orders": [],
-        "startBody": "jetaras"
+        "spawn": {
+          "month": null,
+          "at": "jetaras"
+        },
+        "orders": []
       },
       {
         "id": "mitsumoro-flotta-3",
         "name": "Ultraflotta C",
         "type": "ground-support",
+        "spawn": {
+          "month": null,
+          "at": "jetaras"
+        },
         "orders": [
           {
             "month": 10227,
@@ -199,17 +269,15 @@
       {
         "id": "mitsumoro-flotta-4",
         "name": "ULTRAFLOTTA",
-        "speed": 100,
-        "maxDistance": 1000,
-        "bonusRange": 2000,
+        "speed": 12,
+        "range": 24,
+        "bonusRange": 48,
         "bonus": "Questa flotta non può essere usata per lanciare invasioni (Attacco): mentre la flotta orbita questo pianeta, togli due dadi dai risultati di ogni azione che tu scegli che avviene su questo pianeta.",
-        "startBody": "saltar",
+        "spawn": {
+          "month": null,
+          "at": "saltar"
+        },
         "orders": [
-          {
-            "month": 10228,
-            "action": "move",
-            "target": "elbethel"
-          },
           {
             "month": 10227,
             "action": "move",
@@ -223,14 +291,20 @@
         "id": "ousssek-flotta-1",
         "name": "Sparassidae",
         "type": "arcanic-shield",
-        "startBody": "saltar",
+        "spawn": {
+          "month": null,
+          "at": "saltar"
+        },
         "orders": []
       },
       {
         "id": "ousssek-flotta-2",
         "name": "Salticidae",
         "type": "ground-support",
-        "startBody": "saltar",
+        "spawn": {
+          "month": null,
+          "at": "saltar"
+        },
         "orders": [
           {
             "month": 10226,
@@ -243,7 +317,10 @@
         "id": "ousssek-flotta-3",
         "name": "Tarantole",
         "type": "interceptor",
-        "startBody": "saltar",
+        "spawn": {
+          "month": null,
+          "at": "saltar"
+        },
         "orders": [
           {
             "month": 10224,
@@ -258,6 +335,10 @@
         "id": "grayshine-flotta-1",
         "name": "Erario Blindato",
         "type": "ground-support",
+        "spawn": {
+          "month": null,
+          "at": "enov"
+        },
         "orders": []
       }
     ],
@@ -266,25 +347,27 @@
         "id": "caillot-flotta-1",
         "name": "Falce Dorata",
         "type": "ground-support",
+        "spawn": {
+          "month": null,
+          "at": "tebara"
+        },
         "orders": [
           {
             "month": 10214,
             "action": "move",
             "target": "promeneus"
           }
-        ],
-        "startBody": "tebara"
+        ]
       },
       {
         "id": "caillot-flotta-2",
         "name": "Custode delle Stelle",
         "type": "arcanic-shield",
+        "spawn": {
+          "month": null,
+          "at": "tebara"
+        },
         "orders": [
-          {
-            "month": 10227,
-            "action": "move",
-            "target": "aepra"
-          },
           {
             "month": 10227,
             "action": "move",
@@ -298,19 +381,26 @@
         "id": "amoako-flotta-1",
         "name": "Velo Arcano",
         "type": "arcanic-shield",
+        "spawn": {
+          "month": null,
+          "at": "wandacker"
+        },
         "orders": [
           {
             "month": 10214,
             "action": "move",
             "target": "promeneus"
           }
-        ],
-        "startBody": "wandacker"
+        ]
       },
       {
         "id": "amoako-flotta-2",
         "name": "Tempesta Nera",
         "type": "interceptor",
+        "spawn": {
+          "month": null,
+          "at": "wandacker"
+        },
         "orders": []
       }
     ],
@@ -319,6 +409,10 @@
         "id": "zolinath-flotta-1",
         "name": "Lama della Legge",
         "type": "suppressor",
+        "spawn": {
+          "month": null,
+          "at": "zimurn"
+        },
         "orders": [
           {
             "month": 10227,
@@ -331,6 +425,10 @@
         "id": "zolinath-flotta-2",
         "name": "Giuramento Infranto",
         "type": "suppressor",
+        "spawn": {
+          "month": null,
+          "at": "zimurn"
+        },
         "orders": []
       }
     ],
@@ -339,6 +437,10 @@
         "id": "sifu-flotta-1",
         "name": "Argine Spezzato",
         "type": "ground-support",
+        "spawn": {
+          "month": null,
+          "at": "calichi"
+        },
         "orders": [
           {
             "month": 10227,
@@ -353,6 +455,10 @@
         "id": "rasaily-flotta-1",
         "name": "Furia degli Orchi",
         "type": "suppressor",
+        "spawn": {
+          "month": null,
+          "at": "tithion"
+        },
         "orders": [
           {
             "month": 10225,
@@ -365,6 +471,10 @@
         "id": "rasaily-flotta-2",
         "name": "Corvo di Ferro",
         "type": "suppressor",
+        "spawn": {
+          "month": null,
+          "at": "tithion"
+        },
         "orders": []
       }
     ],
@@ -373,6 +483,10 @@
         "id": "kesk-flotta-1",
         "name": "Manto Oscuro",
         "type": "arcanic-shield",
+        "spawn": {
+          "month": null,
+          "at": "hophus"
+        },
         "orders": []
       }
     ],
@@ -381,12 +495,20 @@
         "id": "carxus-flotta-1",
         "name": "Onda d'Acciaio",
         "type": "interceptor",
+        "spawn": {
+          "month": null,
+          "at": "tophadus"
+        },
         "orders": []
       },
       {
         "id": "carxus-flotta-2",
         "name": "Ultimo Bastione",
         "type": "arcanic-shield",
+        "spawn": {
+          "month": null,
+          "at": "tophadus"
+        },
         "orders": []
       }
     ],
@@ -395,6 +517,10 @@
         "id": "stozav-flotta-1",
         "name": "Bruma Inebriante",
         "type": "interceptor",
+        "spawn": {
+          "month": null,
+          "at": "hoter"
+        },
         "orders": []
       }
     ],
@@ -403,6 +529,10 @@
         "id": "hai-flotta-1",
         "name": "Tregua Fragile",
         "type": "ground-support",
+        "spawn": {
+          "month": null,
+          "at": "aepra"
+        },
         "orders": []
       }
     ],
@@ -411,6 +541,10 @@
         "id": "sudriz-flotta-1",
         "name": "Fucina Fiammeggiante",
         "type": "ground-support",
+        "spawn": {
+          "month": null,
+          "at": "hellcoast"
+        },
         "orders": []
       }
     ],
@@ -419,18 +553,30 @@
         "id": "eretici-flotta-1",
         "name": "Scisma Proibito",
         "type": "arcanic-shield",
+        "spawn": {
+          "month": null,
+          "at": "xan"
+        },
         "orders": []
       },
       {
         "id": "eretici-flotta-2",
         "name": "Spina del Cielo",
         "type": "interceptor",
+        "spawn": {
+          "month": null,
+          "at": "xan"
+        },
         "orders": []
       },
       {
         "id": "eretici-flotta-3",
         "name": "Anatema Vivente",
         "type": "arcanic-shield",
+        "spawn": {
+          "month": null,
+          "at": "xan"
+        },
         "orders": []
       }
     ]

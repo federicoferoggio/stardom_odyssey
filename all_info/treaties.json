@@ -318,7 +318,7 @@
         "name": "Riserve di Spelljammer",
         "type": "Permanente",
         "description": "I Carxus permettono l'accesso per questa famiglia a tutti gli armamenti migliori.",
-        "effect": "Durante un tiro di Genera Flotta, puoi creare flotte con abilità. Inoltre puoi dimezzare tutti i tempi di rigenerazione per la flotta."
+        "effect": "Durante un tiro di Genera Flotta, puoi creare flotte con abilità. Inoltre, quando una tua flotta è disabilitata, il tempo per cui resta bloccata è dimezzato (arrotondato per difetto)."
       },
       "holders": [
         {

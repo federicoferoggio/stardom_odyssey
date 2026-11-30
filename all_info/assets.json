@@ -55,7 +55,7 @@
       "name": "Arsenale Runico Nazionale",
       "type": "Militare",
       "generationTime": "24 mesi",
-      "description": "Hai una flotta aggiuntiva disponibile. Questa flotta non può essere usata per lanciare invasioni (Attacco), ma porta con sè un bonus definito come: 'mentre la flotta orbita questo pianeta, togli due dadi dai risultati di ogni azione che tu scegli che avviene su questo pianeta'. La flotta ha velocità 100 e distanza massima e distanza di attivazione di 1000 e 2000 rispettivamente. La flotta sparisce se statica per 3 mesi.",
+      "description": "Hai una flotta aggiuntiva disponibile. Questa flotta non può essere usata per lanciare invasioni (Attacco), ma porta con sè un bonus definito come: 'mentre la flotta orbita questo pianeta, togli due dadi dai risultati di ogni azione che tu scegli che avviene su questo pianeta'. La flotta ha velocità 12, salto massimo di 24 UA e raggio di supporto di 48 UA. La flotta sparisce se statica per 3 mesi.",
       "requirementIds": [
         "knotime"
       ]
@@ -128,7 +128,7 @@
       "name": "Portali di Traslazione",
       "type": "Arcano",
       "generationTime": "6 mesi",
-      "description": "Quando effettui un Attacco con l'obiettivo di Disingaggio, doppia la distanza e la durata per cui la spelljammer nemica si deve allontanare nel caso di una tua vittoria.",
+      "description": "Quando effettui un Attacco con l'obiettivo di Disingaggio, doppia la durata (Height) per cui la flotta nemica resta bloccata nel caso di una tua vittoria.",
       "requirementIds": [
         "adamantine",
         "livinohorite",

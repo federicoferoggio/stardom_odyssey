@@ -1007,7 +1007,11 @@ async function init() {
   treatyGrantedAssets = getTreatyGrantedAssets(activePacts);
   const fleetsByOwner = data['fleets.json'].fleets || {};
   const handFleetsKey = Object.keys(fleetsByOwner).find((owner) => normalise(owner) === normalise(HAND_NAME));
-  fleetCount = handFleetsKey ? fleetsByOwner[handFleetsKey].length : 0;
+  // Destroyed fleets stay in fleets.json (with a 'destroy' order) but no
+  // longer count as owned.
+  fleetCount = handFleetsKey
+    ? fleetsByOwner[handFleetsKey].filter((f) => !(f.orders || []).some((o) => o.action === 'destroy')).length
+    : 0;
 
   renderFamilyAssets();
   renderCourt();

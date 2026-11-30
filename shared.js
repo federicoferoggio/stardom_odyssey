@@ -177,7 +177,7 @@ const ACTIONS = {
     needsOpponent: true,
   },
   'Genera Flotta': {
-    description: 'Sviluppa e potenzia le capacità militari della Compagnia. Forma una nuova flotta, che dovrà essere nominata e assegnata dal GM.',
+    description: 'Sviluppa e potenzia le capacità militari della Compagnia. Forma una nuova flotta, che dovrà essere nominata e assegnata dal GM: entra in servizio dopo 12 − Height − Width mesi (minimo 2) sul pianeta natale o in una base militare della famiglia. Una flotta distrutta si ricostruisce allo stesso modo.',
     rolls: ['might', 'treasure'],
   },
   'Aumento Stat (Might)': {
@@ -205,7 +205,7 @@ const WAR_REASONS = [
   { name: 'Destabilizzazione', description: '-1 Sovereignty all’avversario in caso di vittoria.' },
   { name: 'Preattacco', description: 'Riduzione della Might avversaria in caso di vittoria: Height / 2 determina di quanto scende la Might; Width determina per quanti mesi resta ridotta.' },
   { name: 'Conquista Risorsa', description: 'Acquisisci una risorsa dell’avversario se è narrativamente conquistabile.' },
-  { name: 'Disingaggio', description: 'Disabilita una flotta nemica: Height determina per quanti mesi resta disabilitata; Width determina di quanto (in UA) deve ritirarsi.' },
+  { name: 'Disingaggio', description: 'Disabilita una flotta nemica: ripiega sullo scalo aperto più vicino (proprio, neutrale o di una famiglia con opinione ≥ 0 verso di lei) e vi resta bloccata per Height mesi dall’arrivo, minimo 3 (dimezzati, per difetto, con l’Accordo Spelljammer).' },
 ];
 
 // ─── Glossary tooltips ────────────────────────────────────────────────────────
