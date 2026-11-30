@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="69 96.96 510 291.96">
+  <title>Lancia</title>
+  <g stroke="#858585ab" stroke-width="2">
+    <rect x="70" y="98.33" width="70" height="70" fill="none"/>
+    <rect x="143" y="98.33" width="70" height="70" fill="none"/>
+    <rect x="216" y="98.33" width="70" height="70" fill="none"/>
+    <rect x="70" y="171.33" width="70" height="70" fill="none"/>
+    <rect x="143" y="171.33" width="70" height="70" fill="none"/>
+    <rect x="216" y="171.33" width="70" height="70" fill="#ffffaa"/>
+    <rect x="70" y="244.5" width="70" height="70" fill="none"/>
+    <rect x="143" y="244.5" width="70" height="70" fill="#ffffaa"/>
+    <rect x="70" y="317.5" width="70" height="70" fill="#ffffaa"/>
+    <rect x="143" y="317.5" width="70" height="70" fill="#ffffaa"/>
+    <rect x="216" y="317.5" width="70" height="70" fill="#ffffaa"/>
+    <rect x="289" y="98.08" width="70" height="70" fill="#ffffaa"/>
+    <rect x="289" y="171.08" width="70" height="70" fill="#ffffaa"/>
+    <rect x="289" y="244.25" width="70" height="70" fill="#ffffaa"/>
+    <rect x="289" y="317.92" width="70" height="70" fill="#ffffaa"/>
+    <rect x="362" y="98.21" width="70" height="70" fill="none"/>
+    <rect x="435" y="98.21" width="70" height="70" fill="none"/>
+    <rect x="362" y="171.21" width="70" height="70" fill="#ffffaa"/>
+    <rect x="435" y="171.21" width="70" height="70" fill="none"/>
+    <rect x="362" y="244.38" width="70" height="70" fill="#ffffaa"/>
+    <rect x="435" y="244.38" width="70" height="70" fill="#ffffaa"/>
+    <rect x="362" y="317.38" width="70" height="70" fill="#ffffaa"/>
+    <rect x="435" y="317.38" width="70" height="70" fill="#ffffaa"/>
+    <rect x="508" y="97.96" width="70" height="70" fill="none"/>
+    <rect x="508" y="170.96" width="70" height="70" fill="none"/>
+    <rect x="508" y="244.13" width="70" height="70" fill="none"/>
+    <rect x="508" y="317.13" width="70" height="70" fill="#ffffaa"/>
+    <rect x="216" y="244.5" width="70" height="70" fill="#ffffaa"/>
+  </g>
+</svg>

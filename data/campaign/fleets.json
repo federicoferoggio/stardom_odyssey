@@ -1,0 +1,547 @@
+[
+  {
+    "id": "lunicaflotta",
+    "owner": "La Mano",
+    "name": "L'Unica Flotta",
+    "type": "suppressor",
+    "spawn": {
+      "month": null,
+      "at": "elbethel"
+    },
+    "orders": [
+      {
+        "month": 10214,
+        "action": "move",
+        "target": "promeneus"
+      },
+      {
+        "month": 10224,
+        "action": "move",
+        "target": "elbethel"
+      }
+    ]
+  },
+  {
+    "id": "rivera-originale",
+    "owner": "Rivera",
+    "name": "Sanguinii di Ahleza",
+    "type": "interceptor",
+    "spawn": {
+      "month": null,
+      "at": "allenia"
+    },
+    "orders": [
+      {
+        "month": 10214,
+        "action": "move",
+        "target": "promeneus"
+      },
+      {
+        "month": 10224,
+        "action": "move",
+        "target": "allenia"
+      }
+    ]
+  },
+  {
+    "id": "shawel-crociata",
+    "owner": "Shawel",
+    "name": "Rifornitori",
+    "type": "arcanic-shield",
+    "spawn": {
+      "month": null,
+      "at": "enides"
+    },
+    "orders": [
+      {
+        "month": 10214,
+        "action": "move",
+        "target": "promeneus"
+      },
+      {
+        "month": 10224,
+        "action": "move",
+        "target": "enides"
+      }
+    ]
+  },
+  {
+    "id": "wueng-flotta-1",
+    "owner": "Wueng",
+    "name": "Spada di Bane",
+    "type": "interceptor",
+    "spawn": {
+      "month": null,
+      "at": "draconia"
+    },
+    "orders": [
+      {
+        "month": 10225,
+        "action": "follow",
+        "target": "gith-flotta-1"
+      },
+      {
+        "month": 10227.5,
+        "action": "move",
+        "target": "enides"
+      }
+    ]
+  },
+  {
+    "id": "wueng-flotta-2",
+    "owner": "Wueng",
+    "name": "Lancia di Bane",
+    "type": "suppressor",
+    "spawn": {
+      "month": null,
+      "at": "draconia"
+    },
+    "orders": [
+      {
+        "month": 10227,
+        "action": "move",
+        "target": "iltiratore"
+      }
+    ]
+  },
+  {
+    "id": "wueng-flotta-3",
+    "owner": "Wueng",
+    "name": "Scudo di Bane",
+    "type": "arcanic-shield",
+    "spawn": {
+      "month": null,
+      "at": "draconia"
+    },
+    "orders": []
+  },
+  {
+    "id": "wueng-flotta-4",
+    "owner": "Wueng",
+    "name": "Arco di Bane",
+    "type": "interceptor",
+    "spawn": {
+      "month": null,
+      "at": "iltiratore"
+    },
+    "orders": []
+  },
+  {
+    "id": "ntsu-flotta-1",
+    "owner": "Ntsu",
+    "name": "Professorato Armato",
+    "speed": 16,
+    "range": 20,
+    "bonusRange": 32,
+    "bonus": "Quando orbita un sistema, riduci di 1 tutte le statistiche avversarie su quel pianeta. Inoltre, ogni spell slot sopra il livello 5 non è usabile da nemici, e i nemici non possono usare la power phase.",
+    "spawn": {
+      "month": null,
+      "at": "ion"
+    },
+    "orders": [
+      {
+        "month": 10213,
+        "action": "move",
+        "target": "neres"
+      }
+    ]
+  },
+  {
+    "id": "gith-flotta-1",
+    "owner": "Gith",
+    "name": "Flottiglia X'nol",
+    "type": "interceptor",
+    "spawn": {
+      "month": null,
+      "at": "githcrechexller"
+    },
+    "orders": [
+      {
+        "month": 10222,
+        "action": "move",
+        "target": "stazioneminerariafsm1s"
+      },
+      {
+        "month": 10225,
+        "action": "move",
+        "target": "protblanc"
+      },
+      {
+        "month": 10226,
+        "action": "move",
+        "target": "stazioneminerariafsm4ogs"
+      },
+      {
+        "month": 10226.2,
+        "action": "move",
+        "target": "elbethel"
+      }
+    ]
+  },
+  {
+    "id": "gith-flotta-2",
+    "owner": "Gith",
+    "name": "Flottiglia X'uel",
+    "type": "interceptor",
+    "spawn": {
+      "month": null,
+      "at": "githcrechexller"
+    },
+    "orders": []
+  },
+  {
+    "id": "mitsumoro-flotta-1",
+    "owner": "Mitsumoro",
+    "name": "Ultraflotta A",
+    "type": "ground-support",
+    "spawn": {
+      "month": null,
+      "at": "jetaras"
+    },
+    "orders": [
+      {
+        "month": 10213,
+        "action": "move",
+        "target": "neres"
+      }
+    ]
+  },
+  {
+    "id": "mitsumoro-flotta-2",
+    "owner": "Mitsumoro",
+    "name": "Ultraflotta B",
+    "type": "ground-support",
+    "spawn": {
+      "month": null,
+      "at": "jetaras"
+    },
+    "orders": []
+  },
+  {
+    "id": "mitsumoro-flotta-3",
+    "owner": "Mitsumoro",
+    "name": "Ultraflotta C",
+    "type": "ground-support",
+    "spawn": {
+      "month": null,
+      "at": "jetaras"
+    },
+    "orders": [
+      {
+        "month": 10227,
+        "action": "move",
+        "target": "protblanc"
+      }
+    ]
+  },
+  {
+    "id": "mitsumoro-flotta-4",
+    "owner": "Mitsumoro",
+    "name": "ULTRAFLOTTA",
+    "speed": 24,
+    "range": 24,
+    "bonusRange": 48,
+    "bonus": "Questa flotta non può essere usata per lanciare invasioni (Attacco): mentre la flotta orbita questo pianeta, togli due dadi dai risultati di ogni azione che tu scegli che avviene su questo pianeta.",
+    "spawn": {
+      "month": null,
+      "at": "saltar"
+    },
+    "orders": [
+      {
+        "month": 10227,
+        "action": "move",
+        "target": "elbethel"
+      }
+    ]
+  },
+  {
+    "id": "ousssek-flotta-1",
+    "owner": "Ousssek",
+    "name": "Sparassidae",
+    "type": "arcanic-shield",
+    "spawn": {
+      "month": null,
+      "at": "saltar"
+    },
+    "orders": []
+  },
+  {
+    "id": "ousssek-flotta-2",
+    "owner": "Ousssek",
+    "name": "Salticidae",
+    "type": "ground-support",
+    "spawn": {
+      "month": null,
+      "at": "saltar"
+    },
+    "orders": [
+      {
+        "month": 10226,
+        "action": "move",
+        "target": "elbethel"
+      }
+    ]
+  },
+  {
+    "id": "ousssek-flotta-3",
+    "owner": "Ousssek",
+    "name": "Tarantole",
+    "type": "interceptor",
+    "spawn": {
+      "month": null,
+      "at": "saltar"
+    },
+    "orders": [
+      {
+        "month": 10224,
+        "action": "move",
+        "target": "aepra"
+      }
+    ]
+  },
+  {
+    "id": "grayshine-flotta-1",
+    "owner": "Grayshine",
+    "name": "Erario Blindato",
+    "type": "ground-support",
+    "spawn": {
+      "month": null,
+      "at": "enov"
+    },
+    "orders": []
+  },
+  {
+    "id": "caillot-flotta-1",
+    "owner": "Caillot",
+    "name": "Falce Dorata",
+    "type": "ground-support",
+    "spawn": {
+      "month": null,
+      "at": "tebara"
+    },
+    "orders": [
+      {
+        "month": 10214,
+        "action": "move",
+        "target": "promeneus"
+      }
+    ]
+  },
+  {
+    "id": "caillot-flotta-2",
+    "owner": "Caillot",
+    "name": "Custode delle Stelle",
+    "type": "arcanic-shield",
+    "spawn": {
+      "month": null,
+      "at": "tebara"
+    },
+    "orders": [
+      {
+        "month": 10227,
+        "action": "move",
+        "target": "tebara"
+      }
+    ]
+  },
+  {
+    "id": "amoako-flotta-1",
+    "owner": "Amoako",
+    "name": "Velo Arcano",
+    "type": "arcanic-shield",
+    "spawn": {
+      "month": null,
+      "at": "wandacker"
+    },
+    "orders": [
+      {
+        "month": 10214,
+        "action": "move",
+        "target": "promeneus"
+      }
+    ]
+  },
+  {
+    "id": "amoako-flotta-2",
+    "owner": "Amoako",
+    "name": "Tempesta Nera",
+    "type": "interceptor",
+    "spawn": {
+      "month": null,
+      "at": "wandacker"
+    },
+    "orders": []
+  },
+  {
+    "id": "zolinath-flotta-1",
+    "owner": "Zolinath",
+    "name": "Lama della Legge",
+    "type": "suppressor",
+    "spawn": {
+      "month": null,
+      "at": "zimurn"
+    },
+    "orders": [
+      {
+        "month": 10227,
+        "action": "move",
+        "target": "hoter"
+      }
+    ]
+  },
+  {
+    "id": "zolinath-flotta-2",
+    "owner": "Zolinath",
+    "name": "Giuramento Infranto",
+    "type": "suppressor",
+    "spawn": {
+      "month": null,
+      "at": "zimurn"
+    },
+    "orders": []
+  },
+  {
+    "id": "sifu-flotta-1",
+    "owner": "Sifu",
+    "name": "Argine Spezzato",
+    "type": "ground-support",
+    "spawn": {
+      "month": null,
+      "at": "calichi"
+    },
+    "orders": [
+      {
+        "month": 10227,
+        "action": "move",
+        "target": "xan"
+      }
+    ]
+  },
+  {
+    "id": "rasaily-flotta-1",
+    "owner": "Rasaily",
+    "name": "Furia degli Orchi",
+    "type": "suppressor",
+    "spawn": {
+      "month": null,
+      "at": "tithion"
+    },
+    "orders": [
+      {
+        "month": 10225,
+        "action": "move",
+        "target": "githcrechexller"
+      }
+    ]
+  },
+  {
+    "id": "rasaily-flotta-2",
+    "owner": "Rasaily",
+    "name": "Corvo di Ferro",
+    "type": "suppressor",
+    "spawn": {
+      "month": null,
+      "at": "tithion"
+    },
+    "orders": []
+  },
+  {
+    "id": "kesk-flotta-1",
+    "owner": "Kesk",
+    "name": "Manto Oscuro",
+    "type": "arcanic-shield",
+    "spawn": {
+      "month": null,
+      "at": "hophus"
+    },
+    "orders": []
+  },
+  {
+    "id": "carxus-flotta-1",
+    "owner": "Carxus",
+    "name": "Onda d'Acciaio",
+    "type": "interceptor",
+    "spawn": {
+      "month": null,
+      "at": "tophadus"
+    },
+    "orders": []
+  },
+  {
+    "id": "carxus-flotta-2",
+    "owner": "Carxus",
+    "name": "Ultimo Bastione",
+    "type": "arcanic-shield",
+    "spawn": {
+      "month": null,
+      "at": "tophadus"
+    },
+    "orders": []
+  },
+  {
+    "id": "stozav-flotta-1",
+    "owner": "Stozav",
+    "name": "Bruma Inebriante",
+    "type": "interceptor",
+    "spawn": {
+      "month": null,
+      "at": "hoter"
+    },
+    "orders": []
+  },
+  {
+    "id": "hai-flotta-1",
+    "owner": "Hai",
+    "name": "Tregua Fragile",
+    "type": "ground-support",
+    "spawn": {
+      "month": null,
+      "at": "aepra"
+    },
+    "orders": []
+  },
+  {
+    "id": "sudriz-flotta-1",
+    "owner": "Sudriz",
+    "name": "Fucina Fiammeggiante",
+    "type": "ground-support",
+    "spawn": {
+      "month": null,
+      "at": "hellcoast"
+    },
+    "orders": []
+  },
+  {
+    "id": "eretici-flotta-1",
+    "owner": "Eretici",
+    "name": "Scisma Proibito",
+    "type": "arcanic-shield",
+    "spawn": {
+      "month": null,
+      "at": "xan"
+    },
+    "orders": []
+  },
+  {
+    "id": "eretici-flotta-2",
+    "owner": "Eretici",
+    "name": "Spina del Cielo",
+    "type": "interceptor",
+    "spawn": {
+      "month": null,
+      "at": "xan"
+    },
+    "orders": []
+  },
+  {
+    "id": "eretici-flotta-3",
+    "owner": "Eretici",
+    "name": "Anatema Vivente",
+    "type": "arcanic-shield",
+    "spawn": {
+      "month": null,
+      "at": "xan"
+    },
+    "orders": []
+  }
+]

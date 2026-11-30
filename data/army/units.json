@@ -1,0 +1,299 @@
+[
+  {
+    "abilities": [
+      {
+        "description": "This unit can use its Shooting ability even if it has used the Run or Retreat abilities this round.",
+        "modifiers": [
+          {
+            "amount": 1,
+            "per": "token",
+            "scope": "ranged",
+            "stat": "attacks"
+          }
+        ],
+        "name": "Readings of the Future",
+        "phase": "passive",
+        "uses_per_round": 999
+      },
+      {
+        "description": "Declare an enemy unit that you are not in combat with to be the target of this ability. This unit can use a Shoot ability as if it were your shooting phase against that target. You must then charge against that unit.",
+        "modifiers": [
+          {
+            "amount": 1,
+            "per": "token",
+            "scope": "ranged",
+            "stat": "attacks"
+          }
+        ],
+        "name": "Charging Volley",
+        "phase": "charge",
+        "uses_per_round": 1
+      }
+    ],
+    "control": 2,
+    "health": 5,
+    "id": "butalizers",
+    "melee_weapons": [
+      {
+        "attack": 2,
+        "damage": 2,
+        "hit": 4,
+        "name": "Greatswords",
+        "properties": [
+          "Charge (+1 Damage)"
+        ],
+        "rend": 1,
+        "wound": 4
+      },
+      {
+        "attack": 3,
+        "damage": 1,
+        "hit": 4,
+        "name": "Tiger's Claws",
+        "properties": [
+          "Companion"
+        ],
+        "rend": 0,
+        "wound": 3
+      }
+    ],
+    "morale": 5,
+    "move": 14,
+    "name": "Butalizers",
+    "points": 60,
+    "ranged_weapons": [
+      {
+        "attack": 2,
+        "damage": 1,
+        "hit": 4,
+        "kind": "gunpowder",
+        "name": "Hand-Cannon",
+        "properties": [
+          "Shoot in Combat",
+          "Gunpowder"
+        ],
+        "range": 8,
+        "rend": 0,
+        "wound": 4
+      },
+      {
+        "attack": 1,
+        "damage": 2,
+        "hit": 3,
+        "kind": "other",
+        "name": "Starred Javelin",
+        "properties": [
+          "Requires Charging Volley"
+        ],
+        "range": 6,
+        "rend": 0,
+        "wound": 3
+      }
+    ],
+    "save": 3,
+    "tags": [
+      "Cavalry"
+    ]
+  },
+  {
+    "abilities": [
+      {
+        "description": "If this unit did not charge this turn, all of its weapons have the Strike-First property.",
+        "modifiers": [
+          {
+            "amount": 1,
+            "stat": "effect"
+          }
+        ],
+        "name": "Defensive Wall",
+        "phase": "passive",
+        "uses_per_round": 999
+      }
+    ],
+    "control": 2,
+    "health": 1,
+    "id": "imperial-guard",
+    "melee_weapons": [
+      {
+        "attack": 2,
+        "damage": 1,
+        "hit": 3,
+        "name": "Golden Blades",
+        "properties": [],
+        "rend": 1,
+        "wound": 4
+      }
+    ],
+    "morale": 10,
+    "move": 4,
+    "name": "Imperial Guard",
+    "points": 13,
+    "ranged_weapons": [],
+    "save": 3,
+    "tags": [
+      "Infantry"
+    ]
+  },
+  {
+    "abilities": [
+      {
+        "description": "Each time a model is slain in a combat attack and that model was in combat with the attacking unit, roll a dice. Add 1 to the roll if this unit is within 12\" of a PRIEST unit. On a 6+, inflict 1 mortal damage on the attacking unit at the end of the Fight phase.",
+        "modifiers": [
+          {
+            "amount": 1,
+            "per": "unit",
+            "stat": "mortals"
+          }
+        ],
+        "name": "Glorious Martyrs",
+        "phase": "fight",
+        "uses_per_round": 999
+      }
+    ],
+    "control": 1,
+    "health": 1,
+    "id": "korrian-cultist",
+    "melee_weapons": [
+      {
+        "attack": 2,
+        "damage": 1,
+        "hit": 4,
+        "name": "Flails and Clubs",
+        "properties": [],
+        "rend": 0,
+        "wound": 4
+      }
+    ],
+    "morale": 20,
+    "move": 8,
+    "name": "Korrian Cultist",
+    "points": 7,
+    "ranged_weapons": [],
+    "save": 6,
+    "tags": [
+      "Infantry"
+    ]
+  },
+  {
+    "abilities": [
+      {
+        "description": "Remove all tokens of this unit from the battlefield, and place a skittering-hole token in the place of one of the tokens.",
+        "modifiers": [
+          {
+            "amount": 2,
+            "per": "token",
+            "stat": "health"
+          }
+        ],
+        "name": "Skittering disappearance",
+        "phase": "endturn",
+        "uses_per_round": 999
+      },
+      {
+        "description": "Redeploy all tokens of this unit within 6\" of any skittering-hole token.",
+        "modifiers": [
+          {
+            "amount": 6,
+            "stat": "move"
+          }
+        ],
+        "name": "Skittering reapparition",
+        "phase": "startturn",
+        "uses_per_round": 999
+      }
+    ],
+    "control": 0,
+    "health": 1,
+    "id": "spiderlings",
+    "melee_weapons": [
+      {
+        "attack": 1,
+        "damage": 1,
+        "hit": 5,
+        "name": "Bite",
+        "properties": [
+          "Crit (2 Hits)",
+          "Anti-Infantry"
+        ],
+        "rend": 0,
+        "wound": 5
+      }
+    ],
+    "morale": 20,
+    "move": 10,
+    "name": "Spiderlings Masters",
+    "points": 6,
+    "ranged_weapons": [],
+    "save": 6,
+    "tags": [
+      "Monstrosity"
+    ]
+  },
+  {
+    "abilities": [
+      {
+        "description": "If this unit has not moved this round and was not deployed at the start of the turn, add 1 to the attack characteristic of this unit's Muskets for the rest of the turn.",
+        "modifiers": [
+          {
+            "amount": 1,
+            "per": "token",
+            "scope": "ranged",
+            "stat": "attacks"
+          }
+        ],
+        "name": "Firing line",
+        "phase": "shooting",
+        "uses_per_round": 1
+      },
+      {
+        "description": "When saving against wounds from Archery attacks, this unit can add +1 on its save roll.",
+        "modifiers": [
+          {
+            "amount": 1,
+            "stat": "save"
+          }
+        ],
+        "name": "Curved Armored Plating",
+        "phase": "passive",
+        "uses_per_round": 999
+      }
+    ],
+    "control": 1,
+    "health": 1,
+    "id": "steel-master",
+    "melee_weapons": [
+      {
+        "attack": 1,
+        "damage": 1,
+        "hit": 5,
+        "name": "Emergency Machete",
+        "properties": [],
+        "rend": 0,
+        "wound": 5
+      }
+    ],
+    "morale": 10,
+    "move": 6,
+    "name": "Steel Masters",
+    "points": 15,
+    "ranged_weapons": [
+      {
+        "attack": 2,
+        "damage": 1,
+        "hit": 3,
+        "kind": "gunpowder",
+        "name": "Muskets",
+        "properties": [
+          "Anti-Infantry"
+        ],
+        "range": 20,
+        "rend": 0,
+        "wound": 3
+      }
+    ],
+    "save": 5,
+    "tags": [
+      "Infantry"
+    ]
+  }
+]

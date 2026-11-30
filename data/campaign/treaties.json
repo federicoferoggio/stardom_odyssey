@@ -1,0 +1,202 @@
+[
+  {
+    "type": "Patto di Non-Aggressione",
+    "from": "Wueng",
+    "to": "Kesk"
+  },
+  {
+    "type": "Patto di Non-Aggressione",
+    "from": "Ntsu",
+    "to": "Kesk"
+  },
+  {
+    "type": "Patto di Non-Aggressione",
+    "from": "Mitsumoro",
+    "to": "Kesk"
+  },
+  {
+    "type": "Patto di Non-Aggressione",
+    "from": "Shawel",
+    "to": "La Mano"
+  },
+  {
+    "type": "Patto di Non-Aggressione",
+    "from": "Hai",
+    "to": "La Mano"
+  },
+  {
+    "type": "Patto di Vassallaggio",
+    "from": "Wueng",
+    "to": "Rasaily"
+  },
+  {
+    "type": "Patto di Vassallaggio",
+    "from": "Ntsu",
+    "to": "Carxus"
+  },
+  {
+    "type": "Patto di Vassallaggio",
+    "from": "Mitsumoro",
+    "to": "Sifu"
+  },
+  {
+    "type": "Patto Tributario",
+    "from": "Ousssek",
+    "to": "Rivera"
+  },
+  {
+    "type": "Rivalità",
+    "from": "Zolinath",
+    "to": "Stozav"
+  },
+  {
+    "type": "Rivalità",
+    "from": "Ousssek",
+    "to": "La Mano",
+    "bidirectional": false
+  },
+  {
+    "type": "Rivalità",
+    "from": "La Mano",
+    "to": "Ousssek",
+    "bidirectional": false
+  },
+  {
+    "type": "Accordo Commerciale",
+    "from": "Mitsumoro",
+    "to": "Amoako"
+  },
+  {
+    "type": "Accordo Commerciale",
+    "from": "Ousssek",
+    "to": "Amoako"
+  },
+  {
+    "type": "Accordo Commerciale",
+    "from": "La Mano",
+    "to": "Hai"
+  },
+  {
+    "type": "Accordo di Migrazione",
+    "from": "Ousssek",
+    "to": "Rivera"
+  },
+  {
+    "type": "Matrimonio",
+    "from": "Ntsu",
+    "to": "Caillot"
+  },
+  {
+    "type": "Matrimonio",
+    "from": "Mitsumoro",
+    "to": "Caillot"
+  },
+  {
+    "type": "Matrimonio",
+    "from": "Ousssek",
+    "to": "Caillot"
+  },
+  {
+    "type": "Matrimonio",
+    "from": "Caillot",
+    "to": "Carxus"
+  },
+  {
+    "type": "Matrimonio",
+    "from": "Caillot",
+    "to": "Zolinath"
+  },
+  {
+    "type": "Matrimonio",
+    "from": "Sifu",
+    "to": "Kesk"
+  },
+  {
+    "type": "Accordo Spelljammer",
+    "from": "Ntsu",
+    "to": "Carxus"
+  },
+  {
+    "type": "Accordo Spelljammer",
+    "from": "Caillot",
+    "to": "Carxus"
+  },
+  {
+    "type": "Credito Semplice",
+    "from": "Grayshine",
+    "to": "La Mano",
+    "bidirectional": false
+  },
+  {
+    "type": "Credito Semplice",
+    "from": "Grayshine",
+    "to": "Rivera",
+    "bidirectional": false
+  },
+  {
+    "type": "Debito Semplice",
+    "from": "La Mano",
+    "to": "Grayshine",
+    "bidirectional": false
+  },
+  {
+    "type": "Debito Semplice",
+    "from": "Rivera",
+    "to": "Grayshine",
+    "bidirectional": false
+  },
+  {
+    "type": "Credito Intermedio",
+    "from": "Grayshine",
+    "to": "Stozav",
+    "bidirectional": false
+  },
+  {
+    "type": "Debito Intermedio",
+    "from": "Stozav",
+    "to": "Grayshine",
+    "bidirectional": false
+  },
+  {
+    "type": "Credito Significativo",
+    "from": "Grayshine",
+    "to": "Sudriz",
+    "bidirectional": false
+  },
+  {
+    "type": "Debito Pesante",
+    "from": "Sudriz",
+    "to": "Grayshine",
+    "bidirectional": false
+  },
+  {
+    "type": "Supporto Arcano",
+    "from": "Ntsu",
+    "to": "Carxus"
+  },
+  {
+    "type": "Supporto Arcano",
+    "from": "Ntsu",
+    "to": "Caillot"
+  },
+  {
+    "type": "Patto Draconico",
+    "from": "Wueng",
+    "to": "Rasaily"
+  },
+  {
+    "type": "Ricerca e Sviluppo",
+    "from": "Wueng",
+    "to": "Shawel"
+  },
+  {
+    "type": "Ricerca e Sviluppo",
+    "from": "Ntsu",
+    "to": "Shawel"
+  },
+  {
+    "type": "Ricerca e Sviluppo",
+    "from": "Mitsumoro",
+    "to": "Shawel"
+  }
+]

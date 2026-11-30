@@ -1,0 +1,150 @@
+{
+  "actions": [
+    {
+      "name": "Attacco",
+      "description": "Azione di Forza Militare. Prima del tiro, scegli l'obiettivo desiderato. Un attacco è considerato Spelljammer se l'attaccante ha una flotta in orbita, altrimenti è terrestre. Un attacco spelljammer garantisce +1d per ogni flotta alleata in orbita in eccesso rispetto a quelle neutrali o nemiche, se la difesa non è Spelljammer.",
+      "rolls": [
+        "might",
+        "treasure"
+      ],
+      "asksWarReason": true,
+      "asksOpponent": true
+    },
+    {
+      "name": "Difesa",
+      "description": "Azione di Forza Militare. La difesa sceglie se usare logoramento (Gobble Dice) o contrattacco (Dynamic Contest: -1 Might nemica in caso di successo; in caso di fallimento, -1 Might aggiuntiva per sé). Se il numero di flotte alleate del difensore che orbitano il pianeta è superiore a quelle a quelle neutrali o nemiche, la difesa è considerata Spelljammer.",
+      "rolls": [
+        "might",
+        "territory"
+      ],
+      "asksOpponent": true,
+      "asksLocation": true
+    },
+    {
+      "name": "Controllo dell'Ordine",
+      "description": "Azione di Forza Militare. Usa la polizia per contrastare la guerra non convenzionale. Tira per fermare (Gobble: in caso di successo non subisci malus) e per catturare (Dynamic Contest: in caso di successo il leader viene catturato). Se conosci il piano in anticipo, hai un tiro Gobble aggiuntivo: in caso di successo l’azione non ha luogo.",
+      "rolls": [
+        "might",
+        "sovereignty"
+      ],
+      "asksOpponent": true
+    },
+    {
+      "name": "Guerra Non Convenzionale (richiede un leader)",
+      "description": "Azione di Forza Militare. Usa la violenza in modo strategico per attaccare. Tira per colpire (in caso di successo: -2 a una statistica a scelta per due mesi oppure leader fuori gioco per sei mesi) e per scappare (Dynamic Contest: in caso di successo il leader fugge).",
+      "rolls": [
+        "influence",
+        "might"
+      ],
+      "asksOpponent": true
+    },
+    {
+      "name": "Spionaggio",
+      "description": "Azione Diplomatica. La Width determina il numero di informazioni ricevute; la Height ne determina la qualità.",
+      "rolls": [
+        "influence",
+        "treasure"
+      ],
+      "asksOpponent": true
+    },
+    {
+      "name": "Controspionaggio",
+      "description": "Azione Diplomatica. La difesa sceglie se usare crittografia (Gobble Dice, senza consumare risorse per il mese) o caccia (Dynamic Contest: rimuove 1 Influence all’avversario per un mese).",
+      "rolls": [
+        "influence",
+        "territory"
+      ],
+      "asksOpponent": true
+    },
+    {
+      "name": "Raccolta Informazioni",
+      "description": "Azione Diplomatica. Rivela le statistiche della famiglia, non quelle individuali.",
+      "rolls": [
+        "influence",
+        "sovereignty"
+      ],
+      "asksOpponent": true
+    },
+    {
+      "name": "Diplomazia",
+      "description": "Azione Diplomatica. Genera un nuovo trattato con un’altra Compagnia.",
+      "rolls": [
+        "influence",
+        "treasure"
+      ],
+      "asksOpponent": true,
+      "asksTreaty": true
+    },
+    {
+      "name": "Genera Flotta",
+      "description": "Sviluppa e potenzia le capacità militari della Compagnia. Forma una nuova flotta, che dovrà essere nominata e assegnata dal GM: entra in servizio dopo 12 − Height − Width mesi (minimo 2) sul pianeta natale o in una base militare della famiglia. Una flotta distrutta si ricostruisce allo stesso modo.",
+      "rolls": [
+        "might",
+        "treasure"
+      ],
+      "showsFleetCost": true
+    },
+    {
+      "name": "Aumento Stat (Might)",
+      "description": "Sviluppa e potenzia le capacità militari della Compagnia. Richiede un tiro di Might + Sovereignty con una Difficoltà pari al doppio del livello attuale della statistica. Tempo necessario: da W2 (3 mesi), da W3 (2 mesi), da W4 (1 mese), da W5+ (immediato).",
+      "rolls": [
+        "might",
+        "sovereignty"
+      ]
+    },
+    {
+      "name": "Aumento Stat (Influence)",
+      "description": "Sviluppa e potenzia le capacità della Compagnia. Richiede un tiro di Influence + Sovereignty con una Difficoltà pari al doppio del livello attuale della statistica. Tempo necessario: da W2 (3 mesi), da W3 (2 mesi), da W4 (1 mese), da W5+ (immediato).",
+      "rolls": [
+        "influence",
+        "sovereignty"
+      ]
+    },
+    {
+      "name": "Aumento Stat (Territory)",
+      "description": "Sviluppa e potenzia il territorio della Compagnia. Richiede un tiro di Territory + Sovereignty con una Difficoltà pari al doppio del livello attuale della statistica. Tempo necessario: da W2 (3 mesi), da W3 (2 mesi), da W4 (1 mese), da W5+ (immediato).",
+      "rolls": [
+        "territory",
+        "sovereignty"
+      ]
+    },
+    {
+      "name": "Aumento Stat (Treasure)",
+      "description": "Sviluppa e potenzia le risorse della Compagnia. Richiede un tiro di Treasure + Sovereignty con una Difficoltà pari al doppio del livello attuale della statistica. Tempo necessario: da W2 (3 mesi), da W3 (2 mesi), da W4 (1 mese), da W5+ (immediato).",
+      "rolls": [
+        "treasure",
+        "sovereignty"
+      ]
+    }
+  ],
+  "warReasons": [
+    {
+      "name": "Conquista",
+      "description": "+1 al proprio Territory in caso di vittoria se il Territory avversario è superiore."
+    },
+    {
+      "name": "Umiliazione",
+      "description": "+1 alla propria Influence in caso di vittoria se l’Influence avversaria è superiore."
+    },
+    {
+      "name": "Razzia",
+      "description": "+1 al proprio Treasure in caso di vittoria se il Treasure avversario è superiore."
+    },
+    {
+      "name": "Destabilizzazione",
+      "description": "-1 Sovereignty all’avversario in caso di vittoria."
+    },
+    {
+      "name": "Preattacco",
+      "description": "Riduzione della Might avversaria in caso di vittoria: Height / 2 determina di quanto scende la Might; Width determina per quanti mesi resta ridotta."
+    },
+    {
+      "name": "Conquista Risorsa",
+      "description": "Acquisisci una risorsa dell’avversario se è narrativamente conquistabile."
+    },
+    {
+      "name": "Disingaggio",
+      "description": "Disabilita una flotta nemica: ripiega sullo scalo aperto più vicino (proprio, neutrale o di una famiglia con opinione ≥ 0 verso di lei) e vi resta bloccata per Height mesi dall’arrivo, minimo 3 (dimezzati, per difetto, con l’Accordo Spelljammer)."
+    }
+  ]
+}

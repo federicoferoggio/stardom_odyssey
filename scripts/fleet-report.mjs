@@ -1,56 +1,55 @@
 #!/usr/bin/env node
 // ── FLEET BALANCE REPORT ─────────────────────────────────────────────────────
-// Runs the same simulation as the strategic map (fleet-engine.js) over the
-// whole campaign window and writes a Markdown report: per-fleet movement and
-// bonus uptime, per-archetype averages, and "what if" tables (what each
-// archetype could cover/reach from each family's home).
+// Runs the same simulation as the strategic map (js/engine/) over the whole
+// campaign window and writes a Markdown report: per-fleet movement and bonus
+// uptime, per-type averages, and "what if" tables (what each fleet type
+// could cover/reach from each family's home).
 //
-//   node scripts/fleet-report.mjs            -> docs/fleet-report.md
+//   npm run report                           -> docs/fleet-report.md
 //   node scripts/fleet-report.mjs out.md     -> out.md
-import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { createModel } from "../js/core/model.js";
+import { createEngine, GEOMETRY, TIMELINE_WINDOW_MONTHS } from "../js/engine/index.js";
+import { ROOT, readAllData } from "./read-data.mjs";
 
-const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const FE = require(path.join(ROOT, "fleet-engine.js"));
-const read = (n) => JSON.parse(fs.readFileSync(path.join(ROOT, "all_info", n), "utf8"));
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, "docs", "fleet-report.md"));
 
-const timeline = read("timeline.json");
-const CUR = Number(timeline.currentMonth);
-const W0 = Math.min(...(timeline.months || []).map((m) => Number(m.month)), CUR);
-const W1 = CUR + 24; // same horizon as the map's timeline slider
+const model = createModel(readAllData());
+const CUR = Number(model.timeline.currentMonth);
+const W0 = Math.min(...model.timeline.months.map((m) => Number(m.month)), CUR);
+const W1 = CUR + TIMELINE_WINDOW_MONTHS; // same horizon as the map's timeline slider
 const DT = 1 / 32;
 
-const companies = read("companies.json").companies;
-const { world, orbit } = FE.buildFromData({
-  places: read("places.json").places,
-  companies,
-  pacts: read("treaties.json").pacts,
-  logEntries: read("action_log.json").entries,
-  diplomacy: read("diplomacy.json"),
-  fleetsFile: read("fleets.json"),
-  simEnd: W1,
-});
+const { world, orbit } = createEngine(model, W1);
 const bodies = orbit.bodies;
-const DS = FE.GEOMETRY.DIST_SCALE;
+const DS = GEOMETRY.DIST_SCALE;
 
 const f1 = (x) => (x == null || Number.isNaN(x) ? "—" : (Math.round(x * 10) / 10).toFixed(1));
 const pct = (a, b) => (b > 0 ? `${Math.round((100 * a) / b)}%` : "—");
-const name = (id) => world.label(id);
 // align: one letter per column, "l" or "r" (default: first column left, rest right).
 const table = (head, rows, align) =>
   [
     `| ${head.join(" | ")} |`,
-    `| ${head.map((h, i) => ((align ? align[i] : i === 0 ? "l" : "r") === "l" ? "---" : "---:")).join(" | ")} |`,
+    `| ${head.map((_, i) => ((align ? align[i] : i === 0 ? "l" : "r") === "l" ? "---" : "---:")).join(" | ")} |`,
     ...rows.map((r) => `| ${r.join(" | ")} |`),
   ].join("\n");
 
 // ── per fleet ────────────────────────────────────────────────────────────────
 const fleetRows = world.fleets.map((f) => {
-  const s = { present: 0, moving: 0, parked: 0, disabled: 0, waiting: 0, frozen: 0, supported: 0, bonus: 0, parkedTime: 0, parkedBonus: 0, maxGap: 0 };
+  const s = {
+    present: 0,
+    moving: 0,
+    parked: 0,
+    disabled: 0,
+    waiting: 0,
+    frozen: 0,
+    supported: 0,
+    bonus: 0,
+    parkedTime: 0,
+    parkedBonus: 0,
+    maxGap: 0,
+  };
   let gap = 0;
   for (let t = W0; t < W1; t += DT) {
     const st = world.stateAt(f.id, t);
@@ -108,17 +107,17 @@ const fleetRows = world.fleets.map((f) => {
   };
 });
 
-// ── per archetype ────────────────────────────────────────────────────────────
-const archetypes = world.archetypes;
+// ── per fleet type ───────────────────────────────────────────────────────────
+const fleetTypes = Object.fromEntries(model.fleetTypes.map((t) => [t.id, t]));
 const groups = {};
 fleetRows.forEach((r) => {
-  const k = r.f.type && archetypes[r.f.type] ? r.f.type : "custom";
+  const k = r.f.type && fleetTypes[r.f.type] ? r.f.type : "custom";
   (groups[k] = groups[k] || []).push(r);
 });
 const avg = (rows, fn) => (rows.length ? rows.reduce((x, r) => x + fn(r), 0) / rows.length : null);
 
-// ── what-if (archetype x family) ─────────────────────────────────────────────
-const families = companies.map((c) => c.name);
+// ── what-if (fleet type x family) ────────────────────────────────────────────
+const families = model.families.map((f) => f.name);
 const stopIds = world.stopIds;
 const allPlaces = world.placeIds;
 const targets = allPlaces.filter((id) => ["planet", "moon"].includes(bodies[id].type));
@@ -129,7 +128,7 @@ const whatIf = {}; // fam -> arch -> {coverage, reach, travel, unreachable}
 families.forEach((fam) => {
   const home = world.homeOf(fam);
   whatIf[fam] = {};
-  Object.entries(archetypes).forEach(([key, a]) => {
+  Object.entries(fleetTypes).forEach(([key, a]) => {
     const support = world.supportPlacesOf(fam);
     let cov = 0;
     months.forEach((t) => {
@@ -158,32 +157,41 @@ families.forEach((fam) => {
         ok++;
       } else bad++;
     });
-    whatIf[fam][key] = { coverage: cov / months.length, reach: reach / sparseMonths.length, travel: ok ? travel / ok : null, unreachable: bad };
+    whatIf[fam][key] = {
+      coverage: cov / months.length,
+      reach: reach / sparseMonths.length,
+      travel: ok ? travel / ok : null,
+      unreachable: bad,
+    };
   });
 });
 
 // ── write ────────────────────────────────────────────────────────────────────
 const L = [];
-const archKeys = Object.keys(archetypes);
+const typeKeys = Object.keys(fleetTypes);
 L.push("# Fleet balance report");
 L.push("");
 L.push(
-  `Generated ${new Date().toISOString().slice(0, 10)} by \`node scripts/fleet-report.mjs\` from the data in \`all_info/\`, using the same simulation as the strategic map (\`fleet-engine.js\`). Window: month ${W0} → ${f1(W1)} (campaign start to the current month ${CUR} + 24, the end of the map's slider). Re-run it after changing any number in \`fleets.json\`.`,
+  `Generated ${new Date().toISOString().slice(0, 10)} by \`npm run report\` from the data in \`data/\`, using the same simulation as the strategic map (\`js/engine/\`). Window: month ${W0} → ${f1(W1)} (campaign start to the current month ${CUR} + ${TIMELINE_WINDOW_MONTHS}, the end of the map's slider). Re-run it after changing any number in \`data/campaign/fleets.json\` or \`data/rules/fleet-types.json\`.`,
 );
 L.push("");
 L.push("How to read it:");
-L.push("- **Range** is the longest single jump. Fleets refuel at any open stop (own places, neutral places, places whose owner's opinion of them is ≥ 0).");
-L.push("- **Supported** means within bonusRange of the family's home planet or one of its military bases. **Bonus active** = supported and not disabled.");
+L.push(
+  "- **Range** is the longest single jump. Fleets refuel at any open stop (own places, neutral places, places whose owner's opinion of them is ≥ 0).",
+);
+L.push(
+  "- **Supported** means within bonusRange of the family's home planet or one of its military bases. **Bonus active** = supported and not disabled.",
+);
 L.push("- Times are in months, distances in AU. Percentages are over the time the fleet existed in the window.");
 L.push("");
 
-L.push("## Archetypes");
+L.push("## Fleet types");
 L.push("");
 L.push(
   table(
-    ["Archetype", "Speed", "Range", "Bonus range", "Fleets", "Bonus"],
-    archKeys.map((k) => {
-      const a = archetypes[k];
+    ["Fleet type", "Speed", "Range", "Bonus range", "Fleets", "Bonus"],
+    typeKeys.map((k) => {
+      const a = fleetTypes[k];
       return [`${a.label} (\`${k}\`)`, a.speed, a.range ?? "∞", a.bonusRange ?? "∞", (groups[k] || []).length, a.bonus];
     }),
     "lrrrrl",
@@ -192,7 +200,7 @@ L.push(
 L.push("");
 const custom = groups.custom || [];
 if (custom.length) {
-  L.push("Fleets with their own stats (no archetype, or overriding it):");
+  L.push("Fleets with their own stats (no type, or overriding it):");
   L.push("");
   L.push(
     table(
@@ -203,36 +211,60 @@ if (custom.length) {
   );
   L.push("");
 }
-const overridden = fleetRows.filter((r) => r.f.type && archetypes[r.f.type]).filter((r) => {
-  const a = archetypes[r.f.type];
-  return r.f.speed !== a.speed || r.f.range !== a.range || r.f.bonusRange !== a.bonusRange || r.f.bonus !== a.bonus;
-});
+const overridden = fleetRows
+  .filter((r) => r.f.type && fleetTypes[r.f.type])
+  .filter((r) => {
+    const a = fleetTypes[r.f.type];
+    return r.f.speed !== a.speed || r.f.range !== a.range || r.f.bonusRange !== a.bonusRange || r.f.bonus !== a.bonus;
+  });
 if (overridden.length) {
-  L.push(`Archetype fleets with overrides: ${overridden.map((r) => `${r.f.name} (speed ${r.f.speed}, range ${r.f.range ?? "∞"}, bonus range ${r.f.bonusRange ?? "∞"})`).join("; ")}.`);
+  L.push(
+    `Typed fleets with overrides: ${overridden.map((r) => `${r.f.name} (speed ${r.f.speed}, range ${r.f.range ?? "∞"}, bonus range ${r.f.bonusRange ?? "∞"})`).join("; ")}.`,
+  );
   L.push("");
 }
 
-L.push("## Averages by archetype");
+L.push("## Averages by fleet type");
 L.push("");
 L.push(
   table(
-    ["Archetype", "Fleets", "AU flown", "Trips", "Jumps", "Months moving", "Months parked", "Months disabled", "Bonus active", "Bonus active while parked", "Longest unsupported stretch"],
-    [...archKeys, "custom"].filter((k) => groups[k]).map((k) => {
-      const rows = groups[k];
-      return [
-        k === "custom" ? "Custom" : archetypes[k].label,
-        rows.length,
-        f1(avg(rows, (r) => r.dist)),
-        f1(avg(rows, (r) => r.trips)),
-        f1(avg(rows, (r) => r.jumps)),
-        f1(avg(rows, (r) => r.s.moving)),
-        f1(avg(rows, (r) => r.s.parked)),
-        f1(avg(rows, (r) => r.s.disabled)),
-        pct(avg(rows, (r) => r.s.bonus), avg(rows, (r) => r.s.present)),
-        pct(avg(rows, (r) => r.s.parkedBonus), avg(rows, (r) => r.s.parkedTime)),
-        f1(avg(rows, (r) => r.s.maxGap)),
-      ];
-    }),
+    [
+      "Fleet type",
+      "Fleets",
+      "AU flown",
+      "Trips",
+      "Jumps",
+      "Months moving",
+      "Months parked",
+      "Months disabled",
+      "Bonus active",
+      "Bonus active while parked",
+      "Longest unsupported stretch",
+    ],
+    [...typeKeys, "custom"]
+      .filter((k) => groups[k])
+      .map((k) => {
+        const rows = groups[k];
+        return [
+          k === "custom" ? "Custom" : fleetTypes[k].label,
+          rows.length,
+          f1(avg(rows, (r) => r.dist)),
+          f1(avg(rows, (r) => r.trips)),
+          f1(avg(rows, (r) => r.jumps)),
+          f1(avg(rows, (r) => r.s.moving)),
+          f1(avg(rows, (r) => r.s.parked)),
+          f1(avg(rows, (r) => r.s.disabled)),
+          pct(
+            avg(rows, (r) => r.s.bonus),
+            avg(rows, (r) => r.s.present),
+          ),
+          pct(
+            avg(rows, (r) => r.s.parkedBonus),
+            avg(rows, (r) => r.s.parkedTime),
+          ),
+          f1(avg(rows, (r) => r.s.maxGap)),
+        ];
+      }),
   ),
 );
 L.push("");
@@ -241,7 +273,26 @@ L.push("## Every fleet");
 L.push("");
 L.push(
   table(
-    ["Fleet", "Owner", "Type", "Speed / range / bonus range", "Trips", "Jumps", "AU flown", "Avg trip AU", "Avg trip months", "Moving", "Parked", "Disabled", "Waiting for window", "Supported", "Bonus active", "Bonus active while parked", "Longest unsupported", "Warnings"],
+    [
+      "Fleet",
+      "Owner",
+      "Type",
+      "Speed / range / bonus range",
+      "Trips",
+      "Jumps",
+      "AU flown",
+      "Avg trip AU",
+      "Avg trip months",
+      "Moving",
+      "Parked",
+      "Disabled",
+      "Waiting for window",
+      "Supported",
+      "Bonus active",
+      "Bonus active while parked",
+      "Longest unsupported",
+      "Warnings",
+    ],
     fleetRows.map((r) => [
       r.f.name,
       r.f.owner,
@@ -267,7 +318,7 @@ L.push(
 );
 L.push("");
 
-L.push("## What if: each archetype for each family");
+L.push("## What if: each fleet type for each family");
 L.push("");
 L.push(
   `Computed from each family's home, whatever fleets it actually has. **Support coverage**: share of all ${stopIds.length} stops inside the bonus area (home + own military bases), averaged month by month over the window. **Reach**: share of all ${allPlaces.length} places a fleet at home could fly to right now through open stops (as a stop or a final destination), averaged every 3 months. **Travel**: average months from home to each of the ${targets.length} planets and moons at month ${CUR}, waiting for launch windows included; "n ✗" = planets/moons with no route at all.`,
@@ -275,18 +326,31 @@ L.push(
 L.push("");
 L.push("### Support coverage");
 L.push("");
-L.push(table(["Family", ...archKeys.map((k) => archetypes[k].label)], families.map((fam) => [fam, ...archKeys.map((k) => pct(whatIf[fam][k].coverage, 1))])));
+L.push(
+  table(
+    ["Family", ...typeKeys.map((k) => fleetTypes[k].label)],
+    families.map((fam) => [fam, ...typeKeys.map((k) => pct(whatIf[fam][k].coverage, 1))]),
+  ),
+);
 L.push("");
 L.push("### Reach");
 L.push("");
-L.push(table(["Family", ...archKeys.map((k) => archetypes[k].label)], families.map((fam) => [fam, ...archKeys.map((k) => pct(whatIf[fam][k].reach, 1))])));
+L.push(
+  table(
+    ["Family", ...typeKeys.map((k) => fleetTypes[k].label)],
+    families.map((fam) => [fam, ...typeKeys.map((k) => pct(whatIf[fam][k].reach, 1))]),
+  ),
+);
 L.push("");
 L.push("### Travel time to planets and moons (months)");
 L.push("");
 L.push(
   table(
-    ["Family", ...archKeys.map((k) => archetypes[k].label)],
-    families.map((fam) => [fam, ...archKeys.map((k) => `${f1(whatIf[fam][k].travel)}${whatIf[fam][k].unreachable ? ` (${whatIf[fam][k].unreachable} ✗)` : ""}`)]),
+    ["Family", ...typeKeys.map((k) => fleetTypes[k].label)],
+    families.map((fam) => [
+      fam,
+      ...typeKeys.map((k) => `${f1(whatIf[fam][k].travel)}${whatIf[fam][k].unreachable ? ` (${whatIf[fam][k].unreachable} ✗)` : ""}`),
+    ]),
   ),
 );
 L.push("");
@@ -296,10 +360,12 @@ L.push("## Things that stand out");
 L.push("");
 const notes = [];
 const maxRadius = Math.max(...allPlaces.map((id) => orbit.helio(id).rmax));
-archKeys.forEach((k) => {
-  const a = archetypes[k];
+typeKeys.forEach((k) => {
+  const a = fleetTypes[k];
   if (a.range != null && a.range >= 2 * maxRadius)
-    notes.push(`**${a.label}**: range ${a.range} AU is more than the width of the whole system (${f1(2 * maxRadius)} AU), so it never needs a stop — range does nothing for it.`);
+    notes.push(
+      `**${a.label}**: range ${a.range} AU is more than the width of the whole system (${f1(2 * maxRadius)} AU), so it never needs a stop — range does nothing for it.`,
+    );
   const covs = families.map((fam) => whatIf[fam][k].coverage);
   const meanCov = covs.reduce((x, y) => x + y, 0) / covs.length;
   notes.push(
@@ -307,20 +373,30 @@ archKeys.forEach((k) => {
       (meanCov >= 0.95 ? ` — bonus range ${a.bonusRange} AU is effectively unlimited, the bonus is on almost everywhere.` : "."),
   );
 });
-const reaches = families.flatMap((fam) => archKeys.map((k) => whatIf[fam][k].reach));
+const reaches = families.flatMap((fam) => typeKeys.map((k) => whatIf[fam][k].reach));
 if (Math.min(...reaches) >= 0.95)
-  notes.push(`Reach is at least ${pct(Math.min(...reaches), 1)} for every family and archetype: with today's opinions, range almost never stops a fleet from getting somewhere — it only changes how long the trip takes (see the travel-time table).`);
+  notes.push(
+    `Reach is at least ${pct(Math.min(...reaches), 1)} for every family and fleet type: with today's opinions, range almost never stops a fleet from getting somewhere — it only changes how long the trip takes (see the travel-time table).`,
+  );
 const neverMoved = fleetRows.filter((r) => r.trips === 0).map((r) => r.f.name);
-if (neverMoved.length) notes.push(`${neverMoved.length} of ${fleetRows.length} fleets never moved in the window: ${neverMoved.join(", ")}.`);
-const lowBonus = fleetRows.filter((r) => r.trips > 0 && r.s.present > 0 && r.s.bonus / r.s.present < 0.5).map((r) => `${r.f.name} (${pct(r.s.bonus, r.s.present)})`);
+if (neverMoved.length)
+  notes.push(`${neverMoved.length} of ${fleetRows.length} fleets never moved in the window: ${neverMoved.join(", ")}.`);
+const lowBonus = fleetRows
+  .filter((r) => r.trips > 0 && r.s.present > 0 && r.s.bonus / r.s.present < 0.5)
+  .map((r) => `${r.f.name} (${pct(r.s.bonus, r.s.present)})`);
 if (lowBonus.length) notes.push(`Fleets that moved and had their bonus active less than half of the time: ${lowBonus.join(", ")}.`);
-const parkedOff = fleetRows.filter((r) => r.s.parkedTime > 0 && r.s.parkedBonus / r.s.parkedTime < 0.5).map((r) => `${r.f.name} (${pct(r.s.parkedBonus, r.s.parkedTime)})`);
-if (parkedOff.length) notes.push(`Fleets mostly parked outside their support area (bonus active < 50% of parked time): ${parkedOff.join(", ")}.`);
+const parkedOff = fleetRows
+  .filter((r) => r.s.parkedTime > 0 && r.s.parkedBonus / r.s.parkedTime < 0.5)
+  .map((r) => `${r.f.name} (${pct(r.s.parkedBonus, r.s.parkedTime)})`);
+if (parkedOff.length)
+  notes.push(`Fleets mostly parked outside their support area (bonus active < 50% of parked time): ${parkedOff.join(", ")}.`);
 const unreach = [];
-families.forEach((fam) => archKeys.forEach((k) => {
-  if (whatIf[fam][k].unreachable) unreach.push(`${fam}/${archetypes[k].label}: ${whatIf[fam][k].unreachable}`);
-}));
-if (unreach.length) notes.push(`Planets/moons with no route at all from home (family/archetype: count): ${unreach.join("; ")}.`);
+families.forEach((fam) =>
+  typeKeys.forEach((k) => {
+    if (whatIf[fam][k].unreachable) unreach.push(`${fam}/${fleetTypes[k].label}: ${whatIf[fam][k].unreachable}`);
+  }),
+);
+if (unreach.length) notes.push(`Planets/moons with no route at all from home (family/fleet type: count): ${unreach.join("; ")}.`);
 notes.forEach((n) => L.push(`- ${n}`));
 L.push("");
 

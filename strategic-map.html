@@ -5,16 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mappa Strategica</title>
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="stylesheet.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/map.css">
+    <script type="module" src="js/map/main.js"></script>
 </head>
 
 <body class="page-map">
 
-    <nav class="navigation-menu"></nav>
-    <script src="nav.js"></script>
+    <nav class="navigation-menu" aria-label="Navigazione principale"></nav>
 
     <div id="controls">
         <label for="tickSlider" id="tick-label">Mese: <span id="tick-display">0</span></label>
@@ -82,7 +84,6 @@
                     </feMerge>
                 </filter>
             </defs>
-            <g id="bg-stars"></g>
             <g id="orbit-layer"></g>
             <g id="bonus-area-layer"></g>
             <g id="fleet-range-layer"></g>
@@ -152,14 +153,10 @@
         </div>
     </div>
 
-<div id="ruler-tooltip"></div>
-<div id="gm-toast"></div>
-
-<div id="tickle-mode-indicator">
-    ☠ CORRUZIONE ☠
-</div>
-
-<div id="data-error-banner"></div>
+    <div id="ruler-tooltip"></div>
+    <div id="gm-toast"></div>
+    <div id="tickle-mode-indicator">☠ CORRUZIONE ☠</div>
+    <div id="data-error-banner"></div>
 
     <!-- ── FAMILY / EMPIRE SCREEN OVERLAY ─────────────────────────────────────── -->
     <div id="family-overlay">
@@ -168,7 +165,7 @@
             <button id="family-overlay-close" title="Chiudi">✕</button>
 
             <div id="family-overlay-header">
-                <img id="family-crest" src="" alt="">
+                <img id="family-crest" alt="">
                 <div id="family-header-text">
                     <h1 id="family-name">—</h1>
                     <div id="family-motto"></div>
@@ -232,9 +229,6 @@
         </div>
     </div>
 
-    <script src="shared.js"></script>
-    <script src="fleet-engine.js"></script>
-    <script src="strategic-map.js"></script>
 </body>
 
 </html>

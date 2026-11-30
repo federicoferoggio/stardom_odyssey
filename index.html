@@ -9,10 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="stylesheet.css">
-    <script src="nav.js" defer></script>
-    <script src="shared.js" defer></script>
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/court.css">
+    <script type="module" src="js/court/main.js"></script>
 </head>
 <body class="page-court">
     <nav class="navigation-menu" aria-label="Navigazione principale"></nav>
@@ -75,7 +74,7 @@
                     <input type="number" id="sovereignty" min="0" step="1" value="1" inputmode="numeric">
                 </div>
             </div>
-            <p class="input-note">I valori iniziali derivano da companies.json più le modifiche attive in stat_changes.json per il mese corrente. puoi modificarli per simulare un tiro: le modifiche non vengono salvate. Le regole del governo sono applicate al calcolo.</p>
+            <p class="input-note">I valori iniziali derivano da families.json più le modifiche attive in log.json per il mese corrente. Puoi modificarli per simulare un tiro: le modifiche non vengono salvate. Le regole del governo sono applicate al calcolo.</p>
             <p id="dynamicDescription" class="family-description" aria-live="polite"></p>
             <div id="government-effects" class="government-effects"></div>
             <p id="government-adjustment" class="government-adjustment" aria-live="polite"></p>

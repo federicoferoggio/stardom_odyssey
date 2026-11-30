@@ -1,0 +1,1547 @@
+[
+  {
+    "id": "hellcoast",
+    "name": "Hellcoast",
+    "type": "planet",
+    "owner": "Sudriz",
+    "color": "#FE4402",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 1,
+      "period": 6,
+      "angle": 150
+    },
+    "description": "La famiglia Sudriz governa una società industriale interamente consacrata all'estrazione dei minerali che alimentano gli armamenti dei warjammers. Hellcoast è un mondo spaccato tra un oceano di lava e distese di ghiaccio eterno, dove Fire Genasi e Air Genasi vivono separati da una sottile fascia crepuscolare attraversata dal leggendario Sunset Train.",
+    "resourceIds": [
+      "niez",
+      "livinohorite",
+      "platinum",
+      "tholleite",
+      "plasma-solido"
+    ],
+    "population": {
+      "races": {
+        "Humans": 5,
+        "Orcs": 5,
+        "Genasi": 90
+      },
+      "religions": {
+        "Erathis": 45,
+        "Deos": 50,
+        "Unico": 5
+      }
+    },
+    "assets": [
+      {
+        "id": "hellcoast-linea-del-crepuscolo",
+        "name": "Linea del Crepuscolo",
+        "type": "Culturale",
+        "description": "Le città della fascia abitabile sono collegate dalla Lightning Train, che permette di spostare rapidamente le riserve lungo il fronte.",
+        "effect": "Una volta per battaglia terrestre su Hellcoast, il difensore può tenere 1 unità in riserva e schierarla alla fine di una propria fase di movimento, applicando le normali restrizioni di schieramento delle riserve."
+      }
+    ]
+  },
+  {
+    "id": "jetaras",
+    "name": "Jetaras",
+    "type": "planet",
+    "owner": "Mitsumoro",
+    "color": "#7405ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 2,
+      "period": 8,
+      "angle": 169
+    },
+    "description": "La famiglia Mitsumoro domina una società rigidamente gerarchica, dove potere e ricchezza si concentrano nelle mani di pochi. Jetaras è un immenso deserto che ospita tre ultracittà sterminate, mentre nelle pianure circostanti signori della guerra e predoni a cavallo di bulette si contendono il controllo delle rotte commerciali.",
+    "resourceIds": [
+      "niez",
+      "gold",
+      "centro-di-mercato",
+      "sovrappopolazione"
+    ],
+    "population": {
+      "races": {
+        "Humans": 80,
+        "Halflings": 20
+      },
+      "religions": {
+        "Erathis": 10,
+        "Kord": 10,
+        "Deos": 25,
+        "Asmodeus": 35,
+        "Bane": 5,
+        "Tiamat": 10,
+        "Vecna": 2,
+        "Unico": 1,
+        "Old Gods": 2
+      }
+    },
+    "assets": [
+      {
+        "id": "jetaras-altopiani-urbani",
+        "name": "Altopiani delle Tre Ultracittà",
+        "type": "Militare",
+        "description": "Le tre ultracittà e le loro fortificazioni offrono al difensore posizioni urbane preparate.",
+        "effect": "Durante una battaglia terrestre, terreni controllati garantiscono +1 ai save delle truppe della famiglia controllante il pianeta."
+      }
+    ]
+  },
+  {
+    "id": "void",
+    "name": "The void",
+    "type": "planet",
+    "owner": "Custodians",
+    "color": "#F8FE75",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 4,
+      "period": 12,
+      "angle": 110
+    },
+    "description": "I Custodi hanno consacrato la propria esistenza a contenere le invasioni demoniache, sorvegliando i resti di un mondo ormai perduto. Il Vuoto è ciò che rimane di Meerswelt, un cimitero di asteroidi sospeso attorno a un buco nero che conduce direttamente all'Abisso, mentre la Roccia di Bral ospita una delle città più cosmopolite e pericolose dello spazio conosciuto.",
+    "resourceIds": [
+      "helium",
+      "blu-kolbmony-drussiana"
+    ],
+    "assets": [
+      {
+        "id": "void_curse",
+        "name": "Vortice dell'Abisso",
+        "type": "La Fine",
+        "description": "Ogni mese, tira un d4. Su un quattro, un'orda di demoni passa il portale e attacca l'opazio. Se la compagnia controllante ha might inferiore a 5, non ha abbastanza forza per contenerla e una flotta di demoni appare. La flotta si mette in rotta verso un pianeta a caso, quando in orbita garantisce ai demoni invasori l'abilità di raddoppiare i deployment points in ogni battaglia. I demoni contano come una famiglia con Might: 6, Treasure: 6, Influence: 1, Territory: 4, Sovereignty: 1, e possono attaccare usando lo scopo 'Devastazione', che garantisce un MD al tiro e su un successo riduce di uno tutte le statistiche della compagnia bersaglio.",
+        "effect": "None"
+      }
+    ]
+  },
+  {
+    "id": "draconia",
+    "name": "Draconia",
+    "type": "planet",
+    "owner": "Wueng",
+    "color": "#0576ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 6,
+      "period": 10,
+      "angle": 280
+    },
+    "description": "La famiglia Wueng, discendente dalla Voce di Tiamat, esercita un'autorità assoluta sui draghi cromatici e sulle loro interminabili guerre per il potere. Draconia è un mondo plasmato dalla magia dei suoi signori, dove vulcani, oceani tempestosi, ghiacciai e foreste mostruose dividono territori dominati da antichi draghi in perenne conflitto.",
+    "resourceIds": [
+      "xifl",
+      "gold",
+      "diamond",
+      "ivory"
+    ],
+    "population": {
+      "races": {
+        "Humans": 60,
+        "Dwarves": 20,
+        "Halflings": 5,
+        "Gnomes": 5,
+        "Genasi": 10
+      },
+      "religions": {
+        "Bane": 40,
+        "Gruumsh": 5,
+        "Tiamat": 50,
+        "Unico": 3,
+        "Old Gods": 2
+      }
+    },
+    "assets": [
+      {
+        "id": "wueng-tiamat-chain",
+        "name": "Catena di Tiamat",
+        "type": "Culturale",
+        "description": "Il manufatto draconico con cui i Wueng tengono legata Tiamat da quasi 300 anni.",
+        "effect": "+3d Might su qualsiasi Attacco per Disingaggio."
+      }
+    ]
+  },
+  {
+    "id": "tithion",
+    "name": "Tithion",
+    "type": "moon",
+    "owner": "Rasaily",
+    "color": "#00B3F5",
+    "orbit": {
+      "anchor": "draconia",
+      "period": 5,
+      "angle": 225
+    },
+    "description": "La famiglia Rasaily è legata alle orde di orchi che periodicamente discendono nel sistema per conquistare e sottomettere i mondi ribelli. Tithion è una luna sommersa da un oceano di acido viola, dove alberi Vardenwood resistono alla corrosione e offrono le poche risorse necessarie alla sopravvivenza.",
+    "resourceIds": [
+      "bobssium"
+    ],
+    "population": {
+      "races": {
+        "Orcs": 80,
+        "Goblinoids": 20
+      },
+      "religions": {
+        "Bane": 40,
+        "Gruumsh": 60
+      }
+    },
+    "assets": [
+      {
+        "id": "tithion-foreste-vardenwood",
+        "name": "Foreste di Vardenwood",
+        "type": "Militare",
+        "description": "Le foreste di Vardenwood e le piattaforme costruite con il loro legno sono tra i pochi punti stabili sopra il mare corrosivo.",
+        "effect": "Ogni difesa su Tithion è considerata una difesa spelljammer."
+      }
+    ]
+  },
+  {
+    "id": "enov",
+    "name": "Enov",
+    "type": "moon",
+    "owner": "Grayshine",
+    "color": "#C005ED",
+    "orbit": {
+      "anchor": "draconia",
+      "period": 7,
+      "angle": 282
+    },
+    "description": "La famiglia Grayshine custodisce un patrimonio di ricchezze incalcolabili, facendo di Enov una delle principali riserve di risorse dell'intero sistema. Questa luna verdeggiante è attraversata da fiumi che scompaiono in profondi abissi, dove l'acqua evapora e ritorna sotto forma di nubi perpetue che avvolgono pianure e vallate.",
+    "resourceIds": [
+      "ruby"
+    ],
+    "population": {
+      "races": {
+        "Humans": 20,
+        "Elves": 60,
+        "Genasi": 20
+      },
+      "religions": {
+        "Deos": 10,
+        "Asmodeus": 40,
+        "Tiamat": 50
+      }
+    },
+    "assets": [
+      {
+        "id": "enov-crepacci-e-nebbie",
+        "name": "Crepacci e Nebbie di Enov",
+        "type": "Militare",
+        "description": "Le fenditure profonde e la nebbia generata dall'evaporazione dei fiumi dividono il campo di battaglia.",
+        "effect": "Su Enov ogni truppa ha range massimo eguale a un massimo di 10 per i suoi attacchi a distanza."
+      }
+    ]
+  },
+  {
+    "id": "ion",
+    "name": "Ion",
+    "type": "planet",
+    "owner": "Ntsu",
+    "color": "#613C24",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 12,
+      "period": 20,
+      "angle": 11
+    },
+    "description": "La famiglia Ntsu controlla il Faro della Conoscenza, una prestigiosa accademia arcana e unico centro conosciuto del culto di Vecna, dove ogni sapere viene custodito e sorvegliato. Ion è un pianeta grigio e desolato, avvolto dall'oscurità e dominato da una città protetta magicamente, dove la conoscenza offre potere ma un'antica maledizione, il Terrore, può spezzare persino le menti più forti.",
+    "resourceIds": [
+      "xifl",
+      "centro-di-mercato",
+      "farodiion"
+    ],
+    "population": {
+      "races": {
+        "Humans": 50,
+        "Halflings": 10,
+        "Gnomes": 10,
+        "Drows": 10,
+        "Elves": 10,
+        "Genasi": 10
+      },
+      "religions": {
+        "Vecna": 100
+      }
+    },
+    "assets": [
+      {
+        "id": "illuminato_da_ion",
+        "name": "Illuminato dal Faro di Ion",
+        "type": "Arcano",
+        "description": "Illuminata dal faro di Ion, questa terra non è arcanamente libera. Qualsiasi spell di Guerra, e qualsiasi spell di livello 6 o superiore, può essere castata soltanto se il Non-Morto la permette. Se non permessa, agisci come se la spell non esistesse come opzione.",
+        "effect": "Blocco Magico."
+      }
+    ]
+  },
+  {
+    "id": "tophadus",
+    "name": "Tophadus",
+    "type": "moon",
+    "owner": "Carxus",
+    "color": "#00CB6E",
+    "orbit": {
+      "anchor": "ion",
+      "period": 5,
+      "angle": 356
+    },
+    "description": "La famiglia Carxus è all'origine dei grandi warjammers che oggi dominano i commerci e la guerra nello spazio conosciuto. Tophadus è una luna oceanica di profondità vertiginose, dove città sommerse e torri galleggianti convivono con tempeste gigantesche e cantieri navali nascosti negli abissi.",
+    "resourceIds": [
+      "tholleite",
+      "farodiion"
+    ],
+    "population": {
+      "races": {
+        "Humans": 40,
+        "Gnomes": 20,
+        "Elves": 40
+      },
+      "religions": {
+        "Erathis": 50,
+        "Ioun": 10,
+        "Vecna": 40
+      }
+    },
+    "assets": [
+      {
+        "id": "illuminato_da_ion",
+        "name": "Illuminato dal Faro di Ion",
+        "type": "Arcano",
+        "description": "Illuminata dal faro di Ion, questa terra non è arcanamente libera. Qualsiasi spell di Guerra, e qualsiasi spell di livello 6 o superiore, può essere castata soltanto se il Non-Morto la permette. Se non permessa, agisci come se la spell non esistesse come opzione.",
+        "effect": "Blocco Magico."
+      },
+      {
+        "id": "tophadus-citta-sommerse",
+        "name": "Città a Strati",
+        "type": "Militare",
+        "description": "Le città verticali e le strutture sommerse offrono posizioni difensive su più livelli.",
+        "effect": "Nelle battaglie terrestri su Tophadus, il difensore può schierare fino a 300 punti aggiuntivi di unità durante il terzo round di Battaglia. Queste unita devono essere schierate entro 10 da una qualsiasi altra unità controllata dal difensore."
+      }
+    ]
+  },
+  {
+    "id": "hoter",
+    "name": "Hoter",
+    "type": "moon",
+    "owner": "Stozav",
+    "color": "#7EFA00",
+    "orbit": {
+      "anchor": "ion",
+      "period": 7,
+      "angle": 173
+    },
+    "description": "La famiglia Stozav controlla la raccolta e la lavorazione dei gas utilizzati per produrre sostanze capaci di alterare e potenziare il corpo e la mente. Hoter è una luna senza superficie solida, attraversata da oceani di nubi tossiche sui quali galleggiano enormi città e piattaforme sospese, mentre creature misteriose si nascondono nelle profondità atmosferiche.",
+    "resourceIds": [
+      "farodiion"
+    ],
+    "population": {
+      "races": {
+        "Genasi": 10,
+        "Alienatics": 90
+      },
+      "religions": {
+        "Lolth": 30,
+        "Tiamat": 60,
+        "Torog": 10
+      }
+    },
+    "assets": [
+      {
+        "id": "illuminato_da_ion",
+        "name": "Illuminato dal Faro di Ion",
+        "type": "Arcano",
+        "description": "Illuminata dal faro di Ion, questa terra non è arcanamente libera. Qualsiasi spell di Guerra, e qualsiasi spell di livello 6 o superiore, può essere castata soltanto se il Non-Morto la permette. Se non permessa, agisci come se la spell non esistesse come opzione.",
+        "effect": "Blocco Magico."
+      }
+    ]
+  },
+  {
+    "id": "zimurn",
+    "name": "Zimurn",
+    "type": "moon",
+    "owner": "Zolinath",
+    "color": "#FB005F",
+    "orbit": {
+      "anchor": "ion",
+      "period": 11,
+      "angle": 306
+    },
+    "description": "La famiglia Zolinath incarna una società in cui l'ordine e il rispetto della legge rappresentano valori assoluti, mentre ogni deviazione viene considerata una minaccia. Zimurn è una luna desolata costellata di isole fluttuanti, ponti sospesi e antichi Templi della Giustizia, dove la natura bioluminescente illumina un paesaggio sospeso tra cielo e vuoto.",
+    "resourceIds": [
+      "perla-di-brauh",
+      "gold",
+      "luogo-sacro-kord",
+      "farodiion"
+    ],
+    "population": {
+      "races": {
+        "Humans": 40,
+        "Dwarves": 30,
+        "Goblinoids": 30
+      },
+      "religions": {
+        "Erathis": 10,
+        "Kord": 10,
+        "Ioun": 10,
+        "Deos": 10,
+        "Asmodeus": 10,
+        "Bane": 10,
+        "Tiamat": 20,
+        "Vecna": 5,
+        "Unico": 5,
+        "Raven Queen": 10
+      }
+    },
+    "assets": [
+      {
+        "id": "illuminato_da_ion",
+        "name": "Illuminato dal Faro di Ion",
+        "type": "Arcano",
+        "description": "Illuminata dal faro di Ion, questa terra non è arcanamente libera. Qualsiasi spell di Guerra, e qualsiasi spell di livello 6 o superiore, può essere castata soltanto se il Non-Morto la permette. Se non permessa, agisci come se la spell non esistesse come opzione.",
+        "effect": "Blocco Magico."
+      },
+      {
+        "id": "zimurn-templi-sospesi",
+        "name": "Templi Sospesi della Giustizia",
+        "type": "Militare",
+        "description": "I templi sospesi sono luoghi di preghiera e giudizio, frequentati da chi cerca guida e protezione.",
+        "effect": "Una volta per battaglia su Zimurn, un Prete del proprietario del pianeta può aggiungere +5 al proprio tiro di chanting per una preghiera."
+      }
+    ]
+  },
+  {
+    "id": "saltar",
+    "name": "Saltar",
+    "type": "planet",
+    "owner": "Ousssek",
+    "color": "#C160FF",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 16,
+      "period": 25,
+      "angle": 80
+    },
+    "description": "La famiglia Ousssek governa una potente civiltà sotterranea e coltiva ambiziosi progetti di dominio, sfruttando le risorse e le peculiarità del proprio mondo. Saltar è un pianeta cavo e privo di atmosfera, simile a una gigantesca pietra pomice, le cui profondità ospitano città Drow illuminate da un misterioso oceano sospeso di acqua e fulmini chiamato Mare Blu.",
+    "resourceIds": [
+      "livinohorite",
+      "tholleite",
+      "luogo-sacro-lolth"
+    ],
+    "population": {
+      "races": {
+        "Drows": 100
+      },
+      "religions": {
+        "Lolth": 100
+      }
+    },
+    "assets": [
+      {
+        "id": "saltar-mare-blu",
+        "name": "Mare Blu",
+        "type": "Arcano",
+        "description": "Il Mare Blu sospeso al centro di Saltar è attraversato da energia arcana e scariche magiche.",
+        "effect": "Una volta per battaglia su Saltar, un Wizard del proprietario del pianeta può aggiungere +5 al proprio tiro di casting per lanciare uno spell."
+      }
+    ]
+  },
+  {
+    "id": "calichi",
+    "name": "Calichi",
+    "type": "moon",
+    "owner": "Sifu",
+    "color": "#F5AE01",
+    "orbit": {
+      "anchor": "saltar",
+      "period": 5,
+      "angle": 275
+    },
+    "description": "La famiglia Sifu governa una popolazione costretta a vivere in uno stato di continua emergenza, dove sopravvivere a un'altra catastrofe rappresenta già una vittoria. Calichi è una luna instabile, attraversata da continenti fluttuanti sopra mari di magma, terremoti devastanti ed eruzioni vulcaniche che ridisegnano continuamente il paesaggio.",
+    "resourceIds": [
+      "xifl",
+      "campi-di-cibo"
+    ],
+    "population": {
+      "races": {
+        "Halflings": 90,
+        "Gnomes": 10
+      },
+      "religions": {
+        "Deos": 90,
+        "Old Gods": 10
+      }
+    }
+  },
+  {
+    "id": "allenia",
+    "name": "Allenia",
+    "type": "moon",
+    "owner": "Rivera",
+    "color": "#00F542",
+    "orbit": {
+      "anchor": "saltar",
+      "period": 7,
+      "angle": 259
+    },
+    "description": "La famiglia Rivera controlla un mondo-prigione nel quale vengono confinati gli indesiderati, abbandonati a una brutale lotta per la sopravvivenza. Allenia è una luna montuosa e gelida, ricoperta da foreste rosa e nere e da vette specchianti, dove tribù goblinoidi si contendono le risorse lasciate dai loro padroni.",
+    "resourceIds": [
+      "niez",
+      "seaurite"
+    ],
+    "population": {
+      "races": {
+        "Drows": 10,
+        "Goblinoids": 90
+      },
+      "religions": {
+        "Gruumsh": 80,
+        "Lolth": 15,
+        "Unico": 3,
+        "Old Gods": 2
+      }
+    }
+  },
+  {
+    "id": "aepra",
+    "name": "Aepra",
+    "type": "moon",
+    "owner": "Hai",
+    "color": "#F58900",
+    "orbit": {
+      "anchor": "saltar",
+      "period": 11,
+      "angle": 290
+    },
+    "description": "La famiglia Hai ha ereditato una società devastata da una lunga guerra civile e deve ora destreggiarsi tra antichi rancori e l'ingombrante influenza dei vicini Ousssek. Aepra è una luna dalla traiettoria imprevedibile, condannata ad alternare calore estremo e gelo assoluto, dove gli abitanti sopravvivono in città sotterranee scavate da gigantesche creature chiamate humber hulks.",
+    "resourceIds": [
+      "perla-di-brauh",
+      "ruby",
+      "pianeta-fortezza",
+      "polvere-di-ghakis"
+    ],
+    "population": {
+      "races": {
+        "Dwarves": 30,
+        "Drows": 20,
+        "Alienatics": 50
+      },
+      "religions": {
+        "Deos": 70,
+        "Lolth": 5,
+        "Unico": 23,
+        "Old Gods": 2
+      }
+    },
+    "assets": [
+      {
+        "id": "aepra-fortezza",
+        "name": "Pianeta Fortezza",
+        "type": "Militare",
+        "description": "Il tuo pianeta intero è una fortezza naturale. Hai +2d su tutti i tiri di difesa contro attacchi da flotte invadenti Aepra.",
+        "effect": "+2d Might in qualsiasi tiro di Difesa effettuato su Aepra."
+      }
+    ]
+  },
+  {
+    "id": "wandacker",
+    "name": "Wandacker",
+    "type": "planet",
+    "owner": "Amoako",
+    "color": "#FF5B01",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 24,
+      "period": 36,
+      "angle": 75
+    },
+    "description": "La famiglia Amoako è tra le più potenti del sistema, ma preferisce operare attraverso contractor e spedizioni mercenarie anziché affrontare direttamente i pericoli del pianeta. Wandacker è un mondo fertile e ricchissimo di minerali, dominato da orde di gnoll e violente tempeste di mercurio, dove le ultime comunità sopravvivono in fortezze montane costruite attorno ai preziosi giacimenti di Borzatium.",
+    "resourceIds": [
+      "varisiana-nera",
+      "giunglato",
+      "niez",
+      "ruby",
+      "platinum",
+      "cronvite",
+      "centro-di-mercato"
+    ],
+    "population": {
+      "races": {
+        "Elves": 80,
+        "Genasi": 20
+      },
+      "religions": {
+        "Ioun": 60,
+        "Bane": 20,
+        "Raven Queen": 20
+      }
+    },
+    "assets": [
+      {
+        "id": "wandacker-bastioni-borzatium",
+        "name": "Bastioni di Borzatium",
+        "type": "Militare",
+        "description": "Wandacker è un pianeta disabitato, e tutta la sua vita si svolge sulla base planetare che orbita il pianeta.",
+        "effect": "Ogni difesa combattuta su Wandacker è considerata Spelljammer. Durante la battaglia, tutte le unità del controllore del pianeta hanno accesso alla spell \"Distruttore\": scegli un punto entro gittata; tutte le unità entro 15\" da quel punto subiscono 3D3 danni mortali. La spell può essere utilizzata al massimo tre volte per battaglia; dopo il terzo utilizzo non può essere lanciata nuovamente."
+      }
+    ]
+  },
+  {
+    "id": "tebara",
+    "name": "Tebara",
+    "type": "moon",
+    "owner": "Caillot",
+    "color": "#F502DC",
+    "orbit": {
+      "anchor": "wandacker",
+      "period": 5,
+      "angle": 117
+    },
+    "description": "La famiglia Caillot governa un'aristocrazia schiavista che controlla una parte fondamentale della produzione alimentare del sistema. Tebara è una luna fertile e rigogliosa, fatta di pianure verdi, fiumi e mari tranquilli, dove un'apparente armonia naturale nasconde una società costruita sullo sfruttamento.",
+    "resourceIds": [
+      "varisiana-nera",
+      "gold",
+      "campi-di-cibo"
+    ],
+    "population": {
+      "races": {
+        "Humans": 60,
+        "Goblinoids": 20,
+        "Elves": 20
+      },
+      "religions": {
+        "Erathis": 20,
+        "Kord": 20,
+        "Ioun": 20,
+        "Deos": 10,
+        "Unico": 5,
+        "Old Gods": 5,
+        "Raven Queen": 20
+      }
+    },
+    "assets": [
+      {
+        "id": "tebara-praterie-aperte",
+        "name": "Praterie della Primavera Eterna",
+        "type": "Culturale",
+        "description": "Le vaste praterie aperte di Tebara permettono alle forze di attraversare il campo senza ostacoli significativi.",
+        "effect": "Nelle battaglie terrestri su Tebara, tutte le unità ricevono +3 al tiro di charge."
+      }
+    ]
+  },
+  {
+    "id": "hophus",
+    "name": "Hophus",
+    "type": "moon",
+    "owner": "Kesk",
+    "color": "#FFCF01",
+    "orbit": {
+      "anchor": "wandacker",
+      "period": 7,
+      "angle": 120
+    },
+    "description": "La famiglia Kesk governa un mondo segnato dall'isolamento, dall'oscurità e da condizioni ambientali estreme. Hophus è una luna perennemente nascosta dalla luce del sole, dove crateri colmi di antichi ghiacci brillano debolmente in un paesaggio desolato e silenzioso.",
+    "resourceIds": [
+      "varisiana-nera",
+      "ruby",
+      "zinale"
+    ],
+    "population": {
+      "races": {
+        "Halflings": 10,
+        "Gnomes": 90
+      },
+      "religions": {
+        "Torog": 100
+      }
+    }
+  },
+  {
+    "id": "enides",
+    "name": "Enides",
+    "type": "moon",
+    "owner": "Shawel",
+    "color": "#00EEFA",
+    "orbit": {
+      "anchor": "wandacker",
+      "period": 11,
+      "angle": 111
+    },
+    "description": "La famiglia Shawel è rinomata per la ricerca arcana e la creazione di manufatti magici, facendo dell'innovazione il centro della propria identità. Enides è una piccola luna quasi priva di interesse, eccezion fatta per una misteriosa formazione cristallina contenente un liquido luminoso le cui proprietà rimangono ancora incomprese.",
+    "resourceIds": [
+      "varisiana-nera",
+      "niez"
+    ],
+    "population": {
+      "races": {
+        "Humans": 75,
+        "Halflings": 25
+      },
+      "religions": {
+        "Erathis": 10,
+        "Kord": 10,
+        "Unico": 5,
+        "Old Gods": 20,
+        "Raven Queen": 55
+      }
+    }
+  },
+  {
+    "id": "elbethel",
+    "name": "El-Beth-El",
+    "type": "moon",
+    "owner": "La Mano",
+    "color": "#CC6E35",
+    "orbit": {
+      "anchor": "wandacker",
+      "period": 13,
+      "angle": 25
+    },
+    "description": "La Mano è una famiglia arrivata recentemente nel sistema e ora deve consolidare il proprio potere affrontando le eredità politiche e le tensioni lasciate dai precedenti governanti. El-Beth-El è un mondo diviso tra i deserti incandescenti di Nareb, le terre gelide di Eubdesh e le regioni crepuscolari di Lerei, dove quattro grandi nazioni convivono sotto un'unica autorità imperiale.",
+    "resourceIds": [
+      "varisiana-nera",
+      "ruby",
+      "obsidian",
+      "luogo-sacro-unico"
+    ],
+    "population": {
+      "races": {
+        "Humans": 70,
+        "Dwarves": 15,
+        "Drows": 5,
+        "Elves": 10
+      },
+      "religions": {
+        "Deos": 25,
+        "Lolth": 5,
+        "Tiamat": 10,
+        "Vecna": 10,
+        "Unico": 50
+      }
+    }
+  },
+  {
+    "id": "xan",
+    "name": "Xan",
+    "type": "planet",
+    "owner": "Eretici",
+    "color": "#F41500",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 36,
+      "period": 73,
+      "angle": 330
+    },
+    "description": "Gli Eretici condividono il controllo di Xan con i Giff, in un equilibrio fragile segnato da divergenze ideologiche e continue tensioni interne. Il pianeta è un mondo lussureggiante e sovrappopolato, costantemente sotto assedio, protetto da imponenti fortezze e alimentato da un sole artificiale nascosto nelle sue profondità.",
+    "resourceIds": [
+      "sovrappopolazione"
+    ],
+    "population": {
+      "races": {
+        "Humans": 15,
+        "Dwarves": 10,
+        "Halflings": 10,
+        "Gnomes": 10,
+        "Orcs": 10,
+        "Elves": 5,
+        "Giff": 40
+      },
+      "religions": {
+        "Erathis": 5,
+        "Kord": 5,
+        "Old Gods": 80,
+        "Raven Queen": 10
+      }
+    },
+    "assets": [
+      {
+        "id": "xan-bastioni-giff",
+        "name": "Bastioni dei Giff",
+        "type": "Militare",
+        "description": "I Giff hanno costruito una rete di fortezze, mentre la vegetazione aggressiva ostacola l'avanzata degli invasori.",
+        "effect": "Nelle battaglie terrestri su Xan, gli eretici ricevono sempre il doppio dei Deployment Point durante la Deployment Phase."
+      }
+    ]
+  },
+  {
+    "id": "liotis",
+    "name": "Taliotis",
+    "type": "moon",
+    "owner": "Eretici",
+    "color": "#F41500",
+    "orbit": {
+      "anchor": "xan",
+      "period": 5,
+      "angle": 173
+    },
+    "description": "Gli Eretici mantengono il controllo anche sui satelliti di Xan, estendendo la propria influenza oltre il pianeta principale. Taliotis è un mondo sotto il loro dominio, la cui natura e le cui caratteristiche restano ancora avvolte nel mistero.",
+    "resourceIds": []
+  },
+  {
+    "id": "neres",
+    "name": "Nereis",
+    "type": "moon",
+    "owner": "Eretici",
+    "color": "#F41500",
+    "orbit": {
+      "anchor": "xan",
+      "period": 7,
+      "angle": 306
+    },
+    "description": "Gli Eretici estendono la propria autorità anche a Nereis, consolidando il controllo sui territori che orbitano attorno al loro mondo. Questa luna rimane un territorio poco conosciuto, legato politicamente e militarmente alla costante lotta per la sopravvivenza di Xan.",
+    "resourceIds": []
+  },
+  {
+    "id": "promeneus",
+    "name": "Progomeneus",
+    "type": "moon",
+    "owner": "Eretici",
+    "color": "#F41500",
+    "orbit": {
+      "anchor": "xan",
+      "period": 11,
+      "angle": 232
+    },
+    "description": "Gli Eretici amministrano anche Progomeneus, mantenendolo all'interno della propria sfera di influenza. Le caratteristiche di questa luna non sono ancora note, ma la sua appartenenza al sistema di Xan ne lega il destino alle sorti dei suoi difensori.",
+    "resourceIds": []
+  },
+  {
+    "id": "brion7",
+    "name": "Brion 7",
+    "type": "planet",
+    "owner": "Nobody",
+    "color": "#C0B3FA",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 48,
+      "period": 456,
+      "angle": 67
+    },
+    "description": "Nessuna famiglia rivendica Brion 7, un mondo isolato e inaccessibile che sembra custodire un segreto troppo pericoloso per essere rivelato. Un'enorme barriera arcana protegge il pianeta, dietro la quale si intravedono foreste e oceani, ma sotto la sua superficie si nasconde una civiltà elfica sterminata da un parassita capace di minacciare l'intero sistema.",
+    "resourceIds": [],
+    "assets": [
+      {
+        "id": "brion7-scudo-arcano",
+        "name": "Scudo Arcano di Brion 7",
+        "type": "Naturale",
+        "description": "Lo scudo blu che avvolge Brion 7 impedisce ogni accesso al pianeta. È immune ai danni e non può essere dissolto.",
+        "effect": "Non è possibile schierare unità su Brion 7, usare i bonus flotta, o teletrasportare alcun personaggio sulla sua superficie."
+      }
+    ]
+  },
+  {
+    "id": "thesuneye",
+    "name": "The Suneye",
+    "type": "arcane",
+    "owner": "Stability Commission",
+    "color": "#F697D8",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 0.5,
+      "period": 1000000,
+      "angle": 117
+    },
+    "description": "Una base stellare dedicata al monitoraggio delle fluttuazioni solari — eretta dopo che una forza elementale sfuggì alle fiamme del cataclisma.",
+    "resourceIds": [
+      "helium"
+    ],
+    "assets": [
+      {
+        "id": "pure_energy",
+        "name": "Collettore di Energia Solare",
+        "type": "Politico",
+        "description": "Una volta al mese, puoi tirare 4d10. Se ottieni almeno un dieci guadagni l'abilità di concentrare la luce solare in un punto del sistema, direttamente riducendo la Might di tutte le compagnie con una popolazione in maggioranza sensitiva al sole.",
+        "effect": "-1d Might in qualsiasi tiro di Difesa effettuato da una famiglia a maggioranza sensitiva al sole."
+      }
+    ]
+  },
+  {
+    "id": "khraeeli",
+    "name": "Khraeel-I",
+    "type": "arcane",
+    "owner": "Ntsu",
+    "color": "#613C24",
+    "orbit": {
+      "anchor": "ion",
+      "period": 24,
+      "angle": 74
+    },
+    "description": "Portale di complessità leggendaria che fa da ponte con Khraeel-II.",
+    "resourceIds": []
+  },
+  {
+    "id": "khraeelii",
+    "name": "Khraeel-II",
+    "type": "arcane",
+    "owner": "Ntsu",
+    "color": "#613C24",
+    "orbit": {
+      "anchor": "wandacker",
+      "period": 24,
+      "angle": 105
+    },
+    "description": "Portale di complessità leggendaria che fa da ponte con Khraeel-I.",
+    "resourceIds": []
+  },
+  {
+    "id": "loslancio",
+    "name": "Lo slancio",
+    "type": "population",
+    "variant": "sovrappopolazione",
+    "owner": "Spunnik",
+    "color": "#E7AFF9",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 60,
+      "period": 500,
+      "angle": 270
+    },
+    "description": "L'unica stazione degli Spunnik nell'Opazio. Centro commerciale e punto di rifornimento rapido per le loro esplorazioni oltre i confini dello spazio conosciuto.",
+    "resourceIds": [
+      "knotime",
+      "sovrappopolazione"
+    ]
+  },
+  {
+    "id": "sognodellapace",
+    "name": "Sogno della Pace",
+    "type": "point",
+    "owner": "Mercanti di Giada",
+    "color": "#C340FF",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 3,
+      "angle": 116
+    },
+    "description": "Un hotel fluttuante su un asteroide. Meta privilegiata per incontri riservati tra le grandi famiglie e comune luogo d'incontro della Confraternita.",
+    "resourceIds": []
+  },
+  {
+    "id": "telakindori",
+    "name": "Tela Kindori",
+    "type": "point",
+    "owner": "Ousssek",
+    "color": "#C160FF",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 32,
+      "angle": 177
+    },
+    "area": 5,
+    "description": "Una stazione di caccia dedicata ai Kindori.",
+    "resourceIds": [
+      "campi-di-cibo"
+    ]
+  },
+  {
+    "id": "lalleanza",
+    "name": "L'Alleanza",
+    "type": "point",
+    "owner": "Confraternita",
+    "color": "#E7E2FD",
+    "orbit": {
+      "anchor": "void",
+      "angle": 321
+    },
+    "description": "Base neutrale e sede della Confraternita. Il luogo dove la maggior parte delle trattative tra famiglie in conflitto trova risoluzione.",
+    "resourceIds": []
+  },
+  {
+    "id": "iltiratore",
+    "name": "Il Tiratore",
+    "type": "military",
+    "owner": "Wueng",
+    "color": "#0576ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 28,
+      "period": 330,
+      "angle": 330
+    },
+    "description": "Una colossale fortezza militare dei Wueng consacrata alla crociata perpetua contro gli eretici. Al suo interno si trova una delle poche armi interplanetarie capaci di colpire qualsiasi obiettivo nel sistema a distanza illimitata.",
+    "resourceIds": []
+  },
+  {
+    "id": "loscudofinale",
+    "name": "Lo Scudo Finale",
+    "type": "military",
+    "owner": "Wueng",
+    "color": "#0576ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 55,
+      "period": 250,
+      "angle": 330
+    },
+    "description": "Una colossale fortezza militare dei Wueng consacrata a difendere l'Opazio da qualsiasi invasore del sistema.",
+    "resourceIds": []
+  },
+  {
+    "id": "teladelloro",
+    "name": "Tela dell'Oro",
+    "type": "mining",
+    "owner": "Ousssek",
+    "color": "#C160FF",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 29,
+      "period": 290,
+      "angle": 122
+    },
+    "description": "Stazione mineraria primaria per l'estrazione e l'esportazione di oro.",
+    "resourceIds": [
+      "gold"
+    ]
+  },
+  {
+    "id": "stazioneminerariafsm4ogs",
+    "name": "Stazione Mineraria FSM.4 O-G-S",
+    "type": "mining",
+    "owner": "Waytir-Yugani",
+    "color": "#DCF59D",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 30,
+      "period": 250,
+      "angle": 132
+    },
+    "description": "Fluttuante Stazione Mineraria Fluttante 4 Opazi Gemme e Schegge. Uno dei centri più importanti e neutri di estrazione mineraria.",
+    "resourceIds": [
+      "zinale"
+    ]
+  },
+  {
+    "id": "stazioneminerariafsm3gs",
+    "name": "Stazione Mineraria FSM.3 G-S",
+    "type": "mining",
+    "owner": "Waytir-Yugani",
+    "color": "#DCF59D",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 32,
+      "period": 250,
+      "angle": 234
+    },
+    "description": "Fluttuante Stazione Mineraria Fluttante 3 Gemme e Schegge.",
+    "resourceIds": [
+      "xifl"
+    ]
+  },
+  {
+    "id": "stazioneminerariafsm2o",
+    "name": "Stazione Mineraria FSM.2 O",
+    "type": "mining",
+    "owner": "Waytir-Yugani",
+    "color": "#DCF59D",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 33,
+      "period": 250,
+      "angle": 943
+    },
+    "description": "Fluttuante Stazione Mineraria Fluttante 2 Opazi.",
+    "resourceIds": [
+      "tholleite"
+    ]
+  },
+  {
+    "id": "stazioneminerariafsm1s",
+    "name": "Stazione Mineraria FSM.1 S",
+    "type": "mining",
+    "owner": "Waytir-Yugani",
+    "color": "#DCF59D",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 34,
+      "period": 250,
+      "angle": 23
+    },
+    "description": "Fluttuante Stazione Mineraria Fluttante 1 Schegge.",
+    "resourceIds": [
+      "varisiana-nera"
+    ]
+  },
+  {
+    "id": "ceneris",
+    "name": "Ceneris",
+    "type": "population",
+    "variant": "sovrappopolazione",
+    "owner": "Wueng",
+    "color": "#0576ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 31,
+      "period": 300,
+      "angle": 108
+    },
+    "description": "La colonia mineraria più popolosa del sistema Ceneris. Porto neutrale sfruttato per aggirare embarghi e tariffe tra le famiglie.",
+    "resourceIds": [
+      "adamantine",
+      "sovrappopolazione"
+    ]
+  },
+  {
+    "id": "protblanc",
+    "name": "Port Blanc",
+    "type": "military",
+    "owner": "Carxus",
+    "color": "#00CB6E",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 22,
+      "period": 220,
+      "angle": 231
+    },
+    "description": "Un avamposto nascosto tra gli asteroidi. Il luogo segreto dove i Carxus testano nuove navi e armamenti.",
+    "resourceIds": []
+  },
+  {
+    "id": "coloniab34",
+    "name": "Colonia B-34",
+    "type": "military",
+    "owner": "Ntsu",
+    "color": "#613C24",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 50,
+      "period": 480,
+      "angle": 255
+    },
+    "description": "Una prigione arcana che custodisce maghi di potenza leggendaria condannati per aver infranto i voleri della Casata Perenne.",
+    "resourceIds": []
+  },
+  {
+    "id": "githcrechexller",
+    "name": "Gith Crèche X ller",
+    "type": "point",
+    "owner": "Gith",
+    "color": "#FADEA5",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 14,
+      "angle": 108
+    },
+    "area": 1,
+    "description": "Una fortezza edificata su un ammasso di asteroidi e relitti di spelljammer abbattuti nel mondo reale dei Gith. La sua posizione è sconosciuta.",
+    "resourceIds": []
+  },
+  {
+    "id": "poibastionedelcontratto",
+    "name": "Bastione del Contratto",
+    "type": "military",
+    "owner": "Mitsumoro",
+    "color": "#7405ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 2.9,
+      "period": 8,
+      "angle": 209
+    },
+    "description": "Cantiere-fortezza orbitale dove le flotte Mitsumoro vengono armate a credito: ogni cannone è firmato, ogni equipaggio è vincolato da clausole.",
+    "resourceIds": []
+  },
+  {
+    "id": "poiminieraorbitalediknotime",
+    "name": "Miniera Orbitale di Knotime",
+    "type": "mining",
+    "owner": "Mitsumoro",
+    "color": "#7405ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 1.5,
+      "period": 8,
+      "angle": 124
+    },
+    "description": "Asteroide sventrato trascinato vicino a Jetaras, dove squadre di debitori estraggono knotime per saldare contratti che non finiranno mai.",
+    "resourceIds": [
+      "knotime"
+    ]
+  },
+  {
+    "id": "poiarcologiadeldesiderio",
+    "name": "Arcologia del Desiderio",
+    "type": "population",
+    "variant": "sostenitori",
+    "owner": "Mitsumoro",
+    "color": "#7405ED",
+    "orbit": {
+      "anchor": "jetaras",
+      "period": 4,
+      "angle": 0
+    },
+    "description": "Una città-anello sospesa sopra Jetaras, dedicata al piacere e alla spesa: i suoi abitanti sono il pubblico più fedele (e più indebitato) della famiglia.",
+    "resourceIds": []
+  },
+  {
+    "id": "poicattedraledellenoveclausole",
+    "name": "Cattedrale delle Nove Clausole",
+    "type": "temple",
+    "owner": "Mitsumoro",
+    "color": "#7405ED",
+    "orbit": {
+      "anchor": "jetaras",
+      "period": 4,
+      "angle": 180
+    },
+    "description": "Tempio di Asmodeus in orbita su Jetaras, dove i contratti più importanti vengono firmati davanti al Signore dei Nove Inferi.",
+    "resourceIds": [
+      "luogo-sacro-asmodeus"
+    ]
+  },
+  {
+    "id": "poinidodeidraghicorazzati",
+    "name": "Nido dei Draghi Corazzati",
+    "type": "military",
+    "owner": "Wueng",
+    "color": "#0576ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 7.2,
+      "period": 10,
+      "angle": 310
+    },
+    "description": "Hangar-fortezza dove i draghi da guerra Wueng vengono bardati per il combattimento nel vuoto.",
+    "resourceIds": []
+  },
+  {
+    "id": "poiavampostodellazanna",
+    "name": "Avamposto della Zanna",
+    "type": "military",
+    "owner": "Wueng",
+    "color": "#0576ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 5,
+      "period": 10,
+      "angle": 245
+    },
+    "description": "Stazione di picchetto sulla rotta interna di Draconia: da qui le pattuglie Wueng controllano ogni nave che si avvicina.",
+    "resourceIds": []
+  },
+  {
+    "id": "poicavadargentodidraconia",
+    "name": "Cava d'Argento di Draconia",
+    "type": "mining",
+    "owner": "Wueng",
+    "color": "#0576ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 6.8,
+      "period": 10,
+      "angle": 220
+    },
+    "description": "Miniera scavata nel guscio di un planetoide, dove gli schiavi dei draghi estraggono argento sotto lo sguardo dei legionari.",
+    "resourceIds": [
+      "silver"
+    ]
+  },
+  {
+    "id": "poialtaredellacatena",
+    "name": "Altare della Catena",
+    "type": "temple",
+    "owner": "Wueng",
+    "color": "#0576ED",
+    "orbit": {
+      "anchor": "draconia",
+      "period": 6,
+      "angle": 0
+    },
+    "description": "Santuario orbitale dove si venera Tiamat incatenata: i fedeli pregano la Regina dei Draghi mentre i Wueng ne custodiscono le catene.",
+    "resourceIds": [
+      "luogo-sacro-tiamat"
+    ]
+  },
+  {
+    "id": "poiosservatoriodellocchiovelato",
+    "name": "Osservatorio dell'Occhio Velato",
+    "type": "arcane",
+    "owner": "Ntsu",
+    "color": "#613C24",
+    "orbit": {
+      "anchor": "ion",
+      "period": 8,
+      "angle": 0
+    },
+    "description": "Laboratorio sigillato dove i maghi Ntsu studiano i passaggi tra i mondi; nessun visitatore ne è mai uscito con la memoria intatta.",
+    "resourceIds": []
+  },
+  {
+    "id": "poiarchiviodeicerchi",
+    "name": "Archivio dei Cerchi",
+    "type": "arcane",
+    "owner": "Ntsu",
+    "color": "#613C24",
+    "orbit": {
+      "anchor": "ion",
+      "period": 8,
+      "angle": 120
+    },
+    "description": "Biblioteca arcana sospesa nell'orbita di Ion, i cui cerchi di teletrasporto sono accordati con ogni laboratorio del sistema.",
+    "resourceIds": []
+  },
+  {
+    "id": "poisacrariodelsegreto",
+    "name": "Sacrario del Segreto",
+    "type": "temple",
+    "owner": "Ntsu",
+    "color": "#613C24",
+    "orbit": {
+      "anchor": "ion",
+      "period": 8,
+      "angle": 240
+    },
+    "description": "Tempio di Vecna dove i segreti vengono offerti in sacrificio: chi entra deve lasciare un ricordo sulla soglia.",
+    "resourceIds": [
+      "luogo-sacro-vecna"
+    ]
+  },
+  {
+    "id": "poiscavodiadamantio",
+    "name": "Scavo di Adamantio",
+    "type": "mining",
+    "owner": "Ntsu",
+    "color": "#613C24",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 13,
+      "period": 20,
+      "angle": 36
+    },
+    "description": "Miniera di adamantio nei pressi di Ion, gestita in silenzio da squadre che non conoscono il nome del proprio datore di lavoro.",
+    "resourceIds": [
+      "adamantine"
+    ]
+  },
+  {
+    "id": "poitelaarcana",
+    "name": "Tela Arcana",
+    "type": "arcane",
+    "owner": "Ousssek",
+    "color": "#C160FF",
+    "orbit": {
+      "anchor": "saltar",
+      "period": 6,
+      "angle": 60
+    },
+    "description": "Laboratorio drow intessuto di fili di ragnatela incantata, dove le matrone sperimentano portali in nome di Lolth.",
+    "resourceIds": []
+  },
+  {
+    "id": "poirifugiodellevedove",
+    "name": "Rifugio delle Vedove",
+    "type": "military",
+    "owner": "Ousssek",
+    "color": "#C160FF",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 17,
+      "period": 25,
+      "angle": 105
+    },
+    "description": "Base di caccia Ousssek nascosta nell'ombra di Saltar, da cui partono le incursioni contro le rotte commerciali.",
+    "resourceIds": []
+  },
+  {
+    "id": "poigiacimentodismeraldi",
+    "name": "Giacimento di Smeraldi",
+    "type": "mining",
+    "owner": "Amoako",
+    "color": "#FF5B01",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 25,
+      "period": 36,
+      "angle": 55
+    },
+    "description": "Concessione mineraria Amoako dove gli smeraldi di Wandacker vengono estratti e tagliati in orbita prima della vendita.",
+    "resourceIds": [
+      "emerald"
+    ]
+  },
+  {
+    "id": "poihabitatcorporativo",
+    "name": "Habitat Corporativo",
+    "type": "population",
+    "variant": "sovrappopolazione",
+    "owner": "Amoako",
+    "color": "#FF5B01",
+    "orbit": {
+      "anchor": "wandacker",
+      "period": 8,
+      "angle": 200
+    },
+    "description": "Stazione residenziale dei dipendenti della megacorporazione: sovraffollata, rumorosa, instancabilmente produttiva.",
+    "resourceIds": [
+      "sovrappopolazione"
+    ]
+  },
+  {
+    "id": "poiatelierdeicaillot",
+    "name": "Atelier dei Caillot",
+    "type": "arcane",
+    "owner": "Caillot",
+    "color": "#F502DC",
+    "orbit": {
+      "anchor": "tebara",
+      "period": 2,
+      "angle": 0
+    },
+    "description": "Laboratorio elegante in orbita su Tebara, dove i maghi di corte intrecciano diplomazia e incantesimi di trasporto.",
+    "resourceIds": []
+  },
+  {
+    "id": "poiborgoimperiale",
+    "name": "Borgo Imperiale",
+    "type": "population",
+    "variant": "sostenitori",
+    "owner": "Caillot",
+    "color": "#F502DC",
+    "orbit": {
+      "anchor": "tebara",
+      "period": 2,
+      "angle": 180
+    },
+    "description": "Quartiere orbitale dei sostenitori Caillot, pronti ad acclamare la famiglia in ogni momento di bisogno.",
+    "resourceIds": []
+  },
+  {
+    "id": "poiminieradidiamantidienov",
+    "name": "Miniera di Diamanti di Enov",
+    "type": "mining",
+    "owner": "Grayshine",
+    "color": "#C005ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 5.2,
+      "period": 10,
+      "angle": 335
+    },
+    "description": "Il cuore della ricchezza Grayshine: un asteroide diamantifero trascinato in orbita non lontano da Draconia.",
+    "resourceIds": [
+      "diamond"
+    ]
+  },
+  {
+    "id": "poibastionegrigio",
+    "name": "Bastione Grigio",
+    "type": "military",
+    "owner": "Grayshine",
+    "color": "#C005ED",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 7.4,
+      "period": 10,
+      "angle": 355
+    },
+    "description": "Piccola fortezza orbitale che scorta i convogli Grayshine lontano dagli occhi dei Wueng.",
+    "resourceIds": []
+  },
+  {
+    "id": "poiavampostogithyanki",
+    "name": "Avamposto Githyanki",
+    "type": "military",
+    "owner": "Gith",
+    "color": "#FADEA5",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 15,
+      "period": 1000000,
+      "angle": 120
+    },
+    "description": "Piattaforma di lancio per le incursioni Gith, ormeggiata accanto alla Crèche.",
+    "resourceIds": []
+  },
+  {
+    "id": "poitempiodegliantichidei",
+    "name": "Tempio degli Antichi Dei",
+    "type": "temple",
+    "owner": "Eretici",
+    "color": "#F41500",
+    "orbit": {
+      "anchor": "xan",
+      "period": 6,
+      "angle": 90
+    },
+    "description": "Santuario proibito in orbita attorno a Xan, dove gli Eretici invocano gli Dei Antichi.",
+    "resourceIds": [
+      "luogo-sacro-old-gods"
+    ]
+  },
+  {
+    "id": "poiroccadeipurificatori",
+    "name": "Rocca dei Purificatori",
+    "type": "military",
+    "owner": "Zolinath",
+    "color": "#FB005F",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 11,
+      "period": 20,
+      "angle": 346
+    },
+    "description": "Fortezza Zolinath nei pressi di Ion, da cui partono le spedizioni contro gli infedeli.",
+    "resourceIds": []
+  },
+  {
+    "id": "poivillaggipensili",
+    "name": "Villaggi Pensili",
+    "type": "population",
+    "variant": "sovrappopolazione",
+    "owner": "Sifu",
+    "color": "#F5AE01",
+    "orbit": {
+      "anchor": "calichi",
+      "period": 2,
+      "angle": 0
+    },
+    "description": "Insediamenti orbitali dove si stipano i contadini che coltivano i campi di Calichi.",
+    "resourceIds": [
+      "sovrappopolazione"
+    ]
+  },
+  {
+    "id": "poialtaredigruumsh",
+    "name": "Altare di Gruumsh",
+    "type": "temple",
+    "owner": "Rasaily",
+    "color": "#00B3F5",
+    "orbit": {
+      "anchor": "tithion",
+      "period": 2,
+      "angle": 0
+    },
+    "description": "Santuario sanguinario dove i Rasaily offrono trofei di battaglia a Gruumsh.",
+    "resourceIds": [
+      "luogo-sacro-gruumsh"
+    ]
+  },
+  {
+    "id": "poiarsenaledeicrociati",
+    "name": "Arsenale dei Crociati",
+    "type": "military",
+    "owner": "Carxus",
+    "color": "#00CB6E",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 13.5,
+      "period": 20,
+      "angle": 321
+    },
+    "description": "Cantiere militare Carxus che rifornisce le crociate nel vuoto.",
+    "resourceIds": []
+  },
+  {
+    "id": "poiminieradilivinohorite",
+    "name": "Miniera di Livinohorite",
+    "type": "mining",
+    "owner": "Stozav",
+    "color": "#7EFA00",
+    "orbit": {
+      "anchor": "sun",
+      "distance": 11.2,
+      "period": 20,
+      "angle": 66
+    },
+    "description": "Scavo feudale della famiglia Stozav, lavorato da servi trasferiti da Hoter.",
+    "resourceIds": [
+      "livinohorite"
+    ]
+  }
+]

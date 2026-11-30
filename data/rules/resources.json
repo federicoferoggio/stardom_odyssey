@@ -1,0 +1,265 @@
+{
+  "categories": [
+    {
+      "id": "shards",
+      "label": "Shards",
+      "color": "#88ccff",
+      "icon": "💎"
+    },
+    {
+      "id": "gems",
+      "label": "Gems",
+      "color": "#aaffaa",
+      "icon": "🟢"
+    },
+    {
+      "id": "opals",
+      "label": "Opals",
+      "color": "#ffddaa",
+      "icon": "🔶"
+    },
+    {
+      "id": "resources",
+      "label": "Resources",
+      "color": "#ffaacc",
+      "icon": "⚙️"
+    }
+  ],
+  "resources": [
+    {
+      "id": "farodiion",
+      "name": "Faro di Ion",
+      "category": "resources"
+    },
+    {
+      "id": "pianeta-fortezza",
+      "name": "Pianeta Fortezza",
+      "category": "resources"
+    },
+    {
+      "id": "adamantine",
+      "name": "Adamantine",
+      "category": "gems",
+      "aliases": [
+        "Adamantino"
+      ]
+    },
+    {
+      "id": "blu-kolbmony-drussiana",
+      "name": "Blu Kolbmony Drussiana",
+      "category": "opals"
+    },
+    {
+      "id": "bobssium",
+      "name": "Bobssium",
+      "category": "shards",
+      "aliases": [
+        "Bossio"
+      ]
+    },
+    {
+      "id": "campi-di-cibo",
+      "name": "Campi di Cibo",
+      "category": "resources"
+    },
+    {
+      "id": "centro-di-mercato",
+      "name": "Centro di mercato",
+      "category": "resources"
+    },
+    {
+      "id": "cronvite",
+      "name": "Cronvite",
+      "category": "opals",
+      "aliases": [
+        "Crovite"
+      ]
+    },
+    {
+      "id": "diamond",
+      "name": "Diamond",
+      "category": "gems",
+      "aliases": [
+        "Diamante"
+      ]
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald",
+      "category": "gems",
+      "aliases": [
+        "Smeraldo"
+      ]
+    },
+    {
+      "id": "giunglato",
+      "name": "Giunglato",
+      "category": "shards",
+      "aliases": [
+        "Giunglato Lopotome"
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "category": "gems",
+      "aliases": [
+        "Oro"
+      ]
+    },
+    {
+      "id": "helium",
+      "name": "Helium",
+      "category": "gems",
+      "aliases": [
+        "Elio"
+      ]
+    },
+    {
+      "id": "ivory",
+      "name": "Ivory",
+      "category": "opals",
+      "aliases": [
+        "Avorio"
+      ]
+    },
+    {
+      "id": "knotime",
+      "name": "Knotime",
+      "category": "opals"
+    },
+    {
+      "id": "livinohorite",
+      "name": "Livinohorite",
+      "category": "shards"
+    },
+    {
+      "id": "luogo-sacro-kord",
+      "name": "Luogo sacro (Kord)",
+      "category": "resources"
+    },
+    {
+      "id": "luogo-sacro-lolth",
+      "name": "Luogo sacro (Lolth)",
+      "category": "resources"
+    },
+    {
+      "id": "luogo-sacro-unico",
+      "name": "Luogo sacro (Unico)",
+      "category": "resources"
+    },
+    {
+      "id": "luogo-sacro-asmodeus",
+      "name": "Luogo sacro (Asmodeus)",
+      "category": "resources"
+    },
+    {
+      "id": "luogo-sacro-tiamat",
+      "name": "Luogo sacro (Tiamat)",
+      "category": "resources"
+    },
+    {
+      "id": "luogo-sacro-vecna",
+      "name": "Luogo sacro (Vecna)",
+      "category": "resources"
+    },
+    {
+      "id": "luogo-sacro-gruumsh",
+      "name": "Luogo sacro (Gruumsh)",
+      "category": "resources"
+    },
+    {
+      "id": "luogo-sacro-old-gods",
+      "name": "Luogo sacro (Old Gods)",
+      "category": "resources"
+    },
+    {
+      "id": "niez",
+      "name": "Niez",
+      "category": "shards"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "category": "opals",
+      "aliases": [
+        "Ossidiana"
+      ]
+    },
+    {
+      "id": "perla-di-brauh",
+      "name": "Perla di Brauh",
+      "category": "shards"
+    },
+    {
+      "id": "plasma-solido",
+      "name": "Plasma Solido",
+      "category": "opals"
+    },
+    {
+      "id": "platinum",
+      "name": "Platinum",
+      "category": "gems",
+      "aliases": [
+        "Platino"
+      ]
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "category": "gems",
+      "aliases": [
+        "Rubino"
+      ]
+    },
+    {
+      "id": "seaurite",
+      "name": "Seaurite",
+      "category": "opals"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "category": "gems",
+      "aliases": [
+        "Argento"
+      ]
+    },
+    {
+      "id": "sovrappopolazione",
+      "name": "Sovrappopolazione",
+      "category": "resources"
+    },
+    {
+      "id": "tholleite",
+      "name": "Tholleite",
+      "category": "opals"
+    },
+    {
+      "id": "polvere-di-ghakis",
+      "name": "Polvere di Ghakis",
+      "category": "resources"
+    },
+    {
+      "id": "varisiana-nera",
+      "name": "Varisiana Nera",
+      "category": "shards"
+    },
+    {
+      "id": "xifl",
+      "name": "Xifl",
+      "category": "shards",
+      "aliases": [
+        "Xilf"
+      ]
+    },
+    {
+      "id": "zinale",
+      "name": "Zinale",
+      "category": "opals",
+      "aliases": [
+        "Zinza"
+      ]
+    }
+  ]
+}

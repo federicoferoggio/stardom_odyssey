@@ -1,0 +1,1329 @@
+[
+  {
+    "name": "Wueng",
+    "color": "#0576ED",
+    "crest": "images/symbols/WuengIcon.png",
+    "motto": "In pace in guerra, in guerra in pace",
+    "description": "La famiglia Wueng è una delle più formidabili dello Stardom, con il loro potere radicato in una forza militare impareggiabile. Comandano la flotta più grande e ben addestrata, affiancata da centinaia di draghi. Il loro mondo, Draconia, è una forgia per le anime dei suoi abitanti, dove ogni individuo o diventa parte della macchina bellica o finisce ad essere uno schiavo dei draghi. La loro stretta su Tiamat (ottenuta in un modo misterioso quasi 300 anni fa) e la loro fedeltà al culto di Bane li rende una forza inarrestabile e temuta, il cui unico valore è la vittoria sul campo di battaglia.",
+    "government": "Martial Empire",
+    "homeId": "draconia",
+    "stats": {
+      "might": 7,
+      "treasure": 6,
+      "influence": 4,
+      "territory": 6,
+      "sovereignty": 4
+    },
+    "leaders": [
+      {
+        "name": "Sun Hui",
+        "role": "Capo Politico",
+        "portrait": "images/members/Sun Hui.webp",
+        "traits": [
+          "aggressivo",
+          "conquistatore"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Luo Da",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Luo Da.webp",
+        "traits": [
+          "impopolare",
+          "impegnato"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Lei Lim",
+        "role": "Capo Militare",
+        "portrait": "images/members/Lei Lim.webp",
+        "traits": [
+          "esperto_might",
+          "affidabile"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Ntsu",
+    "color": "#613C24",
+    "crest": "images/symbols/NtsuIcon.png",
+    "motto": "Chi tutto rivela, tutto perde",
+    "description": "La famiglia Ntsu governa dalle ombre, dominando il Faro, l'unica scuola di magia avanzata nel sistema. Devoti a Vecna, dio dei segreti e della non-morte, preservano l'arcana conoscenza dalle mani di chi considerano indegni. I loro studenti e laureati vengono monitorati per evitare fughe di segreti magici. Grazie al loro controllo sui morti e sulla magia, i Ntsu mantengono un dominio temuto e rispettato, con le loro due branche di intelligence d'élite, l'Occhio e la Mano, pronte a eliminare qualsiasi minaccia al loro potere.",
+    "government": "Enigmatic Observers",
+    "homeId": "ion",
+    "stats": {
+      "might": 4,
+      "treasure": 6,
+      "influence": 7,
+      "territory": 5,
+      "sovereignty": 6
+    },
+    "leaders": [
+      {
+        "name": "The Eternal",
+        "role": "Capo Politico",
+        "portrait": "images/members/The Eternal.webp",
+        "traits": [
+          "connesso",
+          "zelota-religioso"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "The Courtship",
+        "role": "Primo Ministro",
+        "portrait": "images/members/The Courtship.webp",
+        "traits": [
+          "popolare",
+          "empatico"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "The Undead",
+        "role": "Capo Militare",
+        "portrait": "images/members/The Undead.webp",
+        "traits": [
+          "geniale",
+          "immortal_god"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Gith",
+    "color": "#FADEA5",
+    "crest": "images/symbols/GithIcon.png",
+    "motto": "",
+    "description": "",
+    "government": "Fanatic Purifiers",
+    "homeId": "githcrechexller",
+    "stats": {
+      "might": 6,
+      "treasure": 4,
+      "influence": 5,
+      "territory": 6,
+      "sovereignty": 7
+    },
+    "leaders": [
+      {
+        "name": "Sandath",
+        "role": "Capo Politico",
+        "portrait": "images/members/Sandath.png",
+        "traits": [
+          "vendicativo",
+          "crudele"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": true,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": true
+    }
+  },
+  {
+    "name": "Mitsumoro",
+    "color": "#7405ED",
+    "crest": "images/symbols/MitsumoroIcon.png",
+    "motto": "Scritto col sangue",
+    "description": "I Mitsumoro sono una delle tre famiglie più potenti dello Stardom, dominando il pianeta di Jetaras, il più ricco e popoloso del sistema. Vivono una vita di edonismo, legati al culto di Asmodeus; ogni cittadino di Jetaras è vincolato da accordi che lo legano per contratto alla famiglia, e le città ultra moderne di Jetaras rappresentano un microcosmo di ambizione e disperazione. Nonostante la loro decadenza, i Mitsumoro sono implacabili e astuti, mantenendo il controllo attraverso una fitta rete di inganni e contratti.",
+    "government": "Plutocratic Oligarchy",
+    "homeId": "jetaras",
+    "stats": {
+      "might": 5,
+      "treasure": 7,
+      "influence": 2,
+      "territory": 6,
+      "sovereignty": 6
+    },
+    "leaders": [
+      {
+        "name": "Koga",
+        "role": "Capo Politico",
+        "portrait": "images/members/Koga.webp",
+        "traits": [
+          "popolare",
+          "preparato"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Tokimori",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Tokimori.webp",
+        "traits": [
+          "crudele",
+          "inaffidabile"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Sakuma",
+        "role": "Capo Militare",
+        "portrait": "images/members/Sakuma.webp",
+        "traits": [
+          "immortal_god",
+          "impopolare"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": true
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Ousssek",
+    "color": "#C160FF",
+    "crest": "images/symbols/OusssekIcon.png",
+    "motto": "Nel nome di Lei",
+    "description": "Gli Ousssek sono la famiglia dominante tra i drow, devoti a Lolth e al perfezionamento della loro società attraverso conflitti interni costanti. La loro società si basa sui Duelli del Destino, che rafforzano i meritevoli e eliminano i deboli. Estendono il loro potere attraverso asteroidi e stazioni, con la loro flotta che proietta la loro forza nelle profondità dello spazio. La loro rete di assassini, il Punto Rosso, è conosciuta in tutto l'opazio, portando a termine omicidi per mantenere il potere e l'influenza della famiglia.",
+    "government": "Hegemonic Imperialists",
+    "homeId": "saltar",
+    "stats": {
+      "might": 4,
+      "treasure": 3,
+      "influence": 4,
+      "territory": 3,
+      "sovereignty": 2
+    },
+    "leaders": [
+      {
+        "name": "Demryd",
+        "role": "Capo Politico",
+        "portrait": "images/members/Demryd.webp",
+        "traits": [
+          "crudele",
+          "connesso"
+        ],
+        "traitsKnown": [
+          true,
+          true
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Arakne",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Arakne.webp",
+        "traits": [
+          "geniale",
+          "empatico"
+        ],
+        "traitsKnown": [
+          true,
+          true
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Tolne",
+        "role": "Capo Militare",
+        "portrait": "images/members/Tolne.webp",
+        "traits": [
+          "politico",
+          "esperto_influence"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": true,
+      "treasure": true,
+      "influence": true,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Grayshine",
+    "color": "#C005ED",
+    "crest": "images/symbols/GrayshineIcon.png",
+    "motto": "Oro e potere, come alba e giorno.",
+    "description": "I Grayshine sono i padroni indiscussi della ricchezza nello Stardom. Dalla loro fortezza su Enov, accumulano e proteggono immense riserve d'oro e ricchezze, facendo affidamento su una vasta rete di alleanze per mantenere la loro posizione. Sebbene non comandino eserciti vasti, il loro vero potere risiede nella capacità di controllare il flusso economico dell'opazio, influenzando le sorti di imperi e famiglie con un singolo investimento o prestito.",
+    "government": "Plutocratic Oligarchy",
+    "homeId": "enov",
+    "stats": {
+      "might": 4,
+      "treasure": 6,
+      "influence": 3,
+      "territory": 5,
+      "sovereignty": 5
+    },
+    "leaders": [
+      {
+        "name": "Alice",
+        "role": "Capo Politico",
+        "portrait": "images/members/Alice.webp",
+        "traits": [
+          "esperto_treasure",
+          "politico"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Oakley",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Oakley.webp",
+        "traits": [
+          "corrotto",
+          "esperto_treasure"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Ashton",
+        "role": "Capo Militare",
+        "portrait": "images/members/Ashton.webp",
+        "traits": [
+          "politico",
+          "inaffidabile"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Caillot",
+    "color": "#F502DC",
+    "crest": "images/symbols/CaillotIcon.png",
+    "motto": "Dalla frusta al pane.",
+    "description": "La famiglia Caillot è nota per essere i coltivatori del sistema, fornendo il cibo per la maggior parte della popolazione. Nonostante non possiedano ricchezza o potere militare pari alle grandi famiglie, la loro influenza è sottile ma significativa. Dalla loro dimora su Tebara, una luna agricola ingegnerizzata, i Caillot mantengono una posizione neutrale e spesso decisiva durante le trattative inter-familiari. Tuttavia, la loro immagine di pace è macchiata da una realtà più oscura: le loro terre sono coltivate da schiavi, e il loro regno è una brutale piantagione.",
+    "government": "Hegemonic Imperialists",
+    "homeId": "tebara",
+    "stats": {
+      "might": 5,
+      "treasure": 3,
+      "influence": 7,
+      "territory": 5,
+      "sovereignty": 4
+    },
+    "leaders": [
+      {
+        "name": "Michel",
+        "role": "Capo Politico",
+        "portrait": "images/members/Michel.webp",
+        "traits": [
+          "politico",
+          "connesso"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Daques",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Daques.webp",
+        "traits": [
+          "affidabile",
+          "crudele"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Audrey",
+        "role": "Capo Militare",
+        "portrait": "images/members/Audrey.webp",
+        "traits": [
+          "empatico",
+          "esperto_might"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Amoako",
+    "color": "#FF5B01",
+    "crest": "images/symbols/AmoakoIcon.png",
+    "motto": "Il rischio è il gioco, il guadagno il trofeo",
+    "description": "La famiglia Amoako domina l'industria dell'estrazione mineraria, gestendo vaste flotte e appaltatori che estraggono risorse preziose dalla pericolosa superficie di Wandacker. Sebbene siano ricchi e militarizzati, non sono mai riusciti a liberare la superficie di Wandacker dalle orde di gnoll che la infestano. Senza possedimenti terrestri, gli Amoako operano da stazioni spaziali altamente efficienti, diventando indispensabili per la loro esperienza nella gestione delle stazioni. Nonostante il loro potere, sono costantemente contestati del conglomerato Waytir-Yugani.",
+    "government": "Megacorporation",
+    "homeId": "wandacker",
+    "stats": {
+      "might": 4,
+      "treasure": 6,
+      "influence": 5,
+      "territory": 5,
+      "sovereignty": 3
+    },
+    "leaders": [
+      {
+        "name": "Kumi",
+        "role": "Capo Politico",
+        "portrait": "images/members/Kumi.webp",
+        "traits": [
+          "affidabile",
+          "esperto_treasure"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Jojo",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Jojo.webp",
+        "traits": [
+          "codardo",
+          "passivo"
+        ],
+        "traitsKnown": [
+          true,
+          true
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Ablä",
+        "role": "Capo Militare",
+        "portrait": "images/members/Abla.webp",
+        "traits": [
+          "affidabile",
+          "passivo"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": true,
+      "treasure": false,
+      "influence": false,
+      "territory": true,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Zolinath",
+    "color": "#FB005F",
+    "crest": "images/symbols/ZolinathIcon.png",
+    "motto": "Il falso cade, il vero resta",
+    "description": "Gli Zolinath sono i principali arbitri di giustizia nello Stardom, governando la luna di Zimurn con un pugno di ferro. La loro società è guidata da potenti Giudici, incaricati di mantenere l'ordine e di eseguire le sentenze. L'élite, nota come gli Argaonne, sono rispettati ed usati in tutto il sistema per la loro totale incapacità di mentire, fungendo da garanti di verità nelle negoziazioni e nei processi legali fra diverse famiglie.",
+    "government": "Fanatic Purifiers",
+    "homeId": "zimurn",
+    "stats": {
+      "might": 4,
+      "treasure": 2,
+      "influence": 3,
+      "territory": 4,
+      "sovereignty": 5
+    },
+    "leaders": [
+      {
+        "name": "Prasantha",
+        "role": "Capo Politico",
+        "portrait": "images/members/Prasantha.webp",
+        "traits": [
+          "zelota-religioso",
+          "aggressivo"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Egide",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Egide.webp",
+        "traits": [
+          "aggressivo",
+          "crudele"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Alexis",
+        "role": "Capo Militare",
+        "portrait": "images/members/Alexis.webp",
+        "traits": [
+          "crudele",
+          "affidabile"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Sifu",
+    "color": "#F5AE01",
+    "crest": "images/symbols/SifuIcon.png",
+    "motto": "Caos Deos",
+    "description": "La luna governata dai Sifu è costantemente sconvolta da disastri naturali, portando a una cultura profondamente religiosa e frammentata. Senza un esercito convenzionale per evitare conflitti interni, la famiglia Sifu si affida agli Ousssek e ai Ntsu per la protezione e offre la propria terra come campo di prova per maghi e strateghi. La loro fragile autorità è costantemente messa alla prova dal fiume costante di disastri e cataclismi che colpiscono il loro mondo.",
+    "government": "Feudal Realm",
+    "homeId": "calichi",
+    "stats": {
+      "might": 4,
+      "treasure": 4,
+      "influence": 2,
+      "territory": 5,
+      "sovereignty": 3
+    },
+    "leaders": [
+      {
+        "name": "Tala",
+        "role": "Capo Politico",
+        "portrait": "images/members/Tala.webp",
+        "traits": [
+          "previdente",
+          "affidabile"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Mataio",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Mataio.webp",
+        "traits": [
+          "affidabile",
+          "esperto_territory"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Teulia",
+        "role": "Capo Militare",
+        "portrait": "images/members/Teulia.webp",
+        "traits": [
+          "esperto_territory",
+          "codardo"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Rasaily",
+    "color": "#00B3F5",
+    "crest": "images/symbols/RasailyIcon.png",
+    "motto": "Conquista, distruggi, domina",
+    "description": "La famiglia Rasaily serve come forza di polizia per l'intero sistema, reprimendo rivolte religiose e popolari e mantenendo l'ordine interno. Pur presentandosi come una famiglia indipendente, sono strettamente legati ai Wueng, l'unica famiglia che rispettano e ascoltano. La loro abilità nella soppressione violenta delle ribellioni li rende un pilastro fondamentale nel mantenere la stabilità dello spazio.",
+    "government": "Fanatic Purifiers",
+    "homeId": "tithion",
+    "stats": {
+      "might": 4,
+      "treasure": 2,
+      "influence": 3,
+      "territory": 4,
+      "sovereignty": 5
+    },
+    "leaders": [
+      {
+        "name": "Aadarsh",
+        "role": "Capo Politico",
+        "portrait": "images/members/Aadarsh.webp",
+        "traits": [
+          "crudele",
+          "aggressivo"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Khem",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Khem.webp",
+        "traits": [
+          "aggressivo",
+          "esperto_might"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Badal",
+        "role": "Capo Militare",
+        "portrait": "images/members/Badal.webp",
+        "traits": [
+          "inaffidabile",
+          "impopolare"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Kesk",
+    "color": "#FFCF01",
+    "crest": "images/symbols/KeskIcon.png",
+    "motto": "La purezza nella sofferenza",
+    "description": "La famiglia Kesk abita la luna oscura di Hophus, dove il sole non splende mai. Isolati e xenofobi, venerano Torog, il dio del dolore, e basano la loro cultura sulla adulazione della sofferenza e sull'oscurità. Sebbene evitino contatti esterni, sono maestri nell'arte della guarigione, offrendo i loro servizi in cambio di oro e sacrifici.",
+    "government": "Enigmatic Observers",
+    "homeId": "hophus",
+    "stats": {
+      "might": 2,
+      "treasure": 4,
+      "influence": 5,
+      "territory": 3,
+      "sovereignty": 4
+    },
+    "leaders": [
+      {
+        "name": "Vegar",
+        "role": "Capo Politico",
+        "portrait": "images/members/Vegar.webp",
+        "traits": [
+          "politico",
+          "inaffidabile"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Line",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Line.webp",
+        "traits": [
+          "connesso",
+          "codardo"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Simen",
+        "role": "Capo Militare",
+        "portrait": "images/members/Simen.webp",
+        "traits": [
+          "preparato",
+          "previdente"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Carxus",
+    "color": "#00CB6E",
+    "crest": "images/symbols/CarxusIcon.png",
+    "motto": "Dove finisce il mondo, plasmiamo l'infinito",
+    "description": "La famiglia Carxus è una piccola società specializzata nella costruzione di spelljammers, navi magiche in grado di attraversare lo spazio. Tuttavia, la loro esistenza è costantemente messa alla prova dai potenti Ntsu, che mirano a subordinarli e controllare il flusso delle spelljammer nello spazio. Il loro sogno è creare una nuova generazione di navi che esplorino oltre i confini conosciuti, ma la loro sete di libertà potrebbe essere un rischio per tutto il sistema.",
+    "government": "Space Crusaders",
+    "homeId": "tophadus",
+    "stats": {
+      "might": 3,
+      "treasure": 2,
+      "influence": 3,
+      "territory": 5,
+      "sovereignty": 4
+    },
+    "leaders": [
+      {
+        "name": "Usko",
+        "role": "Capo Politico",
+        "portrait": "images/members/Usko.webp",
+        "traits": [
+          "preparato",
+          "costruttore"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Rauni",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Rauni.webp",
+        "traits": [
+          "costruttore",
+          "popolare"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Heikkila",
+        "role": "Capo Militare",
+        "portrait": "images/members/Heikkila.webp",
+        "traits": [
+          "corrotto",
+          "passivo"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Stozav",
+    "color": "#7EFA00",
+    "crest": "images/symbols/StozavIcon.png",
+    "motto": "Nessuna catena, nessun limite.",
+    "description": "La famiglia Stozav governa Hoter, una luna di illegalità e vizio dove ladri, pirati e bande governano. La famiglia gestisce un vasto impero criminale, fornendo droghe e sostanze illegali in tutto lo Stardom. Uno dei loro prodotti più famigerati è l'Hosshine, un allucinogeno potente e distruttivo. Ciononostante, le loro alleanze con potenti individui all'interno del sistema, unite con il loro scarso interesse a infilarsi nei giochi di politica delle altre famiglie, assicurano una silenziosa tolleranza del resto della Confraternita.",
+    "government": "Feudal Realm",
+    "homeId": "hoter",
+    "stats": {
+      "might": 3,
+      "treasure": 3,
+      "influence": 1,
+      "territory": 4,
+      "sovereignty": 2
+    },
+    "leaders": [
+      {
+        "name": "Sparticus",
+        "role": "Capo Politico",
+        "portrait": "images/members/Sparticus.webp",
+        "traits": [
+          "previdente",
+          "inaffidabile"
+        ],
+        "traitsKnown": [
+          true,
+          true
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "BLUB",
+        "role": "Primo Ministro",
+        "portrait": "images/members/BLUB.webp",
+        "traits": [
+          "immortal_god",
+          "impegnato"
+        ],
+        "traitsKnown": [
+          true,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Burkov",
+        "role": "Capo Militare",
+        "portrait": "images/members/Burkov.webp",
+        "traits": [
+          "esperto_territory",
+          "codardo"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": true,
+      "influence": true,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Shawel",
+    "color": "#00EEFA",
+    "crest": "images/symbols/ShawelIcon.png",
+    "motto": "La forza sta nel metallo, l'anima nella fucina",
+    "description": "Nonostante siano una famiglia piccola e apparentemente insignificante, i Shawel hanno trasformato la luna desolata di Enides in un centro di artigianato magico senza pari. Le loro creazioni -spade, armature e altri oggetti magici- sono famose per la loro potenza e rarità, e hanno garantito a Beca Haider la possibilità di salire fra i più alti ranghi della società del sistema.",
+    "government": "Megacorporation",
+    "homeId": "enides",
+    "stats": {
+      "might": 2,
+      "treasure": 4,
+      "influence": 4,
+      "territory": 3,
+      "sovereignty": 2
+    },
+    "leaders": [
+      {
+        "name": "Beca Haider",
+        "role": "Capo Politico",
+        "portrait": "images/members/Beca Haider.webp",
+        "traits": [
+          "corrotto",
+          "esperto_treasure"
+        ],
+        "traitsKnown": [
+          true,
+          true
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Siona",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Siona.webp",
+        "traits": [
+          "esperto_influence",
+          "clemente"
+        ],
+        "traitsKnown": [
+          true,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": true,
+      "treasure": false,
+      "influence": true,
+      "territory": true,
+      "sovereignty": true,
+      "assets": true
+    }
+  },
+  {
+    "name": "Hai",
+    "color": "#F58900",
+    "crest": "images/symbols/HaiIcon.png",
+    "motto": "Figli del conflitto, padroni delle ceneri",
+    "description": "La rivolta della Corona Solare ha spostato gli equilibri sulla luna perennemente in guerra, consegnando il potere nelle mani dei thrikreen. Ora resta da vedere se sapranno mantenerlo. La polvere Ghasis, una potente sostanza arcana nascosta nel sottosuolo del loro pianeta, potrebbe cambiare radicalmente il corso del loro destino.",
+    "government": "Fanatic Purifiers",
+    "homeId": "aepra",
+    "stats": {
+      "might": 1,
+      "treasure": 1,
+      "influence": 1,
+      "territory": 3,
+      "sovereignty": 2
+    },
+    "leaders": [
+      {
+        "name": "Ciarak",
+        "role": "Capo Politico",
+        "portrait": "images/members/Ciarack.png",
+        "traits": [
+          "vendicativo",
+          "aggressivo"
+        ],
+        "traitsKnown": [
+          true,
+          true
+        ],
+        "seethrough": true
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": true,
+      "treasure": true,
+      "influence": true,
+      "territory": true,
+      "sovereignty": true,
+      "assets": true
+    }
+  },
+  {
+    "name": "La Mano",
+    "color": "#CC6E35",
+    "crest": "images/symbols/HandIcon.png",
+    "motto": "Nel nome di Dio",
+    "description": "La Mano è la più recente aggiunta fra i regnanti del sistema. Saliti al potere dopo la misteriosa decaduta dei Virtaten, coloro che precedentemente governavano El-Beth-El, sono adesso alla ricerca di opportunità. Sarà il loro un breve esperimento, o scriveranno un nuovo importante capitolo della storia?",
+    "government": "Divine Mandate",
+    "homeId": "elbethel",
+    "stats": {
+      "might": 2,
+      "treasure": 2,
+      "influence": 3,
+      "territory": 3,
+      "sovereignty": 5
+    },
+    "leaders": [
+      {
+        "name": "Rime Mugwes",
+        "role": "Capo Politico",
+        "portrait": "images/court/Rime Mugwes.webp",
+        "traits": [
+          "esperto_treasure",
+          "connesso"
+        ],
+        "traitsKnown": [
+          true,
+          true
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Ennas",
+        "role": "Primo Ministro",
+        "portrait": "images/court/Ennas.webp",
+        "traits": [
+          "crudele",
+          "passivo"
+        ],
+        "traitsKnown": [
+          true,
+          true
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Mado Bophubb",
+        "role": "Capo Militare",
+        "portrait": "images/court/Mado Bophubb.webp",
+        "traits": [
+          "aggressivo",
+          "zelota-religioso"
+        ],
+        "traitsKnown": [
+          true,
+          true
+        ],
+        "seethrough": true
+      }
+    ],
+    "assets": [
+      {
+        "id": "la-mano-defiant-tradition",
+        "name": "Defiant Tradition",
+        "type": "Politico",
+        "description": "El-Beth-El è un pianeta fiero e indipendente. Anche se la popolazione è divisa nei quattro regni, odierà sempre qualsiasi forza esterna più dei propri vicini. Le culture ribelli non sono le più facili da governare, ma non cedono quando i tempi si fanno duri.",
+        "effect": "+1d a tutti i tiri di Territory (Difesa) se la Compagnia è sotto attacco da una forza esterna.",
+        "modifiers": [
+          {
+            "stat": "territory",
+            "amount": 1,
+            "situation": "Bonus a tutti i tiri di Territory (Difesa) se la Compagnia è sotto attacco da una forza esterna.",
+            "always": false
+          }
+        ]
+      },
+      {
+        "id": "la-mano-fanatismo",
+        "name": "Fanatismo (2)",
+        "type": "Culturale",
+        "description": "Hai un bonus di +2d su tutti i tiri di dado. Se il Sael dovesse mai morire, la tua famiglia perde permanentemente 4 punti di Sovereignty. Inoltre, per i successivi 6 mesi subisci -2 a tutti i tiri.",
+        "effect": "+2d dadi a qualsiasi tiro -- ma se il Sael muore, -4 Sovereignty permanenti e -2 a tutti i tiri per 6 mesi.",
+        "modifiers": [
+          {
+            "stat": "all",
+            "amount": 2,
+            "situation": "Il popolo si stringe attorno alla volontà del Sael.",
+            "always": false
+          }
+        ]
+      },
+      {
+        "id": "la-mano-spelljamming-boost",
+        "name": "(Monouso prossimo tiro) Bonus di Flotta",
+        "type": "Militare",
+        "description": "Le truppe sono molto ben addestrate. Possono adattarsi e prepararsi facilmente a nuove situazioni, e in particolare sono pronte a diventare una forza spaziale.",
+        "effect": "+1d bonus al prossimo tiro di Genera Flotta."
+      },
+      {
+        "id": "la-mano-suppression-activity",
+        "name": "Attività di Soppressione",
+        "type": "Militare",
+        "description": "Ogni dodici mesi tira 1d4.",
+        "effect": "Con un 3, Might -1. Con un 4, Might -2."
+      }
+    ],
+    "known": {
+      "might": true,
+      "treasure": true,
+      "influence": true,
+      "territory": true,
+      "sovereignty": true,
+      "assets": true
+    }
+  },
+  {
+    "name": "Sudriz",
+    "color": "#FE4402",
+    "crest": "images/symbols/SudrizIcon.png",
+    "motto": "Dal popolo, per il popolo, con il popolo",
+    "description": "La famiglia Sudriz è vista come l'epitome della mediocrità all'interno della complessa gerarchia dello Stardom, inferiore alle altre in quanto unica società democratica. Né eccellendo né fallendo in alcun settore, i Sudriz si distinguono per la loro stabilità senza ambizione. Governano un mondo in equilibrio, dove pianificano meticolosamente ogni aspetto della loro società ogni cinque anni, assicurandosi che ognuno all'interno della loro dura società possa avere il necessario per sopravvivere.",
+    "government": "Stratocracy",
+    "homeId": "hellcoast",
+    "stats": {
+      "might": 2,
+      "treasure": 2,
+      "influence": 0,
+      "territory": 2,
+      "sovereignty": 4
+    },
+    "leaders": [
+      {
+        "name": "Milana",
+        "role": "Capo Politico",
+        "portrait": "images/members/Milana.webp",
+        "traits": [
+          "aggressivo",
+          "esperto_might"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Marija",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Marija.webp",
+        "traits": [
+          "esperto_might",
+          "popolare"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Suzana",
+        "role": "Capo Militare",
+        "portrait": "images/members/Suzana.webp",
+        "traits": [
+          "empatico",
+          "impegnato"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  },
+  {
+    "name": "Rivera",
+    "color": "#00F542",
+    "crest": "images/symbols/RiveraIcon.png",
+    "motto": "Nati per dominare",
+    "description": "I Rivera dominano la luna desolata di Allenia, dove governano una popolazione goblinoide in miseria. Mantenuti al potere anche grazie il costante aiuto della famiglia Ousssek, sono incaricati di mantenere il controllo su questa popolazione bellicosa e ribelle, avendo trasformato la luna in una prigione a cielo aperto per dissidenti politici e criminali. Le loro navi sono l'unico mezzo di fuga da questo mondo brutale e senza speranza.",
+    "government": "Martial Empire",
+    "homeId": "allenia",
+    "stats": {
+      "might": 2,
+      "treasure": 2,
+      "influence": 0,
+      "territory": 2,
+      "sovereignty": 4
+    },
+    "leaders": [
+      {
+        "name": "Shah",
+        "role": "Capo Politico",
+        "portrait": "images/members/Shah.webp",
+        "traits": [
+          "politico",
+          "inaffidabile"
+        ],
+        "traitsKnown": [
+          true,
+          true
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Baldev",
+        "role": "Primo Ministro",
+        "portrait": "images/members/Baldev.webp",
+        "traits": [
+          "preparato",
+          "esperto_territory"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": true,
+      "treasure": false,
+      "influence": false,
+      "territory": true,
+      "sovereignty": true,
+      "assets": false
+    }
+  },
+  {
+    "name": "Eretici",
+    "color": "#F41500",
+    "crest": "images/symbols/EreticiIcon.png",
+    "motto": "Il mondo cadde prima della nostra fede.",
+    "description": "I figli di coloro che scapparono dalla verità della trinità, gli Eretici sono nascosti e si difendono sul pianeta più lontano di tutto il sistema. Le loro possenti flotte, guidate da Giff, difendono Xan e le tre lune che lo circondano dalle costanti e sanguinarie crociate della Confraternita.",
+    "government": "Space Crusaders",
+    "homeId": "xan",
+    "stats": {
+      "might": 6,
+      "treasure": 5,
+      "influence": 1,
+      "territory": 6,
+      "sovereignty": 6
+    },
+    "leaders": [
+      {
+        "name": "Halzel",
+        "role": "Capo Politico",
+        "portrait": "images/members/Halzel.png",
+        "traits": [
+          "esperto_territory",
+          "previdente"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      },
+      {
+        "name": "Zylril",
+        "role": "Capo Militare",
+        "portrait": "images/members/Zylril.webp",
+        "traits": [
+          "geniale",
+          "popolare"
+        ],
+        "traitsKnown": [
+          false,
+          false
+        ],
+        "seethrough": false
+      }
+    ],
+    "assets": [],
+    "known": {
+      "might": false,
+      "treasure": false,
+      "influence": false,
+      "territory": false,
+      "sovereignty": false,
+      "assets": false
+    }
+  }
+]

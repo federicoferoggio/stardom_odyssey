@@ -1,0 +1,300 @@
+[
+  {
+    "name": "Scudi di Energia Arcana",
+    "type": "Arcano",
+    "generationTime": "3 mesi",
+    "description": "Quando effettui un tiro di Difesa e l'attacco è Spelljammer o usa Assetti Arcani, ottieni +2d al tiro.",
+    "requirementIds": [
+      "ivory",
+      "obsidian",
+      "bobssium"
+    ]
+  },
+  {
+    "name": "Convergenza Planare",
+    "type": "Arcano",
+    "generationTime": "6 mesi",
+    "description": "Quando effettui un tiro di Difesa, puoi aggiungere +2d al tuo pool sacrificando 1 punto di treasure per 6 mesi.",
+    "requirementIds": [
+      "obsidian"
+    ]
+  },
+  {
+    "name": "Risveglio Psionico",
+    "type": "Arcano",
+    "generationTime": "3 mesi",
+    "description": "Quando effettui un tiro di Attacco, puoi tirare due volte tutti i dadi e scegliere quale set utilizzare.",
+    "requirementIds": [
+      "blu-kolbmony-drussiana"
+    ]
+  },
+  {
+    "name": "Protocollo Fantasma",
+    "type": "Politico",
+    "generationTime": "1 mese",
+    "description": "Ottieni +1d a qualsiasi tiro di Raccolta Informazioni.",
+    "requirementIds": [
+      "obsidian",
+      "seaurite"
+    ]
+  },
+  {
+    "name": "Protocollo di Devastazione",
+    "type": "Arcano",
+    "generationTime": "1 mese",
+    "description": "Quando effettui un tiro Attacco con obiettivo di Razzia o Conquista, ottieni un +3d al tiro ma una probabilità del 50% di non ottenere alcun Treasure o Territory.",
+    "requirementIds": [
+      "obsidian",
+      "tholleite",
+      "plasma-solido"
+    ]
+  },
+  {
+    "name": "Arsenale Runico Nazionale",
+    "type": "Militare",
+    "generationTime": "24 mesi",
+    "description": "Hai una flotta aggiuntiva disponibile. Questa flotta non può essere usata per lanciare invasioni (Attacco), ma porta con sè un bonus definito come: 'mentre la flotta orbita questo pianeta, togli due dadi dai risultati di ogni azione che tu scegli che avviene su questo pianeta'. La flotta ha velocità 24, salto massimo di 24 UA e raggio di supporto di 48 UA. La flotta sparisce se statica per 3 mesi.",
+    "requirementIds": [
+      "knotime"
+    ]
+  },
+  {
+    "name": "Convergenza dei Corpi",
+    "type": "Arcano",
+    "generationTime": "3 mesi",
+    "description": "Per qualsiasi tiro che coinvolge il Territory, puoi cambiare il dado utilizzato dall'avversario in un d8.",
+    "requirementIds": [
+      "zinale"
+    ]
+  },
+  {
+    "name": "Arsenale Incantato",
+    "type": "Arcano",
+    "generationTime": "3 mesi",
+    "description": "Per qualsiasi tiro che utilizzi la Might, puoi cambiare tuo dado utilizzato in un d12.",
+    "requirementIds": [
+      "cronvite"
+    ]
+  },
+  {
+    "name": "Progetto Specchio",
+    "type": "Politico",
+    "generationTime": "1 mese",
+    "description": "Quando effettui un tiro di Controspionaggio, puoi aggiungere +1d al tuo pool.",
+    "requirementIds": [
+      "adamantine",
+      "niez",
+      "varisiana-nera",
+      "bobssium"
+    ]
+  },
+  {
+    "name": "Scudi Mentali di Massa",
+    "type": "Arcano",
+    "generationTime": "3 mesi",
+    "description": "Quando tiri per Difendere, puoi aggiungere +1d al tuo pool.",
+    "requirementIds": [
+      "adamantine",
+      "niez",
+      "livinohorite",
+      "perla-di-brauh"
+    ]
+  },
+  {
+    "name": "Predizione Astrale",
+    "type": "Arcano",
+    "generationTime": "1 mese",
+    "description": "Quando effettui un tiro di Attacco, puoi sostituire un d10 con un d5. 1 conterà come 1-2, 2 come 3-4 e così via.",
+    "requirementIds": [
+      "adamantine",
+      "niez",
+      "xifl"
+    ]
+  },
+  {
+    "name": "Terre Oltre il Velo",
+    "type": "Politico",
+    "generationTime": "12 mesi",
+    "description": "Puoi fare un trattato diplomatico senza dover spendere risorse per attivarlo.",
+    "requirementIds": [
+      "adamantine",
+      "livinohorite",
+      "perla-di-brauh"
+    ]
+  },
+  {
+    "name": "Portali di Traslazione",
+    "type": "Arcano",
+    "generationTime": "6 mesi",
+    "description": "Quando effettui un Attacco con l'obiettivo di Disingaggio, doppia la durata (Height) per cui la flotta nemica resta bloccata nel caso di una tua vittoria.",
+    "requirementIds": [
+      "adamantine",
+      "livinohorite",
+      "giunglato",
+      "niez"
+    ]
+  },
+  {
+    "name": "Unità Nazionale",
+    "type": "Culturale",
+    "generationTime": "3 mesi",
+    "description": "Puoi aggiungere +2d a un tuo qualsiasi pool, ma devi poi scegliere 4 dadi da rimuovere dopo aver rollato ma prima di sapere il risultato avversario.",
+    "requirementIds": [
+      "adamantine",
+      "xifl",
+      "varisiana-nera"
+    ]
+  },
+  {
+    "name": "Dottrina di Massa",
+    "type": "Culturale",
+    "generationTime": "3 mesi",
+    "description": "Per qualsiasi tiro che utilizzi il Territory, puoi cambiare tuo dado utilizzato in un d12.",
+    "requirementIds": [
+      "adamantine",
+      "xifl",
+      "perla-di-brauh"
+    ]
+  },
+  {
+    "name": "Scudi Aetherizzanti",
+    "type": "Arcano",
+    "generationTime": "3 mesi",
+    "description": "Per qualsiasi tiro che coinvolge il Might, puoi cambiare il dado utilizzato dall'avversario in un d8.",
+    "requirementIds": [
+      "adamantine",
+      "varisiana-nera",
+      "livinohorite"
+    ]
+  },
+  {
+    "name": "Riserve monetarie (elio)",
+    "type": "Politico",
+    "generationTime": "24 mesi",
+    "description": "Puoi rompere un contratto senza soffrire nessuno degli effetti negativi del break up cost.",
+    "requirementIds": [
+      "helium"
+    ]
+  },
+  {
+    "name": "Gocce d'Argento",
+    "type": "Militare",
+    "generationTime": "0 mesi",
+    "description": "Tutte le creature di tipo Monster della tua armata hanno +1 HP.",
+    "requirementIds": [
+      "silver"
+    ]
+  },
+  {
+    "name": "Controllo Inflazionario",
+    "type": "Economico",
+    "generationTime": "3 mesi",
+    "description": "Puoi aggiungere +MD a qualsiasi tiro usante il Treasure, ma in tal caso riduci il tuo Treasure di 2 per 3 mesi.",
+    "requirementIds": [
+      "gold"
+    ]
+  },
+  {
+    "name": "Tranquillante di Velluto",
+    "type": "Militare",
+    "generationTime": "0 Mesi",
+    "description": "Durante la tua Hero Phase, puoi scegliere un'unità nemica e fare un D6 roll. Su un 5+, quella unità non può usare la Fight ability questo turno.",
+    "requirementIds": [
+      "ruby"
+    ]
+  },
+  {
+    "name": "Conio di Smeraldo",
+    "type": "Militare",
+    "generationTime": "3 mesi",
+    "description": "Durante un combattimento, per la deployment phase hai 500 punti aggiuntivi da schierare.",
+    "requirementIds": [
+      "emerald"
+    ]
+  },
+  {
+    "name": "Conduttori arcani di Platino",
+    "type": "Arcano",
+    "generationTime": "0 mesi",
+    "description": "Puoi aggiungere +1 a tutti i tuoi casting roll.",
+    "requirementIds": [
+      "platinum"
+    ]
+  },
+  {
+    "name": "Fonte di Diamanti",
+    "type": "Economico",
+    "generationTime": "0 mesi",
+    "description": "Puoi aggiungere +1d a ogni tiro che include treasure.",
+    "requirementIds": [
+      "diamond"
+    ]
+  },
+  {
+    "name": "Sicurezza alimentare",
+    "type": "Politico",
+    "generationTime": "0 mesi",
+    "description": "Puoi liberamente muovere punti fra Territory e Sovereignty",
+    "requirementIds": [
+      "campi-di-cibo"
+    ]
+  },
+  {
+    "name": "Attrezzature per le Spelljammer",
+    "type": "Militare",
+    "generationTime": "O mesi",
+    "description": "Garantisce l'abilità di creare una flotta extra aggiuntiva che non conta contro il limite normale delle flotte. Questa flotta, denominata Rinforzatrice, ha una Height di 5 come difficoltà per essere creata. Se questo asset è perso, la flotta è anche immediatamente persa.",
+    "requirementIds": [
+      "diamond",
+      "helium",
+      "emerald",
+      "gold",
+      "silver"
+    ]
+  },
+  {
+    "name": "Autorità religiosa (Lolth)",
+    "type": "Politico",
+    "generationTime": "0 mesi",
+    "description": "Ottieni un bonus di +2d a qualsiasi tiro che utilizzi l'Influence contro le compagnie per le quali più del 30% della popolazione segue quella divinità.",
+    "requirementIds": [
+      "luogo-sacro-lolth"
+    ]
+  },
+  {
+    "name": "Autorità religiosa (Unico)",
+    "type": "Politico",
+    "generationTime": "0 mesi",
+    "description": "Ottieni un bonus di +2d a qualsiasi tiro che utilizzi l'Influence contro le compagnie per le quali più del 30% della popolazione segue quella divinità.",
+    "requirementIds": [
+      "luogo-sacro-unico"
+    ]
+  },
+  {
+    "name": "Autorità religiosa (Kord)",
+    "type": "Politico",
+    "generationTime": "0 mesi",
+    "description": "Ottieni un bonus di +2d a qualsiasi tiro che utilizzi l'Influence contro le compagnie per le quali più del 30% della popolazione segue quella divinità.",
+    "requirementIds": [
+      "luogo-sacro-kord"
+    ]
+  },
+  {
+    "name": "Tassazione Commerciale",
+    "type": "Politico",
+    "generationTime": "Immediato",
+    "description": "Da un pool tirato che include treasure, puoi sommare 2 dadi per ottenere un nuovo risultato.I due dati sommati sono rimossi dal pool.",
+    "requirementIds": [
+      "centro-di-mercato"
+    ]
+  },
+  {
+    "name": "Sovrappopolazione",
+    "type": "Economico",
+    "generationTime": "0 mesi",
+    "description": "+1D su ogni tiro che include territory.",
+    "requirementIds": [
+      "sovrappopolazione"
+    ]
+  }
+]

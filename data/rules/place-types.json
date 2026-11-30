@@ -1,0 +1,108 @@
+[
+  {
+    "id": "planet",
+    "emoji": "🪐",
+    "icon": "images/icons/planet.svg"
+  },
+  {
+    "id": "moon",
+    "emoji": "🌙",
+    "icon": "images/icons/moon.svg"
+  },
+  {
+    "id": "military",
+    "label": "Base Militare",
+    "emoji": "⚔",
+    "icon": "images/icons/military.svg",
+    "structure": true,
+    "rules": [
+      {
+        "name": "Porto di Flotta",
+        "type": "Militare",
+        "effect": "Rifornisce le flotte della famiglia: una flotta è supportata (e il suo bonus è attivo) entro il suo raggio di supporto dal pianeta natale O da una qualsiasi base militare della famiglia. Le nuove flotte possono entrare in servizio qui."
+      },
+      {
+        "name": "Salto di Richiamo",
+        "type": "Asset localizzato",
+        "effect": "Con una prova di Might a 10, una flotta della famiglia può teletrasportarsi in questa base da qualsiasi punto (ordine 'teleport' in fleets.json); il viaggio in corso viene annullato. Un tentativo all'anno."
+      }
+    ]
+  },
+  {
+    "id": "mining",
+    "label": "Operazione Mineraria",
+    "emoji": "⛏",
+    "icon": "images/icons/mining.svg",
+    "structure": true,
+    "rules": [
+      {
+        "name": "Estrazione",
+        "type": "Economico",
+        "effect": "Fornisce la risorsa che estrae (vedi le risorse di questo luogo)."
+      },
+      {
+        "name": "Nuovo Filone",
+        "type": "Asset localizzato",
+        "effect": "Con un tiro di Treasure a 10, la miniera può cambiare la risorsa estratta con un qualsiasi minerale del catalogo. Una volta all'anno."
+      }
+    ]
+  },
+  {
+    "id": "population",
+    "label": "Centro Abitato",
+    "emoji": "🏙",
+    "icon": "images/icons/population.svg",
+    "structure": true,
+    "variants": {
+      "sovrappopolazione": {
+        "name": "Sovrappopolazione",
+        "type": "Economico",
+        "effect": "Fornisce la risorsa Sovrappopolazione."
+      },
+      "sostenitori": {
+        "name": "Riserva Infinita di Sostenitori",
+        "type": "Asset localizzato",
+        "effect": "+1MD a Territory su un pool. Una volta all'anno."
+      }
+    }
+  },
+  {
+    "id": "arcane",
+    "label": "Laboratorio Arcano",
+    "emoji": "🔮",
+    "icon": "images/icons/arcane.svg",
+    "structure": true,
+    "rules": [
+      {
+        "name": "Portale Arcano",
+        "type": "Asset localizzato",
+        "effect": "Con una prova di Influence a 10, un esercito (truppe di terra, non flotte) presente in questo laboratorio può teletrasportarsi in qualsiasi altro Laboratorio Arcano del sistema, proprio, alleato o nemico. Arrivare in un laboratorio nemico avvia subito un assalto. Una volta all'anno."
+      },
+      {
+        "name": "Rete Arcana",
+        "type": "Flotte",
+        "effect": "Le flotte della famiglia proprietaria e dei suoi alleati (Alleanza Militare, Patto di Vassallaggio, Patto Tributario) passano istantaneamente e senza tiri tra i Laboratori Arcani di questa famiglia. Il calcolo delle rotte la usa da solo quando è la via più rapida."
+      }
+    ]
+  },
+  {
+    "id": "temple",
+    "label": "Centro Religioso",
+    "emoji": "⛩",
+    "icon": "images/icons/temple.svg",
+    "structure": true,
+    "rules": [
+      {
+        "name": "Luogo Sacro",
+        "type": "Culturale",
+        "effect": "Fornisce il Luogo sacro della divinità venerata qui (vedi le risorse di questo luogo)."
+      }
+    ]
+  },
+  {
+    "id": "point",
+    "label": "Punto d'interesse",
+    "emoji": "📍",
+    "icon": "images/icons/points.svg"
+  }
+]

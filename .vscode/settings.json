@@ -1,4 +1,4 @@
 {
-  "livePreview.defaultPreviewPath": "/new_map.html",
+  "livePreview.defaultPreviewPath": "/index.html",
   "remote.autoForwardPortsFallback": 0
 }

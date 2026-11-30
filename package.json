@@ -1,0 +1,10 @@
+{
+  "name": "la-compagnia",
+  "private": true,
+  "description": "Campaign website for La Mano: Court, Army and Strategic Map pages (static site, no build step).",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-data.mjs",
+    "report": "node scripts/fleet-report.mjs"
+  }
+}
