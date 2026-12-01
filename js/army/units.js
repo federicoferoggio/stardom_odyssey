@@ -45,7 +45,7 @@ function weaponTable(melee = [], ranged = []) {
     </tr>`;
   };
   return `<p class="detail-section-title">Armi</p>
-    <table class="weapon-table">
+    <div class="weapon-table-scroll"><table class="weapon-table">
       <thead>
         <tr>
           <th>Tipo</th>
@@ -55,7 +55,7 @@ function weaponTable(melee = [], ranged = []) {
         </tr>
       </thead>
       <tbody>${melee.map((w) => row(w, "melee")).join("")}${ranged.map((w) => row(w, "ranged")).join("")}</tbody>
-    </table>`;
+    </table></div>`;
 }
 
 function abilityBlock(a, isShared) {

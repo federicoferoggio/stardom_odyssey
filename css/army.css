@@ -1469,22 +1469,168 @@ body.page-army ul {
     padding: var(--space-3) var(--space-4);
 }
 
-@media (max-width: 600px) {
+/* Wide weapon tables scroll sideways inside the card instead of widening it. */
+.weapon-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ── Tablets and phones ────────────────────────────────────────── */
+@media (max-width: 720px) {
+    /* The site menu sits inside the header instead of over the phase bar. */
+    body.page-army .navigation-menu {
+        top: calc((var(--header-h) - 42px) / 2);
+    }
+
+    .app-header {
+        padding: 0 var(--space-3);
+        gap: var(--space-2);
+    }
+
+    .header-side {
+        min-width: 0;
+    }
+
+    /* Reserves the menu button's space. */
+    .header-right {
+        flex: 0 0 76px;
+    }
+
     .header-title {
+        display: block;
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
         font-size: var(--text-base);
     }
 
-    .panel-trigger span {
-        display: none;
+    /* Centred when it fits, scrollable from the first button when it
+       doesn't (justify-content: center would cut off the left end). */
+    .phase-bar {
+        justify-content: flex-start;
+        padding: 0 var(--space-3);
+    }
+
+    .phase-btn:first-child {
+        margin-left: auto;
+    }
+
+    .phase-btn:last-child {
+        margin-right: auto;
+    }
+
+    .side-panel {
+        width: min(var(--panel-width), calc(100% - 40px));
+    }
+
+    .units-main {
+        padding: var(--space-3);
     }
 
     .unit-card-top {
         gap: var(--space-3);
+        padding: var(--space-3);
+    }
+
+    .unit-stats {
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-4);
+    }
+
+    .card-detail {
+        padding: var(--space-3) var(--space-3) var(--space-4);
+    }
+
+    .ability-block {
+        padding: var(--space-3);
+    }
+
+    .ability-header {
+        flex-wrap: wrap;
+    }
+
+    .weapon-table th,
+    .weapon-table td {
+        padding: var(--space-1) 6px;
+    }
+
+    /* Inputs under 16px make iOS zoom the page on focus. */
+    .calc-grid input {
+        font-size: 16px;
+    }
+
+    .cm-header,
+    .cm-body {
+        padding: var(--space-4);
+    }
+
+    .card-modal {
+        max-height: 85dvh;
+    }
+
+    .cards-toggle {
+        padding: 0 var(--space-4);
+    }
+}
+
+@media (max-width: 600px) {
+    /* The page name is already on the "Esercito" button and in the menu. */
+    .header-title {
+        display: none;
+    }
+
+    .header-side:first-child {
+        flex: 1;
+    }
+
+    .panel-trigger {
+        padding: var(--space-2);
     }
 
     .phase-btn {
-        font-size: var(--text-xs);
-        padding: 2px var(--space-2);
+        padding: 4px var(--space-2);
+    }
+}
+
+/* Touch screens: comfortable tap targets. */
+@media (pointer: coarse) {
+    .panel-trigger,
+    .phase-btn {
+        min-height: 36px;
+    }
+
+    .close-panel-btn,
+    .cm-close,
+    .add-unit-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .qty-btn,
+    .remove-unit-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    .dice-quick-btn,
+    .roll-btn,
+    .clear-army-btn {
+        min-height: 44px;
+    }
+
+    .calc-grid input {
+        min-height: 40px;
+    }
+
+    .calc-flag {
+        min-height: 44px;
+    }
+
+    .calc-flag input {
+        width: 20px;
+        height: 20px;
     }
 }
 

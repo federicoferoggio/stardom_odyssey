@@ -20,19 +20,19 @@
 
     <div id="controls">
         <label for="tickSlider" id="tick-label">Mese: <span id="tick-display">0</span></label>
-        <button id="mthPrevBtn">⏮</button>
-        <button id="tickPrevBtn">◀</button>
+        <button id="mthPrevBtn" aria-label="Mese precedente">⏮</button>
+        <button id="tickPrevBtn" aria-label="Indietro">◀</button>
         <input type="range" id="tickSlider" min="0" max="100" step="0.01" value="0">
-        <button id="tickNextBtn">▶</button>
-        <button id="mthNextBtn">⏭</button>
-        <button id="resetBtn">🕰️ Corrente</button>
-        <button id="rulerBtn">📏 Righello</button>
+        <button id="tickNextBtn" aria-label="Avanti">▶</button>
+        <button id="mthNextBtn" aria-label="Mese successivo">⏭</button>
+        <button id="resetBtn" aria-label="Corrente">🕰️<span class="btn-label"> Corrente</span></button>
+        <button id="rulerBtn" aria-label="Righello">📏<span class="btn-label"> Righello</span></button>
         <div id="poiWrapper">
-            <button id="poiBtn">📍 Luoghi</button>
+            <button id="poiBtn" aria-label="Luoghi">📍<span class="btn-label"> Luoghi</span></button>
             <div id="poi-panel" class="toolbar-dropdown"></div>
         </div>
         <div id="shortcutsWrapper">
-            <button id="shortcutsBtn">🖲️ Scorciatoie</button>
+            <button id="shortcutsBtn" aria-label="Scorciatoie">🖲️<span class="btn-label"> Scorciatoie</span></button>
             <div id="shortcuts-panel" class="toolbar-dropdown">
                 <div class="shortcut-row"><kbd>/</kbd><span>Vai alla ricerca</span></div>
                 <div class="shortcut-row"><kbd>F</kbd><span>Apri/chiudi Famiglie</span></div>
@@ -96,11 +96,11 @@
 
     <!-- ── UNIFIED TOP TOOLBAR ─────────────────────────────────────────────────── -->
     <div id="top-toolbar">
-        <button id="toolbar-info-btn" class="toolbar-btn" data-panel="info">ℹ️ Info</button>
-        <button id="toolbar-families-btn" class="toolbar-btn" data-panel="families">🏛 Famiglie</button>
-        <button id="toolbar-timeline-btn" class="toolbar-btn" data-panel="timeline">🕰 Timeline</button>
-        <button id="toolbar-resources-btn" class="toolbar-btn" data-panel="resources">📦 Risorse &amp; Asset</button>
-        <button id="toolbar-pacts-btn" class="toolbar-btn" data-panel="pacts">🤝🏻 Trattati</button>
+        <button id="toolbar-info-btn" class="toolbar-btn" data-panel="info" aria-label="Info">ℹ️<span class="btn-label"> Info</span></button>
+        <button id="toolbar-families-btn" class="toolbar-btn" data-panel="families" aria-label="Famiglie">🏛<span class="btn-label"> Famiglie</span></button>
+        <button id="toolbar-timeline-btn" class="toolbar-btn" data-panel="timeline" aria-label="Timeline">🕰<span class="btn-label"> Timeline</span></button>
+        <button id="toolbar-resources-btn" class="toolbar-btn" data-panel="resources" aria-label="Risorse &amp; Asset">📦<span class="btn-label"> Risorse &amp; Asset</span></button>
+        <button id="toolbar-pacts-btn" class="toolbar-btn" data-panel="pacts" aria-label="Trattati">🤝🏻<span class="btn-label"> Trattati</span></button>
     </div>
 
     <div id="top-toolbar-panel">

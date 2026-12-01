@@ -106,10 +106,12 @@ export function initCamera() {
     { passive: false },
   );
   const touchDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  // No preventDefault on touchstart: it would suppress the click a tap
+  // generates, so places and fleets couldn't be selected on touch screens.
+  // Native scrolling/zooming is disabled with `touch-action: none` in map.css.
   el.addEventListener(
     "touchstart",
     (e) => {
-      e.preventDefault();
       if (e.touches.length === 1) {
         panning = true;
         px = e.touches[0].clientX;
@@ -128,18 +130,31 @@ export function initCamera() {
       if (e.touches.length === 1 && panning) panTo(e.touches[0].clientX, e.touches[0].clientY);
       else if (e.touches.length === 2 && lastTouchDist) {
         const d = touchDist(e.touches);
+        // Zoom around the midpoint of the two fingers (the centre when following).
+        const rect = el.getBoundingClientRect();
+        const mx = follow ? 0.5 : ((e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left) / rect.width;
+        const my = follow ? 0.5 : ((e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top) / rect.height;
+        const prevW = vb.w,
+          prevH = vb.h;
         vb.w *= lastTouchDist / d;
         vb.h *= lastTouchDist / d;
         lastTouchDist = d;
         clampVB();
+        vb.x += (prevW - vb.w) * mx;
+        vb.y += (prevH - vb.h) * my;
         applyVB();
       }
     },
     { passive: false },
   );
-  el.addEventListener("touchend", () => {
-    panning = false;
+  el.addEventListener("touchend", (e) => {
     lastTouchDist = null;
+    // Lifting one finger of a pinch continues as a pan from where it is.
+    if (e.touches.length === 1) {
+      panning = true;
+      px = e.touches[0].clientX;
+      py = e.touches[0].clientY;
+    } else panning = false;
   });
   window.addEventListener("resize", () => {
     vb.w = window.innerWidth;

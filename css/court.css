@@ -7,10 +7,20 @@ body.page-court {
     padding: 88px 24px 36px;
     color: var(--text);
     font-family: "Outfit", sans-serif;
+    /* Transparent so the ::before layer below shows (html has the page colour). */
+    background: transparent;
+}
+
+/* A fixed layer instead of `background-attachment: fixed`, which iOS
+   ignores (it would stretch the image over the whole page height). */
+body.page-court::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     background:
         linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.76)),
-        url("../images/space-background.jpg") center / cover fixed,
-        var(--page-bg);
+        url("../images/space-background.jpg") center / cover;
 }
 
 .dashboard {
@@ -374,7 +384,8 @@ body.page-court {
 
 .modifier-toggle {
     display: grid;
-    grid-template-columns: 18px minmax(0, 1fr) auto;
+    --check-size: 18px;
+    grid-template-columns: var(--check-size) minmax(0, 1fr) auto;
     align-items: start;
     gap: 8px;
     cursor: pointer;
@@ -518,7 +529,7 @@ body.page-court {
     }
 
     .modifier-toggle {
-        grid-template-columns: 18px minmax(0, 1fr);
+        grid-template-columns: var(--check-size) minmax(0, 1fr);
     }
 
     .modifier-delta {
@@ -776,6 +787,52 @@ body.page-court {
     .court-portrait {
         width: 42px;
         height: 42px;
+    }
+
+    .panel-header {
+        padding: 0 0 14px;
+        margin-bottom: 16px;
+    }
+
+    .section-heading h3 {
+        font-size: 17px;
+    }
+
+    .modifier-situation,
+    .modifier-asset-description,
+    .modifier-source,
+    .modifier-effect,
+    .modifier-note,
+    .modifier-conflict {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    body.page-court {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .panel-header {
+        flex-wrap: wrap;
+    }
+}
+
+/* Touch screens: bigger checkboxes. */
+@media (pointer: coarse) {
+    .modifier-toggle {
+        --check-size: 24px;
+    }
+
+    .modifier-toggle input {
+        width: 22px;
+        height: 22px;
+        margin-top: 0;
     }
 }
 

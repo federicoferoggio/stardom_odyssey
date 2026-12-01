@@ -9,6 +9,9 @@ body.page-map {
     font-family: "Outfit", "Courier New", monospace;
     overflow: hidden;
     height: 100vh;
+    /* Mobile browsers: the visible height, without the URL bar. */
+    height: 100dvh;
+    overscroll-behavior: none;
 }
 
 /* ── MAP CONTAINER ───────────────────────────────────────────────────────────── */
@@ -18,6 +21,7 @@ body.page-map {
     left: 0;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     background: transparent;
 }
@@ -27,6 +31,8 @@ body.page-map {
     height: 100%;
     cursor: grab;
     display: block;
+    /* Pan and pinch are handled in js/map/camera.js. */
+    touch-action: none;
     background-color: transparent !important;
     background-image: none !important;
 }
@@ -2184,43 +2190,223 @@ body.page-map {
         text-align: left;
     }
 
-    /* max-width, not right: leaves room for the menu button. */
+    /* Buttons collapse to their icon; the label stays for screen readers
+       (each button also has an aria-label). */
+    .btn-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* One row of square icon buttons, left of the menu button. */
     #top-toolbar {
-        flex-wrap: wrap;
-        max-width: calc(100vw - 116px);
+        top: 12px;
+        left: 12px;
+        gap: 6px;
     }
 
-    .toolbar-dropdown {
-        width: calc(100vw - 40px);
+    .toolbar-btn {
+        width: 42px;
+        padding: 0;
+        font-size: 18px;
     }
 
-    /* The control bar wraps instead of running off-screen. */
+    #top-toolbar-panel {
+        top: 62px;
+        left: 12px;
+    }
+
+    /* Full width, and short enough to stay clear of the bottom control bar. */
+    .toolbar-dropdown,
+    #pacts-panel {
+        width: calc(100vw - 24px);
+        max-height: calc(100dvh - 62px - 150px);
+        padding: 12px 12px 14px;
+        overscroll-behavior: contain;
+    }
+
+    /* Bottom control bar: full width, time controls on the first row, the
+       rest on the second. */
     #controls {
-        max-width: calc(100vw - 24px);
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        transform: none;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 8px 10px;
-        padding: 8px 12px;
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    #tick-label {
+        font-size: 13px;
     }
 
     #tickSlider {
-        width: min(140px, 32vw);
+        flex: 1 1 40px;
+        width: auto;
+        min-width: 0;
+        height: 28px;
     }
 
-    #searchInput {
-        width: 120px;
-    }
-
-    #searchInput:focus {
-        width: 150px;
-    }
-
-    /* A comfortable touch target for the most-used control. */
-    #tickPrevBtn,
-    #tickNextBtn {
-        width: 36px;
-        height: 36px;
+    #controls button {
+        min-width: 38px;
+        height: 38px;
+        padding: 0 8px;
         font-size: 16px;
+    }
+
+    #searchWrapper {
+        flex: 1 1 120px;
+        min-width: 0;
+    }
+
+    #searchInput,
+    #searchInput:focus {
+        width: 100%;
+        height: 38px;
+    }
+
+    #searchResults {
+        min-width: 0;
+        width: max(100%, 220px);
+        left: auto;
+        right: 0;
+        max-height: 45dvh;
+    }
+
+    /* Popovers open from the whole bar, not from their (small) button. */
+    #poiWrapper,
+    #shortcutsWrapper {
+        position: static;
+    }
+
+    #poi-panel,
+    #shortcuts-panel {
+        left: 0;
+        right: 0;
+        width: auto;
+        min-width: 0;
+        max-height: 55dvh;
+    }
+
+    /* Inputs under 16px make iOS zoom the page on focus. */
+    #resources-search-input {
+        font-size: 16px;
+    }
+
+    #tickle-mode-indicator {
+        top: 62px;
+        font-size: 13px;
+        padding: 6px 14px;
+        white-space: nowrap;
+    }
+
+    #gm-toast {
+        max-width: calc(100vw - 32px);
+        font-size: 16px;
+        padding: 14px 18px;
+        text-align: center;
+    }
+
+    /* Family screen: (nearly) full screen. */
+    #family-overlay-panel {
+        width: calc(100vw - 16px);
+        max-height: calc(100dvh - 16px);
+        padding: 20px 16px 24px;
+        border-radius: 12px;
+        overscroll-behavior: contain;
+    }
+
+    #family-overlay-close {
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+    }
+
+    #family-overlay-header {
+        gap: 12px;
+        padding-right: 40px;
+    }
+
+    #family-crest {
+        width: 56px;
+        height: 56px;
+    }
+
+    #family-name {
+        font-size: 22px;
+    }
+
+    #family-history,
+    #family-description {
+        font-size: 15px;
+    }
+
+    .active-bonus-row {
+        flex-wrap: wrap;
+        gap: 2px 10px;
+    }
+
+    .active-bonus-source {
+        width: auto;
+    }
+}
+
+@media (max-width: 380px) {
+    #top-toolbar {
+        gap: 4px;
+    }
+
+    .toolbar-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    #top-toolbar-panel {
+        top: 58px;
+    }
+
+    #controls {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    #controls button {
+        min-width: 32px;
+        padding: 0 6px;
+    }
+
+    #tick-label {
+        font-size: 12px;
+        letter-spacing: 0.02em;
+    }
+
+    #family-stats-row {
+        gap: 6px;
+    }
+}
+
+/* Touch screens: keyboard shortcuts don't apply; bigger slider thumb. */
+@media (hover: none) and (pointer: coarse) {
+    #shortcutsWrapper {
+        display: none;
+    }
+
+    #tickSlider::-webkit-slider-thumb {
+        width: 22px;
+        height: 22px;
+        margin-top: -10px;
+    }
+
+    #tickSlider::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
     }
 }
 
