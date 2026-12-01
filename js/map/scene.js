@@ -11,7 +11,6 @@ import {
   MOON_COLLAPSE_VB_WIDTH,
   MOON_R,
   PLANET_R,
-  POI_LABEL_VB_WIDTH,
   POI_R,
   SUN_R,
   svgEl,
@@ -61,21 +60,16 @@ export function refreshIconScale() {
   byId("orbit-layer")
     .querySelectorAll(".moon-orbit-ring")
     .forEach((ring) => hide(ring, collapsed));
-  // Structures and points: a hidden type hides them entirely; free-floating
-  // structures drop their marker (not their fleet icons) when collapsed;
-  // points always show.
+  // Structures and points: a hidden type hides them entirely. Ones orbiting
+  // the Sun are spread out on their own orbits, so their marker, name and
+  // fleet icons always show together; ones orbiting a body collapse with it.
   Object.values(state.placeById).forEach((b) => {
     const isPoint = b.type === "point";
     if (!isPoint && !structureType(b)) return;
     const g = bodyGroups[b.id];
     if (hiddenPlaceTypes.has(b.type)) return hide(g, true);
     if (b.anchor === "sun" || isPoint) hide(g, false);
-    if (isPoint) return;
-    g.querySelectorAll(".poi-visual").forEach((v) => hide(v, collapsed && b.anchor === "sun"));
   });
-  byId("body-layer")
-    .querySelectorAll(".poi-label")
-    .forEach((lbl) => hide(lbl, vb.w > POI_LABEL_VB_WIDTH));
   Object.keys(fleetIconGroupsCollapsed).forEach((parentId) => {
     if (fleetIconGroups[parentId]) hide(fleetIconGroups[parentId], collapsed);
     hide(fleetIconGroupsCollapsed[parentId], !collapsed);
@@ -140,7 +134,7 @@ function buildStructure(b, type, g, scaleG) {
 
 function buildBody(b, g, scaleG) {
   const isMain = b.anchor === "sun" || b.type === "planet";
-  const r = { planet: PLANET_R, moon: MOON_R, point: MOON_R * 0.75 }[b.type] ?? MOON_R;
+  const r = { planet: PLANET_R, moon: MOON_R, point: MOON_R * 0.9 }[b.type] ?? MOON_R;
   // Points take their owner's colour; planets and moons keep their own.
   const color = b.type === "point" ? structureColor(b) : bodyColor(b);
   const cfId = ensureColorFilter(b.id, color);

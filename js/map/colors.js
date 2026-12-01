@@ -66,11 +66,16 @@ export function ensureColorFilter(id, color) {
     existing.querySelector("feFlood").setAttribute("flood-color", color);
     return fId;
   }
-  const f = svgEl("filter", { id: fId, "color-interpolation-filters": "sRGB", x: "-20%", y: "-20%", width: "140%", height: "140%" });
+  const f = svgEl("filter", { id: fId, "color-interpolation-filters": "sRGB", x: "-80%", y: "-80%", width: "260%", height: "260%" });
   f.appendChild(svgEl("feFlood", { "flood-color": color, "flood-opacity": "1", result: "flood" }));
   f.appendChild(svgEl("feComposite", { in: "flood", in2: "SourceGraphic", operator: "in", result: "colored" }));
   f.appendChild(svgEl("feGaussianBlur", { in: "colored", stdDeviation: "3", result: "glow" }));
+  // A wide, soft, near-white halo behind the coloured glow.
+  f.appendChild(svgEl("feFlood", { "flood-color": "#f4f1ff", "flood-opacity": "0.75", result: "white" }));
+  f.appendChild(svgEl("feComposite", { in: "white", in2: "SourceAlpha", operator: "in", result: "whiteShape" }));
+  f.appendChild(svgEl("feGaussianBlur", { in: "whiteShape", stdDeviation: "7", result: "halo" }));
   const merge = svgEl("feMerge");
+  merge.appendChild(svgEl("feMergeNode", { in: "halo" }));
   merge.appendChild(svgEl("feMergeNode", { in: "glow" }));
   merge.appendChild(svgEl("feMergeNode", { in: "colored" }));
   f.appendChild(merge);

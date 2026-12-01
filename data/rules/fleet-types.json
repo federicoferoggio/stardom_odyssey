@@ -3,7 +3,7 @@
     "id": "interceptor",
     "label": "Intercettore",
     "speed": 16,
-    "range": 10,
+    "range": 15,
     "bonusRange": 24,
     "bonus": "Quando questa flotta ingaggia un'altra flotta in combattimento, ottiene +1d a Might per il tiro d'attacco."
   },
@@ -11,7 +11,7 @@
     "id": "suppressor",
     "label": "Soppressore",
     "speed": 4,
-    "range": 16,
+    "range": 24,
     "bonusRange": 16,
     "bonus": "Finché orbita attorno a un pianeta nemico, ogni tiro nemico che coinvolge Territory su quel corpo subisce -1d."
   },
@@ -19,7 +19,7 @@
     "id": "ground-support",
     "label": "Supporto",
     "speed": 8,
-    "range": 10,
+    "range": 15,
     "bonusRange": 8,
     "bonus": "Per ogni cobattimento di tipo esercito contro esercito su questo corpo, ottieni 750 punti schieramento aggiuntivi."
   },
@@ -27,7 +27,7 @@
     "id": "arcanic-shield",
     "label": "Scudo",
     "speed": 8,
-    "range": 12,
+    "range": 18,
     "bonusRange": 16,
     "bonus": "Finché questa flotta orbita attorno a un pianeta, né tu né il nemico potete usare la fase Poteri su quel corpo."
   }

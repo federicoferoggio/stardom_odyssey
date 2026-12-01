@@ -5,7 +5,7 @@
 // points never move (angle only).
 import { GEOMETRY } from "./constants.js";
 
-const { CENTER, DIST_SCALE: DS, MOON_GAP, MOON_START, POI_MOON_ORBIT_R } = GEOMETRY;
+const { CENTER, DIST_SCALE: DS, MOON_GAP, MOON_START, POI_MOON_ORBIT_R, POI_RING_OFFSET, POI_RING_GAP } = GEOMETRY;
 
 export function createOrbit(places) {
   const bodies = {
@@ -35,11 +35,27 @@ export function createOrbit(places) {
   Object.values(bodies).forEach((b) => {
     b.moonCount = moonCount[b.id] || 0;
   });
-  const poiOrbitRadius = (parent) =>
-    !parent || parent.anchor !== "sun" ? POI_MOON_ORBIT_R : MOON_START + (parent.moonCount || 0) * MOON_GAP;
+  // Structures and points around a body: one ring per distinct orbit period
+  // (file order), so ones moving at different speeds never pass over each
+  // other; same-period ones share a ring and keep their angles apart. Around
+  // a planet the rings start well outside its last moon, around a moon at
+  // POI_MOON_ORBIT_R.
+  const ringKeys = {}; // anchor -> [period key, ...]
+  const ringOf = (b) => {
+    const key = b.type === "point" ? "point" : String(b.period);
+    const keys = (ringKeys[b.anchor] = ringKeys[b.anchor] || []);
+    if (!keys.includes(key)) keys.push(key);
+    return keys.indexOf(key);
+  };
+  const poiOrbitRadius = (b) => {
+    const parent = bodies[b.anchor];
+    const base =
+      !parent || parent.anchor !== "sun" ? POI_MOON_ORBIT_R : MOON_START + (parent.moonCount || 0) * MOON_GAP + POI_RING_OFFSET;
+    return base + ringOf(b) * POI_RING_GAP;
+  };
   Object.values(bodies).forEach((b) => {
     if (b.id === "sun") return;
-    b.r = b.anchor === "sun" ? b.distance * DS : b.type !== "moon" ? poiOrbitRadius(bodies[b.anchor]) : MOON_START + b.moonSlot * MOON_GAP;
+    b.r = b.anchor === "sun" ? b.distance * DS : b.type !== "moon" ? poiOrbitRadius(b) : MOON_START + b.moonSlot * MOON_GAP;
     b.omega = b.type === "point" || !(b.period > 0) ? 0 : (Math.PI * 2) / b.period;
     b.phase = (b.angle * Math.PI) / 180;
   });

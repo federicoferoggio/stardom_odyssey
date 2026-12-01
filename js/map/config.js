@@ -5,7 +5,7 @@ export { GEOMETRY } from "../engine/index.js";
 export const PLANET_R = 28;
 export const MOON_R = 12;
 export const SUN_R = 55;
-export const POI_R = 9; // structure markers
+export const POI_R = 11; // structure markers
 export const FLEET_ICON_SIZE = 20;
 
 // viewBox width limits.
@@ -18,10 +18,8 @@ export const BASE_VB_WIDTH = 1600;
 export const MAX_ICON_SCALE = 6;
 // Past this width satellites collapse into their planet (which grows by
 // COLLAPSED_PLANET_BOOST): their orbits would overlap on screen anyway.
-export const MOON_COLLAPSE_VB_WIDTH = 4000;
+export const MOON_COLLAPSE_VB_WIDTH = 7000;
 export const COLLAPSED_PLANET_BOOST = 1.35;
-// Structure names only show when zoomed in past this width.
-export const POI_LABEL_VB_WIDTH = 2200;
 
 export const NEUTRAL_STRUCTURE_COLOR = "#9a9a9a"; // owner isn't a family
 export const SUN_COLOR = "#ffaa00";

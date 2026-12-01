@@ -158,6 +158,9 @@ exact occurrence of a term in rendered text gets a tooltip.
 | `assets` | optional: assets tied to the place (they follow it if conquered) |
 
 Order matters: moons take numbered rings around their anchor in file order.
+Structures and points orbiting a body sit on rings outside its moons, one
+ring per distinct `period` (in file order), so ones moving at different
+speeds never cross; give same-ring structures different `angle`s.
 
 ### families.json
 

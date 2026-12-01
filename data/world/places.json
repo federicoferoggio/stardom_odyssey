@@ -921,7 +921,7 @@
     "color": "#C160FF",
     "orbit": {
       "anchor": "sun",
-      "distance": 32,
+      "distance": 32.5,
       "angle": 177
     },
     "area": 5,
@@ -1130,8 +1130,8 @@
     "color": "#7405ED",
     "orbit": {
       "anchor": "sun",
-      "distance": 2.9,
-      "period": 8,
+      "distance": 18,
+      "period": 27,
       "angle": 209
     },
     "description": "Cantiere-fortezza orbitale dove le flotte Mitsumoro vengono armate a credito: ogni cannone è firmato, ogni equipaggio è vincolato da clausole.",
@@ -1145,8 +1145,8 @@
     "color": "#7405ED",
     "orbit": {
       "anchor": "sun",
-      "distance": 1.5,
-      "period": 8,
+      "distance": 17.5,
+      "period": 26,
       "angle": 124
     },
     "description": "Asteroide sventrato trascinato vicino a Jetaras, dove squadre di debitori estraggono knotime per saldare contratti che non finiranno mai.",
@@ -1162,9 +1162,10 @@
     "owner": "Mitsumoro",
     "color": "#7405ED",
     "orbit": {
-      "anchor": "jetaras",
-      "period": 4,
-      "angle": 0
+      "anchor": "sun",
+      "distance": 29.5,
+      "period": 44,
+      "angle": 169
     },
     "description": "Una città-anello sospesa sopra Jetaras, dedicata al piacere e alla spesa: i suoi abitanti sono il pubblico più fedele (e più indebitato) della famiglia.",
     "resourceIds": []
@@ -1176,9 +1177,10 @@
     "owner": "Mitsumoro",
     "color": "#7405ED",
     "orbit": {
-      "anchor": "jetaras",
-      "period": 4,
-      "angle": 180
+      "anchor": "sun",
+      "distance": 30.5,
+      "period": 46,
+      "angle": 349
     },
     "description": "Tempio di Asmodeus in orbita su Jetaras, dove i contratti più importanti vengono firmati davanti al Signore dei Nove Inferi.",
     "resourceIds": [
@@ -1193,8 +1195,8 @@
     "color": "#0576ED",
     "orbit": {
       "anchor": "sun",
-      "distance": 7.2,
-      "period": 10,
+      "distance": 20,
+      "period": 30,
       "angle": 310
     },
     "description": "Hangar-fortezza dove i draghi da guerra Wueng vengono bardati per il combattimento nel vuoto.",
@@ -1208,8 +1210,8 @@
     "color": "#0576ED",
     "orbit": {
       "anchor": "sun",
-      "distance": 5,
-      "period": 10,
+      "distance": 18.5,
+      "period": 28,
       "angle": 245
     },
     "description": "Stazione di picchetto sulla rotta interna di Draconia: da qui le pattuglie Wueng controllano ogni nave che si avvicina.",
@@ -1223,8 +1225,8 @@
     "color": "#0576ED",
     "orbit": {
       "anchor": "sun",
-      "distance": 6.8,
-      "period": 10,
+      "distance": 19.5,
+      "period": 29,
       "angle": 220
     },
     "description": "Miniera scavata nel guscio di un planetoide, dove gli schiavi dei draghi estraggono argento sotto lo sguardo dei legionari.",
@@ -1239,9 +1241,10 @@
     "owner": "Wueng",
     "color": "#0576ED",
     "orbit": {
-      "anchor": "draconia",
-      "period": 6,
-      "angle": 0
+      "anchor": "sun",
+      "distance": 31.5,
+      "period": 47,
+      "angle": 280
     },
     "description": "Santuario orbitale dove si venera Tiamat incatenata: i fedeli pregano la Regina dei Draghi mentre i Wueng ne custodiscono le catene.",
     "resourceIds": [
@@ -1255,9 +1258,10 @@
     "owner": "Ntsu",
     "color": "#613C24",
     "orbit": {
-      "anchor": "ion",
-      "period": 8,
-      "angle": 0
+      "anchor": "sun",
+      "distance": 34.5,
+      "period": 52,
+      "angle": 11
     },
     "description": "Laboratorio sigillato dove i maghi Ntsu studiano i passaggi tra i mondi; nessun visitatore ne è mai uscito con la memoria intatta.",
     "resourceIds": []
@@ -1269,9 +1273,10 @@
     "owner": "Ntsu",
     "color": "#613C24",
     "orbit": {
-      "anchor": "ion",
-      "period": 8,
-      "angle": 120
+      "anchor": "sun",
+      "distance": 37,
+      "period": 56,
+      "angle": 131
     },
     "description": "Biblioteca arcana sospesa nell'orbita di Ion, i cui cerchi di teletrasporto sono accordati con ogni laboratorio del sistema.",
     "resourceIds": []
@@ -1283,9 +1288,10 @@
     "owner": "Ntsu",
     "color": "#613C24",
     "orbit": {
-      "anchor": "ion",
-      "period": 8,
-      "angle": 240
+      "anchor": "sun",
+      "distance": 37.5,
+      "period": 56,
+      "angle": 251
     },
     "description": "Tempio di Vecna dove i segreti vengono offerti in sacrificio: chi entra deve lasciare un ricordo sulla soglia.",
     "resourceIds": [
@@ -1300,8 +1306,8 @@
     "color": "#613C24",
     "orbit": {
       "anchor": "sun",
-      "distance": 13,
-      "period": 20,
+      "distance": 26.5,
+      "period": 40,
       "angle": 36
     },
     "description": "Miniera di adamantio nei pressi di Ion, gestita in silenzio da squadre che non conoscono il nome del proprio datore di lavoro.",
@@ -1316,9 +1322,10 @@
     "owner": "Ousssek",
     "color": "#C160FF",
     "orbit": {
-      "anchor": "saltar",
-      "period": 6,
-      "angle": 60
+      "anchor": "sun",
+      "distance": 38,
+      "period": 57,
+      "angle": 140
     },
     "description": "Laboratorio drow intessuto di fili di ragnatela incantata, dove le matrone sperimentano portali in nome di Lolth.",
     "resourceIds": []
@@ -1363,9 +1370,10 @@
     "owner": "Amoako",
     "color": "#FF5B01",
     "orbit": {
-      "anchor": "wandacker",
-      "period": 8,
-      "angle": 200
+      "anchor": "sun",
+      "distance": 39,
+      "period": 58,
+      "angle": 275
     },
     "description": "Stazione residenziale dei dipendenti della megacorporazione: sovraffollata, rumorosa, instancabilmente produttiva.",
     "resourceIds": [
@@ -1379,9 +1387,10 @@
     "owner": "Caillot",
     "color": "#F502DC",
     "orbit": {
-      "anchor": "tebara",
-      "period": 2,
-      "angle": 0
+      "anchor": "sun",
+      "distance": 39.5,
+      "period": 59,
+      "angle": 75
     },
     "description": "Laboratorio elegante in orbita su Tebara, dove i maghi di corte intrecciano diplomazia e incantesimi di trasporto.",
     "resourceIds": []
@@ -1394,9 +1403,10 @@
     "owner": "Caillot",
     "color": "#F502DC",
     "orbit": {
-      "anchor": "tebara",
-      "period": 2,
-      "angle": 180
+      "anchor": "sun",
+      "distance": 40,
+      "period": 60,
+      "angle": 255
     },
     "description": "Quartiere orbitale dei sostenitori Caillot, pronti ad acclamare la famiglia in ogni momento di bisogno.",
     "resourceIds": []
@@ -1409,8 +1419,8 @@
     "color": "#C005ED",
     "orbit": {
       "anchor": "sun",
-      "distance": 5.2,
-      "period": 10,
+      "distance": 19,
+      "period": 28,
       "angle": 335
     },
     "description": "Il cuore della ricchezza Grayshine: un asteroide diamantifero trascinato in orbita non lontano da Draconia.",
@@ -1426,8 +1436,8 @@
     "color": "#C005ED",
     "orbit": {
       "anchor": "sun",
-      "distance": 7.4,
-      "period": 10,
+      "distance": 20.5,
+      "period": 31,
       "angle": 355
     },
     "description": "Piccola fortezza orbitale che scorta i convogli Grayshine lontano dagli occhi dei Wueng.",
@@ -1441,8 +1451,8 @@
     "color": "#FADEA5",
     "orbit": {
       "anchor": "sun",
-      "distance": 15,
-      "period": 1000000,
+      "distance": 27.5,
+      "period": 41,
       "angle": 120
     },
     "description": "Piattaforma di lancio per le incursioni Gith, ormeggiata accanto alla Crèche.",
@@ -1455,9 +1465,10 @@
     "owner": "Eretici",
     "color": "#F41500",
     "orbit": {
-      "anchor": "xan",
-      "period": 6,
-      "angle": 90
+      "anchor": "sun",
+      "distance": 40.5,
+      "period": 61,
+      "angle": 60
     },
     "description": "Santuario proibito in orbita attorno a Xan, dove gli Eretici invocano gli Dei Antichi.",
     "resourceIds": [
@@ -1472,8 +1483,8 @@
     "color": "#FB005F",
     "orbit": {
       "anchor": "sun",
-      "distance": 11,
-      "period": 20,
+      "distance": 21,
+      "period": 32,
       "angle": 346
     },
     "description": "Fortezza Zolinath nei pressi di Ion, da cui partono le spedizioni contro gli infedeli.",
@@ -1487,9 +1498,10 @@
     "owner": "Sifu",
     "color": "#F5AE01",
     "orbit": {
-      "anchor": "calichi",
-      "period": 2,
-      "angle": 0
+      "anchor": "sun",
+      "distance": 38.5,
+      "period": 58,
+      "angle": 80
     },
     "description": "Insediamenti orbitali dove si stipano i contadini che coltivano i campi di Calichi.",
     "resourceIds": [
@@ -1503,9 +1515,10 @@
     "owner": "Rasaily",
     "color": "#00B3F5",
     "orbit": {
-      "anchor": "tithion",
-      "period": 2,
-      "angle": 0
+      "anchor": "sun",
+      "distance": 33.5,
+      "period": 50,
+      "angle": 280
     },
     "description": "Santuario sanguinario dove i Rasaily offrono trofei di battaglia a Gruumsh.",
     "resourceIds": [
@@ -1520,8 +1533,8 @@
     "color": "#00CB6E",
     "orbit": {
       "anchor": "sun",
-      "distance": 13.5,
-      "period": 20,
+      "distance": 27,
+      "period": 40,
       "angle": 321
     },
     "description": "Cantiere militare Carxus che rifornisce le crociate nel vuoto.",
@@ -1535,8 +1548,8 @@
     "color": "#7EFA00",
     "orbit": {
       "anchor": "sun",
-      "distance": 11.2,
-      "period": 20,
+      "distance": 21.5,
+      "period": 32,
       "angle": 66
     },
     "description": "Scavo feudale della famiglia Stozav, lavorato da servi trasferiti da Hoter.",

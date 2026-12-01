@@ -4,9 +4,11 @@
 export const GEOMETRY = Object.freeze({
   CENTER: 5000,
   DIST_SCALE: 250,
-  MOON_GAP: 60, // ring spacing between successive moons of one body
-  MOON_START: 60, // radius of a body's first moon ring
-  POI_MOON_ORBIT_R: 28, // structures orbiting a moon share this ring
+  MOON_GAP: 70, // ring spacing between successive moons of one body
+  MOON_START: 80, // radius of a body's first moon ring (room for its own structures)
+  POI_MOON_ORBIT_R: 36, // first ring of the structures orbiting a moon
+  POI_RING_OFFSET: 40, // a planet's first structure ring sits this far past its next free moon ring
+  POI_RING_GAP: 40, // each further structure ring (one per distinct orbit period)
 });
 
 export const RULES = Object.freeze({

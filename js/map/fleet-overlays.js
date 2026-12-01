@@ -1,9 +1,11 @@
 // Overlays for the selected fleet, following the month:
 //  - route: its remaining planned stops, numbered (bold dotted line);
-//  - range: every open stop it can reach jump by jump right now, each with
-//    a circle of its jump range, the jump that first reaches it, ⚡ arcane
-//    links, and red rings on closed places it could still end a trip at;
-//  - bonus: its supported area (bonusRange around home + military bases).
+//  - range: every system with an open stop it can reach jump by jump right
+//    now (one marker per planet system), the area within one jump of them
+//    (merged into one shape), the jump that first reaches each, ⚡ arcane
+//    links, and red rings on closed systems it could still end a trip at;
+//  - bonus: its supported area (bonusRange around home + military bases),
+//    merged into one shape.
 // Each can be switched off from the fleet card (remembered per browser).
 // The order simulator adds its ghosts on top, in #fleet-sim-layer.
 import { FLEET_ICON, GEOMETRY, fx, svgEl } from "./config.js";
@@ -118,6 +120,79 @@ function ovPolyline(g, ptsFn, attrs) {
   });
 }
 
+// The union of a set of discs {x, y, r} as two SVG paths, so overlapping
+// discs read as one blob: `fill` holds every disc as a subpath drawn in the
+// same direction (nonzero fill paints overlaps once, at the same opacity),
+// `outline` only the arcs of each circle not covered by another disc.
+function discUnionPaths(discs) {
+  const TAU = Math.PI * 2;
+  const pt = (c, a) => `${fx(c.x + c.r * Math.cos(a))} ${fx(c.y + c.r * Math.sin(a))}`;
+  let fill = "",
+    outline = "";
+  discs.forEach((a, i) => {
+    if (!(a.r > 0)) return;
+    const covered = [];
+    for (let j = 0; j < discs.length; j++) {
+      const b = discs[j];
+      if (j === i || !(b.r > 0)) continue;
+      const dx = b.x - a.x,
+        dy = b.y - a.y,
+        d = Math.hypot(dx, dy);
+      if (d + a.r <= b.r + 1e-6) {
+        // inside b (of two identical discs, the first one is kept)
+        if (d < 1e-6 && Math.abs(a.r - b.r) < 1e-6 && j > i) continue;
+        return;
+      }
+      if (d >= a.r + b.r || d + b.r <= a.r) continue;
+      const mid = Math.atan2(dy, dx);
+      const half = Math.acos(Math.max(-1, Math.min(1, (a.r * a.r + d * d - b.r * b.r) / (2 * a.r * d))));
+      let s = (((mid - half) % TAU) + TAU) % TAU;
+      const e = s + 2 * half;
+      if (e > TAU) {
+        covered.push([s, TAU], [0, e - TAU]);
+      } else covered.push([s, e]);
+    }
+    fill += `M${fx(a.x - a.r)} ${fx(a.y)}A${fx(a.r)} ${fx(a.r)} 0 1 0 ${fx(a.x + a.r)} ${fx(a.y)}A${fx(a.r)} ${fx(a.r)} 0 1 0 ${fx(a.x - a.r)} ${fx(a.y)}Z`;
+    if (!covered.length) {
+      outline += `M${pt(a, 0)}A${fx(a.r)} ${fx(a.r)} 0 1 1 ${pt(a, Math.PI)}A${fx(a.r)} ${fx(a.r)} 0 1 1 ${pt(a, 0)}`;
+      return;
+    }
+    covered.sort((p, q) => p[0] - q[0]);
+    const merged = [covered[0].slice()];
+    covered.slice(1).forEach(([s, e]) => {
+      const last = merged[merged.length - 1];
+      if (s <= last[1]) last[1] = Math.max(last[1], e);
+      else merged.push([s, e]);
+    });
+    merged.forEach((iv, k) => {
+      const g0 = iv[1],
+        g1 = k + 1 < merged.length ? merged[k + 1][0] : merged[0][0] + TAU;
+      if (g1 - g0 < 1e-4) return;
+      outline += `M${pt(a, g0)}A${fx(a.r)} ${fx(a.r)} 0 ${g1 - g0 > Math.PI ? 1 : 0} 1 ${pt(a, g1)}`;
+    });
+  });
+  return { fill, outline };
+}
+
+// One merged area (see discUnionPaths), recomputed every frame from
+// discsFn(ctx) -> [{x, y, r}].
+function ovUnion(g, discsFn, fillAttrs, strokeAttrs) {
+  const f = svgEl("path", { stroke: "none", "fill-rule": "nonzero", "pointer-events": "none", ...fillAttrs });
+  const o = svgEl("path", { fill: "none", "vector-effect": "non-scaling-stroke", "pointer-events": "none", ...strokeAttrs });
+  g.layer.appendChild(f);
+  g.layer.appendChild(o);
+  let last = null;
+  g.items.push((ctx) => {
+    const discs = discsFn(ctx);
+    const sig = discs.map((d) => `${fx(d.x)},${fx(d.y)},${fx(d.r)}`).join(";");
+    if (sig === last) return;
+    last = sig;
+    const p = discUnionPaths(discs);
+    f.setAttribute("d", p.fill);
+    o.setAttribute("d", p.outline);
+  });
+}
+
 // A marker with a constant on-screen size (scaled like the fleet icons).
 function ovMarker(g, posFn) {
   const outer = svgEl("g", { "pointer-events": "none" });
@@ -175,24 +250,32 @@ const networkSig = (net) =>
 const routeSig = (route) =>
   route.follow ? `follow:${route.targetFleetId}` : route.stops.map((s) => `${s.id}@${s.eta.toFixed(3)}${s.arcane ? "a" : ""}`).join(">");
 
+// Discs of radius r around each place id, at the frame's positions.
+const discsAt = (ids, r) => (c) =>
+  ids.map((id) => c.positions[id]).filter(Boolean).map((p) => ({ x: p.x, y: p.y, r }));
+
 function buildBonusArea(g, ctx) {
   const { fleet, color } = ctx;
-  state.world.supportPlacesOf(fleet.owner).forEach((id) => {
-    ovCircle(g, (c) => c.positions[id], {
-      r: fleet.bonusRange * DIST_SCALE,
-      fill: rgba(color, 0.08),
-      stroke: rgba(color, 0.55),
-      "stroke-width": "1.5",
-    });
-  });
+  ovUnion(
+    g,
+    discsAt(state.world.supportPlacesOf(fleet.owner), fleet.bonusRange * DIST_SCALE),
+    { fill: rgba(color, 0.08) },
+    { stroke: rgba(color, 0.55), "stroke-width": "1.5" },
+  );
 }
 
 function buildRangeNetwork(g, ctx) {
   const { net, color } = ctx;
   const R = net.range * DIST_SCALE;
   const posOf = (id) => (c) => (id === "@origin" ? c.st && c.st.position : c.positions[id]);
-  net.nodes.forEach((n) =>
-    ovCircle(g, posOf(n.id), { r: R, fill: "none", stroke: rgba(color, 0.28), "stroke-width": "1", "stroke-dasharray": "3 7" }),
+  ovUnion(
+    g,
+    discsAt(
+      net.nodes.map((n) => n.id),
+      R,
+    ),
+    { fill: rgba(color, 0.035) },
+    { stroke: rgba(color, 0.4), "stroke-width": "1", "stroke-dasharray": "3 7" },
   );
   if (!net.origin.atStop)
     // Range left on the jump in progress -- shrinks as the fleet flies.

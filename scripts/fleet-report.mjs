@@ -143,7 +143,7 @@ families.forEach((fam) => {
     sparseMonths.forEach((t) => {
       const net = home ? world.networkAtPlace({ owner: fam, speed: a.speed, range: a.range }, home, t) : null;
       if (!net) return;
-      const ids = new Set([home, ...net.nodes.map((n) => n.id), ...net.endpoints.map((e) => e.id)]);
+      const ids = new Set([home, ...[...net.nodes, ...net.endpoints].flatMap((n) => n.places)]);
       reach += ids.size / allPlaces.length;
     });
     let travel = 0,

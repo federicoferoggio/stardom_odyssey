@@ -7,7 +7,8 @@
 //  - Parked fleets fold into their body's icon row: one icon per family,
 //    ×N, ⏳ when one of them is waiting for a launch window.
 import { byId } from "../core/dom.js";
-import { FLEET_ICON, FLEET_ICON_SIZE, MOON_R, PLANET_R, TELEPORT_MARKER_MONTHS, fx, svgEl } from "./config.js";
+import { FLEET_ICON, FLEET_ICON_SIZE, MOON_R, PLANET_R, POI_R, SUN_R, TELEPORT_MARKER_MONTHS, fx, svgEl } from "./config.js";
+import { isStructure } from "./places.js";
 import { familyColor, fleetColorFilter } from "./colors.js";
 import { showFleetInfo } from "./fleet-card.js";
 import { fleetIconGroups, fleetIconGroupsCollapsed, iconScaleK, satellitesByParent } from "./scene.js";
@@ -143,7 +144,7 @@ function renderIconRows(parkedByBody) {
   };
   Object.keys(fleetIconGroups).forEach((bodyId) => {
     const b = state.placeById[bodyId];
-    renderFamilyIcons(fleetIconGroups[bodyId], familyCounts(bodyId), bodyId === "sun" || b.anchor === "sun" || b.type === "planet");
+    renderFamilyIcons(fleetIconGroups[bodyId], familyCounts(bodyId), markerRadius(b, bodyId));
   });
   Object.keys(fleetIconGroupsCollapsed).forEach((parentId) => {
     const merged = familyCounts(parentId);
@@ -157,57 +158,79 @@ function renderIconRows(parkedByBody) {
         addSatellites(satId);
       });
     addSatellites(parentId);
-    renderFamilyIcons(fleetIconGroupsCollapsed[parentId], merged, true);
+    // The collapsed planet is drawn COLLAPSED_PLANET_BOOST larger, but its
+    // row lives in the same scaled group, so the planet radius still fits.
+    renderFamilyIcons(fleetIconGroupsCollapsed[parentId], merged, PLANET_R);
   });
 }
 
-function renderFamilyIcons(group, counts, isMain) {
+// Radius of the marker a place is drawn with (see scene.js), so its row of
+// fleet icons sits just above it whatever kind of place it is.
+function markerRadius(b, id) {
+  if (id === "sun") return SUN_R;
+  if (!b) return MOON_R;
+  if (b.type === "point") return MOON_R * 0.9;
+  if (isStructure(b)) return POI_R;
+  return b.anchor === "sun" || b.type === "planet" ? PLANET_R : MOON_R;
+}
+
+// One row per place, centred just above its marker: for each family present
+// [⏳ if waiting for a launch window][fleet icon][×N if more than one]. Each
+// entry takes the width it needs, so badges never sit on a neighbour.
+function renderFamilyIcons(group, counts, r) {
   const names = Object.keys(counts);
-  const sig = (isMain ? "M" : "m") + names.map((n) => `${n}:${counts[n].count}:${counts[n].pending ? 1 : 0}`).join("|");
+  const sig = r + "|" + names.map((n) => `${n}:${counts[n].count}:${counts[n].pending ? 1 : 0}`).join("|");
   if (iconRowSigs.get(group) === sig) return;
   iconRowSigs.set(group, sig);
   group.innerHTML = "";
-  const size = isMain ? 14 : 10;
-  const gap = isMain ? 16 : 12;
-  const r = isMain ? PLANET_R : MOON_R;
-  const startX = r - ((names.length - 1) * gap) / 2;
-  const topY = -(r + 10);
-  names.forEach((name, i) => {
-    const cx = startX + i * gap;
+  if (!names.length) return;
+  const big = r >= PLANET_R;
+  const size = big ? 14 : 10;
+  const font = big ? 12 : 10;
+  const waitW = font + 2;
+  const countW = (n) => (n > 1 ? 4 + font * 0.62 * (1 + String(n).length) : 0);
+  const entries = names.map((name) => {
+    const c = counts[name];
+    return { name, c, w: (c.pending ? waitW : 0) + size + countW(c.count) };
+  });
+  const gap = 5;
+  const total = entries.reduce((s, e) => s + e.w, 0) + gap * (entries.length - 1);
+  const y = -(r + 6 + size / 2);
+  let x = -total / 2;
+  entries.forEach(({ name, c, w }) => {
+    let cx = x;
+    if (c.pending) {
+      const wait = svgEl("text", { x: cx, y, "dominant-baseline": "central", class: "fleet-wait-badge", fill: "#7fd4e0", "font-size": String(font) });
+      wait.textContent = "⏳";
+      group.appendChild(wait);
+      cx += waitW;
+    }
     group.appendChild(
       svgEl("image", {
         href: FLEET_ICON,
-        x: cx - size / 2,
-        y: topY - size / 2,
+        x: cx,
+        y: y - size / 2,
         width: size,
         height: size,
         filter: `url(#${fleetColorFilter(name)})`,
         opacity: "0.95",
       }),
     );
-    if (counts[name].count > 1) {
+    cx += size;
+    if (c.count > 1) {
       const badge = svgEl("text", {
-        x: cx + size / 2 + 1,
-        y: topY + size / 2 + 2,
+        x: cx + 2,
+        y,
+        "dominant-baseline": "central",
         class: "fleet-count-badge",
         fill: "#e6e7ea",
-        "font-size": "12",
+        "font-size": String(font),
         "font-weight": "600",
       });
-      badge.textContent = `×${counts[name].count}`;
+      badge.textContent = `×${c.count}`;
       group.appendChild(badge);
     }
-    if (counts[name].pending) {
-      const badge = svgEl("text", {
-        x: cx - size / 2 - 2,
-        y: topY - size / 2 - 2,
-        class: "fleet-wait-badge",
-        fill: "#7fd4e0",
-        "font-size": "14",
-      });
-      badge.textContent = "⏳";
-      group.appendChild(badge);
-    }
+    x += w + gap;
   });
 }
 

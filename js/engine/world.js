@@ -7,6 +7,10 @@
 //    Sun (its own home always counts). A stop is OPEN for fleet owner F if F
 //    owns it, or if the owner's opinion OF F is >= 0 at that month
 //    (non-family owners have no opinion data, so they're open).
+//  - Systems: for routing, a planet and everything orbiting it (moons,
+//    stations, points) is one SYSTEM placed at the planet. A system is a stop
+//    if any place in it is open; jumps are timed planet to planet, and moving
+//    within a system is free and instant.
 //  - Range: the longest single jump (AU actually flown, intercepting a moving
 //    stop). Unlimited total distance, stops take no time; a fleet waits at a
 //    stop when the next one is out of range because of orbits. Routes pick
@@ -100,6 +104,17 @@ export function createWorld(cfg) {
 
   const placeIds = Object.keys(bodies).filter((id) => id !== "sun");
   const stopIds = placeIds.filter((id) => bodies[id].type !== "point");
+  // Each place's SYSTEM: the sun-orbiting body it ultimately circles (a
+  // planet with its moons and stations; anything orbiting the Sun directly is
+  // its own system). Routes treat a whole system as that one body.
+  const sysOf = {};
+  const placesBySys = {};
+  placeIds.forEach((id) => {
+    let s = id;
+    while (bodies[s].anchor && bodies[s].anchor !== "sun" && bodies[bodies[s].anchor]) s = bodies[s].anchor;
+    sysOf[id] = s;
+    (placesBySys[s] = placesBySys[s] || []).push(id);
+  });
   function militaryBasesOf(owner) {
     return placeIds.filter((id) => bodies[id].type === "military" && ownerOf(id) === owner);
   }
@@ -164,6 +179,25 @@ export function createWorld(cfg) {
     openCache.set(key, set);
     return set;
   }
+  // The systems with at least one open stop: root -> {members (the open
+  // stops in it), park (where a fleet passing through sits: the system's own
+  // body if open, else a place of the fleet's family, else the first)}.
+  const sysCache = new WeakMap();
+  function openSystems(owner, open) {
+    let m = sysCache.get(open);
+    if (m) return m;
+    m = new Map();
+    open.forEach((id) => {
+      const r = sysOf[id];
+      if (!m.has(r)) m.set(r, { members: [], park: null });
+      m.get(r).members.push(id);
+    });
+    m.forEach((s, r) => {
+      s.park = s.members.includes(r) ? r : s.members.find((id) => ownerOf(id) === owner) || s.members[0];
+    });
+    sysCache.set(open, m);
+    return m;
+  }
 
   // ── fleets ──
   const fleetTypes = {};
@@ -197,7 +231,12 @@ export function createWorld(cfg) {
   fleets.forEach((f) => (fleetsById[f.id] = f));
 
   // ── PATHFINDER ────────────────────────────────────────────────────────────
-  // Time-dependent earliest-arrival search (Dijkstra) over open stops.
+  // Time-dependent earliest-arrival search (Dijkstra) over the systems that
+  // have an open stop. A system counts as its central body: jumps are timed
+  // from and to that body, and moving between a planet and its own moons or
+  // stations is free and instant. Each leg still names the real place the
+  // fleet leaves from and lands at (the destination itself, or the system's
+  // `park` when passing through), and is drawn between their real positions.
   // origin: {bodyId} | {pos} (holding in space, may wait) |
   //         {moving:true, pos, rangeLeft} (mid-jump: leaves now, partial range)
   // dest:   {bodyId} | {pos} (a fixed point) | {anyOpen:true}
@@ -208,40 +247,56 @@ export function createWorld(cfg) {
       range = fleet.range;
     if (dest.bodyId && origin.bodyId === dest.bodyId && !origin.moving) return { legs: [], arrival: t0, destId: dest.bodyId };
     const open = openStops(owner, opts.opinionMonth != null ? opts.opinionMonth : t0);
+    const systems = openSystems(owner, open);
     const horizonEnd = t0 + RULES.SEARCH_HORIZON;
     const nodes = new Map();
-    const bodyNode = (key, id, isStop) => {
-      const h = helio(id);
-      return { key, bodyId: id, posFn: (t) => bodyPos(id, t), vmax: h.vmax, rmin: h.rmin, rmax: h.rmax, canWait: true, range, isStop };
+    const sysNode = (root, isStop) => {
+      const h = helio(root);
+      return { posFn: (t) => bodyPos(root, t), vmax: h.vmax, rmin: h.rmin, rmax: h.rmax, canWait: true, range, isStop };
     };
-    const pointNode = (key, pos, canWait, rng) => {
+    const pointNode = (pos, canWait, rng) => {
       const r = dist(pos, { x: CENTER, y: CENTER }) / DS;
-      return { key, bodyId: null, pos, posFn: () => pos, vmax: 0, rmin: r, rmax: r, canWait, range: rng, isStop: false };
+      return { posFn: () => pos, vmax: 0, rmin: r, rmax: r, canWait, range: rng, isStop: false };
     };
-    open.forEach((id) => nodes.set(id, bodyNode(id, id, true)));
+    systems.forEach((s, root) => nodes.set(root, sysNode(root, true)));
+    const destSys = dest.bodyId ? sysOf[dest.bodyId] : null;
     let originKey;
     if (origin.moving) {
       originKey = "@O";
-      nodes.set("@O", pointNode("@O", origin.pos, false, origin.rangeLeft == null ? null : Math.max(0, origin.rangeLeft)));
-    } else if (origin.bodyId && open.has(origin.bodyId)) originKey = origin.bodyId;
+      nodes.set("@O", pointNode(origin.pos, false, origin.rangeLeft == null ? null : Math.max(0, origin.rangeLeft)));
+    } else if (origin.bodyId && systems.has(sysOf[origin.bodyId])) originKey = sysOf[origin.bodyId];
     else if (origin.bodyId) {
       originKey = "@O";
-      nodes.set("@O", bodyNode("@O", origin.bodyId, false));
+      nodes.set("@O", sysNode(sysOf[origin.bodyId], false));
     } else {
       originKey = "@O";
-      nodes.set("@O", pointNode("@O", origin.pos, true, range));
+      nodes.set("@O", pointNode(origin.pos, true, range));
     }
     let destKey = null;
     if (dest.bodyId) {
-      if (open.has(dest.bodyId)) destKey = dest.bodyId;
+      if (systems.has(destSys)) destKey = destSys;
       else {
         destKey = "@D";
-        nodes.set("@D", bodyNode("@D", dest.bodyId, false));
+        nodes.set("@D", sysNode(destSys, false));
       }
     } else if (dest.pos) {
       destKey = "@D";
-      nodes.set("@D", pointNode("@D", dest.pos, false, 0));
+      nodes.set("@D", pointNode(dest.pos, false, 0));
     }
+    // The place a jump into node `key` lands at.
+    const landAt = (key) => (key === destKey ? dest.bodyId || null : systems.get(key).park);
+    // Where the fleet actually is once it has reached each node.
+    const at = new Map([[originKey, origin.moving ? null : origin.bodyId || null]]);
+    const hop = (fromId, toId, t) => ({
+      fromId,
+      toId,
+      dep: t,
+      eta: t,
+      startPos: bodyPos(fromId, t),
+      endPos: bodyPos(toId, t),
+      distAU: 0,
+      rangeAtDep: range,
+    });
     const best = new Map([[originKey, t0]]);
     const prev = new Map();
     const done = new Set();
@@ -258,31 +313,29 @@ export function createWorld(cfg) {
       if ((destKey && u === destKey) || (dest.anyOpen && nu.isStop)) {
         const legs = [];
         for (let k = u; prev.has(k); k = prev.get(k).from) legs.unshift(prev.get(k).leg);
-        return { legs, arrival: ut, destId: dest.anyOpen ? nu.bodyId : dest.bodyId || null };
+        const here = at.get(u);
+        // Already in the right system: the last step is a free in-system move.
+        const target = dest.anyOpen ? (open.has(here) ? here : systems.get(u).park) : dest.bodyId || null;
+        if (target && here && here !== target) legs.push(hop(here, target, ut));
+        return { legs, arrival: ut, destId: target };
       }
       done.add(u);
       if (u === "@D") continue;
       if (nu.isStop) {
-        arcaneLinksFrom(u, owner).forEach((w) => {
-          const wk = open.has(w) ? w : dest.bodyId === w ? "@D" : null;
-          if (!wk || done.has(wk) || ut >= (best.get(wk) ?? Infinity)) return;
-          best.set(wk, ut);
-          prev.set(wk, {
-            from: u,
-            leg: {
-              arcane: true,
-              fromId: u,
-              toId: w,
-              dep: ut,
-              eta: ut,
-              startPos: bodyPos(u, ut),
-              endPos: bodyPos(w, ut),
-              distAU: 0,
-              rangeAtDep: range,
-            },
-          });
-        });
+        systems.get(u).members.forEach((lab) =>
+          arcaneLinksFrom(lab, owner).forEach((w) => {
+            const wk = open.has(w) ? (sysOf[w] === destSys ? destKey : sysOf[w]) : dest.bodyId === w ? destKey : null;
+            if (!wk || done.has(wk) || ut >= (best.get(wk) ?? Infinity)) return;
+            best.set(wk, ut);
+            at.set(wk, w);
+            prev.set(wk, {
+              from: u,
+              leg: { arcane: true, fromId: lab, toId: w, dep: ut, eta: ut, startPos: bodyPos(lab, ut), endPos: bodyPos(w, ut), distAU: 0, rangeAtDep: range },
+            });
+          }),
+        );
       }
+      const fromId = at.get(u);
       const destBest = destKey ? (best.get(destKey) ?? Infinity) : Infinity;
       for (const [vk, nv] of nodes) {
         if (vk === u || vk === originKey || done.has(vk)) continue;
@@ -292,16 +345,18 @@ export function createWorld(cfg) {
         if (ut >= deadline) continue;
         const j = earliestJump(nu.posFn, nu.canWait, ut, nv.posFn, nv.vmax, speed, nu.range, deadline);
         if (j && j.eta < (best.get(vk) ?? Infinity)) {
+          const toId = landAt(vk);
           best.set(vk, j.eta);
+          at.set(vk, toId);
           prev.set(vk, {
             from: u,
             leg: {
-              fromId: nu.bodyId,
-              toId: nv.bodyId,
+              fromId,
+              toId,
               dep: j.dep,
               eta: j.eta,
-              startPos: j.startPos,
-              endPos: j.point,
+              startPos: fromId ? bodyPos(fromId, j.dep) : j.startPos,
+              endPos: toId ? bodyPos(toId, j.eta) : j.point,
               distAU: j.distAU,
               rangeAtDep: nu.range,
             },
@@ -1246,7 +1301,10 @@ export function createWorld(cfg) {
     if (st && st.position && f) {
       if (f.range == null) res = { unlimited: true, origin: { pos: st.position } };
       else {
+        // Works on systems, like the pathfinder: node and endpoint ids are
+        // system roots, each listing every place in that system.
         const open = openStops(f.owner, t);
+        const systems = openSystems(f.owner, open);
         const posOf = (pid) => bodyPos(pid, t);
         const canJump = (fromPos, fromH, rng, vid) => {
           const h = helio(vid);
@@ -1260,18 +1318,21 @@ export function createWorld(cfg) {
         const links = [];
         const arcane = [];
         const queue = [];
-        const originAtStop = st.bodyId && open.has(st.bodyId) && st.mode === "body";
+        const originSys = st.bodyId ? sysOf[st.bodyId] : null;
+        const originAtStop = !!originSys && systems.has(originSys) && st.mode === "body";
         let originRange = f.range;
         const originPos = st.position;
-        const r0 = dist(originPos, { x: CENTER, y: CENTER }) / DS;
-        const originH = st.bodyId ? helio(st.bodyId) : { rmin: r0, rmax: r0 };
+        // A fleet sitting in a closed system jumps from that system's body.
+        const jumpPos = originSys && st.mode === "body" ? posOf(originSys) : originPos;
+        const r0 = dist(jumpPos, { x: CENTER, y: CENTER }) / DS;
+        const originH = originSys && st.mode === "body" ? helio(originSys) : { rmin: r0, rmax: r0 };
         if (originAtStop) {
-          reached.add(st.bodyId);
-          queue.push(st.bodyId);
+          reached.add(originSys);
+          queue.push(originSys);
         } else {
           if (st.mode === "transit" && st.rangeLeft != null) originRange = st.rangeLeft;
-          open.forEach((v) => {
-            if (canJump(originPos, originH, originRange, v)) {
+          systems.forEach((s, v) => {
+            if (canJump(jumpPos, originH, originRange, v)) {
               reached.add(v);
               queue.push(v);
               links.push(["@origin", v]);
@@ -1280,17 +1341,20 @@ export function createWorld(cfg) {
         }
         while (queue.length) {
           const u = queue.shift();
-          arcaneLinksFrom(u, f.owner).forEach((w) => {
-            if (!open.has(w)) return;
-            arcane.push([u, w]);
-            if (!reached.has(w)) {
-              reached.add(w);
-              queue.push(w);
-            }
-          });
+          systems.get(u).members.forEach((lab) =>
+            arcaneLinksFrom(lab, f.owner).forEach((w) => {
+              if (!open.has(w)) return;
+              const v = sysOf[w];
+              if (v !== u) arcane.push([u, v]);
+              if (!reached.has(v)) {
+                reached.add(v);
+                queue.push(v);
+              }
+            }),
+          );
           const up = posOf(u);
           const uh = helio(u);
-          open.forEach((v) => {
+          systems.forEach((s, v) => {
             if (reached.has(v)) return;
             if (canJump(up, uh, f.range, v)) {
               reached.add(v);
@@ -1300,18 +1364,19 @@ export function createWorld(cfg) {
           });
         }
         const list = [...reached];
-        const endpoints = placeIds.filter((pid) => {
-          if (open.has(pid) || pid === st.bodyId) return false;
-          if (!originAtStop && canJump(originPos, originH, originRange, pid)) return true;
-          return list.some((u) => canJump(posOf(u), helio(u), f.range, pid));
+        const endpoints = Object.keys(placesBySys).filter((root) => {
+          if (systems.has(root) || root === originSys) return false;
+          if (!originAtStop && canJump(jumpPos, originH, originRange, root)) return true;
+          return list.some((u) => canJump(posOf(u), helio(u), f.range, root));
         });
+        const node = (root) => ({ id: root, pos: posOf(root), places: placesBySys[root] });
         res = {
-          origin: { pos: originPos, rangeAU: originAtStop ? null : originRange, atStop: originAtStop ? st.bodyId : null },
+          origin: { pos: originPos, rangeAU: originAtStop ? null : originRange, atStop: originAtStop ? originSys : null },
           range: f.range,
-          nodes: list.map((pid) => ({ id: pid, pos: posOf(pid) })),
+          nodes: list.map(node),
           links,
           arcane,
-          endpoints: endpoints.map((pid) => ({ id: pid, pos: posOf(pid) })),
+          endpoints: endpoints.map(node),
         };
       }
     }
