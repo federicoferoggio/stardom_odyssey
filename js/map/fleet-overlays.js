@@ -2,8 +2,9 @@
 //  - route: its remaining planned stops, numbered (bold dotted line);
 //  - range: every system with an open stop it can reach jump by jump right
 //    now (one marker per planet system), the area within one jump of them
-//    (merged into one shape), the jump that first reaches each, ⚡ arcane
-//    links, and red rings on closed systems it could still end a trip at;
+//    (merged into one shape), and red rings on closed systems it could
+//    still end a trip at (no connecting lines: the only lines are the
+//    trail flown so far and the route still to fly);
 //  - bonus: its supported area (bonusRange around home + military bases),
 //    merged into one shape.
 // Each can be switched off from the fleet card (remembered per browser).
@@ -282,10 +283,6 @@ function buildRangeNetwork(g, ctx) {
     ovCircle(g, posOf("@origin"), { fill: "none", stroke: rgba(color, 0.7), "stroke-width": "1.5", "stroke-dasharray": "8 5" }, (c) =>
       ((c.st && c.st.rangeLeft != null ? c.st.rangeLeft : net.range) * DIST_SCALE).toFixed(1),
     );
-  net.links.forEach(([a, b]) => ovLine(g, posOf(a), posOf(b), { stroke: rgba(color, 0.45), "stroke-width": "1" }));
-  net.arcane.forEach(([a, b]) =>
-    ovLine(g, posOf(a), posOf(b), { stroke: "#c58bff", opacity: "0.85", "stroke-width": "1.5", "stroke-dasharray": "4 6" }),
-  );
   net.nodes.forEach((n) => ovMarker(g, posOf(n.id)).appendChild(svgEl("circle", { r: 4, fill: rgba(color, 0.9) })));
   net.endpoints.forEach((e) =>
     ovMarker(g, posOf(e.id)).appendChild(
