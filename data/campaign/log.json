@@ -1182,5 +1182,15 @@
     "target": "elbethel",
     "action": "Ordine di Movimento",
     "reason": "Flotta \"ULTRAFLOTTA\" (mitsumoro-flotta-4): ordine di movimento verso elbethel."
+  },
+  {
+    "id": "al-0118",
+    "month": 10227,
+    "category": "stat",
+    "family": "La Mano",
+    "stat": "sovereignty",
+    "amount": -3,
+    "to": null,
+    "reason": "Death of Demir"
   }
 ]
